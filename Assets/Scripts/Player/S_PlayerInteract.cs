@@ -22,8 +22,6 @@ public class S_PlayerInteract : MonoBehaviour
                 I_Interact target = hit.collider.gameObject.GetComponent<I_Interact>();
                 if(target != null) target.Interact(gameObject);
             }
-
-
         }
     }
 }

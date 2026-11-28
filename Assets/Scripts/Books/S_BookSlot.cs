@@ -52,6 +52,22 @@ public class S_BookSlot : MonoBehaviour, I_Interact
                 {
                     Debug.Log("book placed");
                     S_BookManager.instance.removeTopBook();
+                    switch(getParentTag())
+                    {
+                        case "Hidden":
+                            S_BookRegistry.instance.setBooksDecision(topBook.bookData.ID, BOOK_STATE.Hidden);
+                            break;
+                        case "Archive":
+                            S_BookRegistry.instance.setBooksDecision(topBook.bookData.ID, BOOK_STATE.Modified);
+                            break;
+                        case null:
+                            S_BookRegistry.instance.setBooksDecision(topBook.bookData.ID, BOOK_STATE.None);
+                            break;
+                        default:
+                            S_BookRegistry.instance.setBooksDecision(topBook.bookData.ID, BOOK_STATE.Modified);
+                            break;
+                    }
+                    S_BookRegistry.instance.DebugBookRegistry();
                 }
             }
         }
@@ -60,6 +76,8 @@ public class S_BookSlot : MonoBehaviour, I_Interact
             PickDropSC.PickUpBook(takeBookOff());
         }
     }
+
+    string getParentTag () { return transform.parent.tag; }
 
     /*
     IEnumerator PlaceBook(S_BookInstance book, float transitionDuration, Vector3 newPosition, Quaternion newRotation)

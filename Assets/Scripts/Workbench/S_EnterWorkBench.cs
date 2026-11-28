@@ -1,15 +1,20 @@
 using Unity.VisualScripting;
 using UnityEngine;
 
+// enter workbench 
 public class S_EnterWorkBench : MonoBehaviour, I_Interact
 {
     [SerializeField] private GameObject playerCamera;
     [SerializeField] private GameObject deskCamera;
+
+    [SerializeField] private GameObject playerHand;
+
+    // when the player interacts 
     public void Interact(GameObject player)
     {
         enterCamera();
+        enter();
     }
-
 
     private void enterCamera()
     {
@@ -33,7 +38,23 @@ public class S_EnterWorkBench : MonoBehaviour, I_Interact
 
     private void Update()
     {
-        if (S_PlayerInputActions.instance.inputs.WorkBench.Exit.WasPressedThisFrame()) exitCamera();
+        if (S_PlayerInputActions.instance.inputs.WorkBench.Exit.WasPressedThisFrame())
+        {
+            exitCamera();
+            exit();
+        }
+    }
+
+    void enter()
+    {
+        gameObject.GetComponent<S_WorkBench>().initializeWorkBench();
+        playerHand.SetActive(false);
+    }
+
+    void exit()
+    {
+        gameObject.GetComponent<S_WorkBench>().closeWorkBench();
+        playerHand.SetActive(true);
     }
 }
 

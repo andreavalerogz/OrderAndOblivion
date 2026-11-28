@@ -6,6 +6,8 @@ TagManager:
   tags:
   - Desk
   - Book
+  - Archive
+  - Hidden
   layers:
   - Default
   - TransparentFX
