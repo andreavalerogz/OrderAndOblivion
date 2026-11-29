@@ -3,7 +3,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Splines;
 
-public class S_BookSlot : MonoBehaviour, I_Interact
+public class S_BookSlot : MonoBehaviour, I_Interact, I_Highlight
 {
     [SerializeField] Transform anchor; // where the middle of book should be (just in case)
     public S_BookInstance currentBook { get; private set; } // book in the slot
@@ -18,6 +18,9 @@ public class S_BookSlot : MonoBehaviour, I_Interact
     Vector3 oldBookPosition;
     Quaternion oldBookRotation;
     Coroutine placeAnim;
+
+    [SerializeField] private GameObject bookSlotGhost;
+
     // function to try to place it
     public bool tryToPlace(S_BookInstance book)
     {
@@ -43,6 +46,7 @@ public class S_BookSlot : MonoBehaviour, I_Interact
 
         if (isFree)
         {
+            setHighlight(false);
             Debug.Log("placing book");
             S_BookInstance topBook = S_BookManager.instance.getTopBook();
             if (topBook != null)
@@ -79,26 +83,6 @@ public class S_BookSlot : MonoBehaviour, I_Interact
 
     string getParentTag () { return transform.parent.tag; }
 
-    /*
-    IEnumerator PlaceBook(S_BookInstance book, float transitionDuration, Vector3 newPosition, Quaternion newRotation)
-    {
-        book.transform.SetParent(anchor, true);
-
-        bookOriginalSize = book.transform.localScale;
-        oldBookPosition = book.transform.localPosition;
-        oldBookRotation = book.transform.localRotation;
-
-        for (float i = 0; i < transitionDuration; i += Time.deltaTime)
-        {
-            float k = i / transitionDuration;
-            book.transform.localPosition = Vector3.Lerp(oldBookPosition, newPosition, k);
-            book.transform.localScale = Vector3.Lerp(bookOriginalSize, bookPlacedSize, k);
-            book.transform.localRotation = Quaternion.Slerp(oldBookRotation, newRotation, k);
-            yield return null;
-        }
-        book.transform.localPosition = newPosition; book.transform.localRotation = Quaternion.identity; book.transform.localScale = bookPlacedSize;
-    }*/
-
     IEnumerator PlaceBook(S_BookInstance book)
     {
         bookOriginalSize = book.transform.localScale;
@@ -129,5 +113,15 @@ public class S_BookSlot : MonoBehaviour, I_Interact
         book.transform.localPosition = newPosition; 
         book.transform.localRotation = newRotation; 
         book.transform.localScale = newScale;
+    }
+
+    // INTERFACES
+
+    //hightlight
+
+    public void setHighlight(bool value)
+    {
+        // we just show the ghost book if we set it to true and the slot is free and we have a book in our hands
+        bookSlotGhost.SetActive(value && isFree && S_BookManager.instance.getTopBook() != null);
     }
 }

@@ -3,15 +3,28 @@ using UnityEngine;
 
 public class S_WorkBench : MonoBehaviour
 {
-
+    [SerializeField] private GameObject WB_Book;
+    [SerializeField] private GameObject WB_HUD;
+    private bool hasBook = false;
     public void initializeWorkBench()
     {
-        S_BookInstance topBook = S_BookManager.instance.getTopBook();
-        S_HUDManager.instance.showWBUI(topBook.bookData);
+        if (S_BookManager.instance.getTopBook() != null)
+        {
+            S_BookInstance topBook = S_BookManager.instance.getTopBook();
+            S_HUDManager.instance.showWBUI(topBook.bookData);
+            WB_Book.SetActive(true);
+            hasBook = true;
+            WB_HUD.SetActive(true);
+        }
     }
 
     public void closeWorkBench()
     {
-        S_HUDManager.instance.hideWBUI();
+        if (hasBook)
+        {
+            S_HUDManager.instance.hideWBUI();
+            WB_Book.SetActive(false);
+            WB_HUD.SetActive(false);
+        }
     }
 }

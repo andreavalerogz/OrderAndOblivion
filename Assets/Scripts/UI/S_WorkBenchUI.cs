@@ -4,9 +4,9 @@ using UnityEngine;
 public class S_WorkBenchUI : MonoBehaviour
 {
     [SerializeField] public GameObject workBenchPanel;
-    public TextMeshProUGUI bookTitle;
+    public TextMeshPro bookTitle;
     public TextMeshProUGUI bookGenre;
-    public TextMeshProUGUI bookAuthor;
+    public TextMeshPro bookAuthor;
     public TextMeshProUGUI bookDate;
 
     public void updateWBInfo(SO_Book book)
