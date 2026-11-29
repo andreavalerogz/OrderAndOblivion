@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using static UnityEngine.Rendering.DebugUI;
 
 // MANAGES ALL THE INFORMAPTION OF THE PLAYERS BOOKS (SINGLETON)
 public class S_BookManager : MonoBehaviour

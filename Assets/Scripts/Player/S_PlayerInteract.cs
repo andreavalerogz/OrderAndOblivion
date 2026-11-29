@@ -30,7 +30,7 @@ public class S_PlayerInteract : MonoBehaviour
         if (Physics.Raycast(transform.position, transform.forward, out hit, maxDistance, interactuableMask))
         {
             newTarget = hit.collider.gameObject;
-            Debug.Log("Did Hit w: " + newTarget.name);
+            // Debug.Log("Did Hit w: " + newTarget.name);
         }
 
         if (newTarget == currentTarget) return;
