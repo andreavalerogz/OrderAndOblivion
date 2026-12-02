@@ -5,6 +5,8 @@ public class S_WorkBench : MonoBehaviour
 {
     [SerializeField] private GameObject WB_Book;
     [SerializeField] private GameObject WB_HUD;
+    [SerializeField] private GameObject Book_HUD;
+
     private bool hasBook = false;
     public void initializeWorkBench()
     {
@@ -15,6 +17,7 @@ public class S_WorkBench : MonoBehaviour
             WB_Book.SetActive(true);
             hasBook = true;
             WB_HUD.SetActive(true);
+            Book_HUD.SetActive(false);
         }
     }
 
@@ -25,6 +28,7 @@ public class S_WorkBench : MonoBehaviour
             S_HUDManager.instance.hideWBUI();
             WB_Book.SetActive(false);
             WB_HUD.SetActive(false);
+            Book_HUD.SetActive(true);
         }
     }
 }
