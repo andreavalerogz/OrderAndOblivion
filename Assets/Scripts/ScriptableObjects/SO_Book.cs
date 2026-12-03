@@ -34,6 +34,9 @@ public class SO_Book : ScriptableObject
     public bool isBanned;
     public GENRES genre;
     public bool hasPropaganda, hasHiddenMessage;
-    public float suspitionPercent;
+    public float suspicionPercent;
     public string CoverColor => coverColors[genre];
+
+    // GETTERS
+    public float getSuspicionPercent() { return suspicionPercent;  }
 }

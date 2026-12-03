@@ -1,14 +1,15 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+// BOOK REGISTRY: SAVES AND LOADS THE DECISIONS THE USER MADE W THE BOOKS
 public class S_BookRegistry : MonoBehaviour
 {
     public static S_BookRegistry instance;
 
     // book registry dictornaty (we save the id and the BookDecision made)
     private Dictionary<int, D_BookDecision> bookDecisions = new Dictionary<int, D_BookDecision>();
-    [SerializeField] int day = 0;
 
+    // SINGLETON
     private void Awake()
     {
         if (instance != null && instance != this) // destroy if we already have one
@@ -24,16 +25,35 @@ public class S_BookRegistry : MonoBehaviour
         D_BookDecision bookDecisionAuxiliar;
         if (!bookAlreadyExists(bookID))
         {
-            bookDecisionAuxiliar = new D_BookDecision(bookID, status, day);
+            bookDecisionAuxiliar = new D_BookDecision(bookID, status, GameManager.instance.day);
             bookDecisions.Add(bookID, bookDecisionAuxiliar);
         }
         else
         {
             bookDecisionAuxiliar = getBookDecision(bookID);
-            bookDecisionAuxiliar.setBookDecision(status, day);
+            bookDecisionAuxiliar.setBookDecision(status, GameManager.instance.day);
+        }
+
+        switch(status)
+        {
+            case BOOK_STATE.Burned:
+                GameManager.instance.suspicionValue -= 3f;
+                GameManager.instance.rebellionValue -= 5.5f;
+                break;
+            case BOOK_STATE.None:
+                break;
+            case BOOK_STATE.Hidden:
+                GameManager.instance.suspicionValue += 5f;
+                GameManager.instance.rebellionValue += 3f;
+                break;
+            case BOOK_STATE.Modified:
+                GameManager.instance.suspicionValue -= 1f;
+                GameManager.instance.rebellionValue -= 1f;
+                break;
         }
     }
 
+    // GETTERS
     bool bookAlreadyExists(int ID)
     {
         foreach(int bookID in bookDecisions.Keys)
@@ -42,7 +62,6 @@ public class S_BookRegistry : MonoBehaviour
         }
         return false;
     }
-
     D_BookDecision getBookDecision(int ID)
     {
         foreach (int bookID in bookDecisions.Keys)
@@ -52,11 +71,7 @@ public class S_BookRegistry : MonoBehaviour
         return null;
     }
 
-    void setNewDay()
-    {
-        day++;
-    }
-    
+    // DEBUG
     public void DebugBookRegistry()
     {
         foreach (var book in bookDecisions)

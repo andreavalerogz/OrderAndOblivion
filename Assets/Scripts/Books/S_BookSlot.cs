@@ -32,6 +32,7 @@ public class S_BookSlot : MonoBehaviour, I_Interact, I_Highlight
     }
 
     // function to take off a book (it returns the book so we can get it in hand again)
+    /*
     public S_BookInstance takeBookOff()
     {
         var bookTaken = currentBook;
@@ -39,6 +40,7 @@ public class S_BookSlot : MonoBehaviour, I_Interact, I_Highlight
         bookTaken.transform.localScale = bookOriginalSize;
         return bookTaken;
     }
+    */
 
     public void Interact(GameObject player)
     {
@@ -77,7 +79,7 @@ public class S_BookSlot : MonoBehaviour, I_Interact, I_Highlight
         }
         else
         {
-            PickDropSC.PickUpBook(takeBookOff());
+            // PickDropSC.PickUpBook(takeBookOff());
         }
     }
 
