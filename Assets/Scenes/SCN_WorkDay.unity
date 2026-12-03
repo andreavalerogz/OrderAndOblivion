@@ -4860,9 +4860,10 @@ GameObject:
   m_Component:
   - component: {fileID: 1068638089}
   - component: {fileID: 1068638093}
-  - component: {fileID: 1068638092}
   - component: {fileID: 1068638091}
+  - component: {fileID: 1068638092}
   - component: {fileID: 1068638090}
+  - component: {fileID: 1068638094}
   m_Layer: 3
   m_Name: Player
   m_TagString: Untagged
@@ -4964,6 +4965,18 @@ CapsuleCollider:
   m_Height: 1.8
   m_Direction: 1
   m_Center: {x: 0, y: 0.9, z: 0}
+--- !u!114 &1068638094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1068638088}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad70685a379cc5242b3ad07c077b1c9a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::S_PlayerController
 --- !u!1 &1078291883
 GameObject:
   m_ObjectHideFlags: 0
@@ -9599,6 +9612,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::S_HUDManager
   workBenchUI: {fileID: 433986427}
   messageUI: {fileID: 0}
+  menuPause: {fileID: 834441116}
 --- !u!114 &1937408465
 MonoBehaviour:
   m_ObjectHideFlags: 0

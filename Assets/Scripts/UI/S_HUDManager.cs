@@ -4,12 +4,6 @@ public class S_HUDManager : MonoBehaviour
 {
     // HUD MANAGER SIGLEtON
     public static S_HUDManager instance;
-
-    [SerializeField] public S_WorkBenchUI workBenchUI;
-    
-
-    [SerializeField] public GameObject messageUI;
-
     private void Awake()
     {
         if (instance != null && instance != this) // destroy if we already have one
@@ -19,10 +13,16 @@ public class S_HUDManager : MonoBehaviour
         }
 
         instance = this; // instance and dont destroy just in case
-        DontDestroyOnLoad(gameObject);
     }
 
-    //
+    [SerializeField] public S_WorkBenchUI workBenchUI;
+
+    [SerializeField] public GameObject messageUI;
+
+    [SerializeField] private GameObject menuPause;
+    private bool isPaused = false;
+
+    // SHOW HIDE WORKBENCH UI
     public void showWBUI(SO_Book book)         
     {
         workBenchUI.updateWBInfo(book);
@@ -32,6 +32,8 @@ public class S_HUDManager : MonoBehaviour
     {
     }
 
+
+    // SHOW HIDE MESSAGE
     public void showMessage(string message)
     {
         messageUI.SetActive(true);
@@ -42,4 +44,13 @@ public class S_HUDManager : MonoBehaviour
     {
         messageUI.SetActive(false);
     }
+
+    // SHOW HIDE PAUSE MENU
+    public void togglePauseMenu()
+    {
+        isPaused = !isPaused;
+        menuPause.SetActive(isPaused);
+        if (isPaused) S_PlayerInputActions.instance.DisablePlayerControls();
+        else S_PlayerInputActions.instance.EnablePlayerControls();
+    }   
 }
