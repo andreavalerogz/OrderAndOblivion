@@ -5,7 +5,7 @@ using UnityEngine;
 public class S_WB_HUD : MonoBehaviour
 {
     [SerializeField] private S_BookAnimatorController book;
-    [SerializeField] private GameObject bookInfoPanel;
+    [SerializeField] private GameObject rulesnfoPanel;
     [SerializeField] private GameObject textPage1;
     [SerializeField] private GameObject textPage2;
     private Animator anim;
@@ -36,7 +36,7 @@ public class S_WB_HUD : MonoBehaviour
     }
 
     public void onInfoClick() {
-        bookInfoPanel.SetActive(true);
+        rulesnfoPanel.SetActive(true);
     }
 
 }

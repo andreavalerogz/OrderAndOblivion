@@ -1,5 +1,7 @@
 using System;
 using UnityEngine;
+using System.Collections.Generic;
+using UnityEngine.Assemblies;
 
 public class GameManager : MonoBehaviour
 {
@@ -23,6 +25,13 @@ public class GameManager : MonoBehaviour
 
     // DATOS : GAME STATE
     [SerializeField] private GameState currentState = new GameState();
+
+    // LISTA DE DIAS : WORKDAYS (SO)
+    [SerializeField] private List<SO_WorkDay> workDayList = new List<SO_WorkDay>();
+    public SO_WorkDay currentWorkDay;
+
+    // START DAY
+    [SerializeField] private GameObject bookSpawner;
 
     // VALUES
     public float suspicionValue
@@ -61,4 +70,35 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    // WORKDAY START
+    public void startWorkDay()
+    {
+        currentWorkDay = getCurrentWorkDay();
+        if(currentWorkDay != null) // if its not null (porfa)
+        {
+            bookSpawner.SetActive(true);
+        }
+    }
+
+    SO_WorkDay getCurrentWorkDay()
+    {
+        foreach (SO_WorkDay workday in workDayList)
+        {
+            if (workday.getDay() == day)
+            {
+                return workday;
+            }
+        }
+        return null;
+    }
+
+    public void finishDay() { day++; }
+
+
+    // START
+
+    private void Start()
+    {
+        startWorkDay();
+    }
 }

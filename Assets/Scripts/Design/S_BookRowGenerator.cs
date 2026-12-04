@@ -10,7 +10,9 @@ public class S_BookRowGenerator : MonoBehaviour
     [SerializeField] private float shelveMargin = 0.05f;
     [SerializeField] private Vector3 rowDirection = Vector3.right;
     [SerializeField] private GameObject emptyRow;
-    [SerializeField] private Quaternion bookRotation = Quaternion.identity; 
+    [SerializeField] private Quaternion bookRotation = Quaternion.identity;
+
+    [SerializeField] private GameObject bShelf;
     [ContextMenu("Generar Fila")]
     public void GenerarFila()
     {
@@ -24,6 +26,8 @@ public class S_BookRowGenerator : MonoBehaviour
             newEmptyRow.transform.localPosition = rowDirection * distancia;
             newEmptyRow.transform.localRotation = bookRotation;
             newEmptyRow.transform.localScale = emptyRow.transform.localScale;
+
+            newEmptyRow.GetComponent<S_BookSlot>().setBShelf(bShelf);
         }
     }
 }

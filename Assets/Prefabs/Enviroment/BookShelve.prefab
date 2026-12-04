@@ -1,5 +1,109 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2070702235437673061
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7414139817659564239}
+  - component: {fileID: 1877131333688288678}
+  m_Layer: 0
+  m_Name: Row2
+  m_TagString: Archive
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7414139817659564239
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2070702235437673061}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 0.574, y: 0.84, z: -0.044}
+  m_LocalScale: {x: 1, y: 1, z: 0.8333331}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3108469640221612773}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1877131333688288678
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2070702235437673061}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c057ae1f089e584396af655a31e9bbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::S_BookRowGenerator
+  rowNumber: 1
+  quantity: 9
+  marginOffset: 0.15
+  shelveMargin: 0.05
+  rowDirection: {x: 0, y: 0, z: 1}
+  emptyRow: {fileID: 9138106698501981128, guid: 4d6fbd47c77c1f64797c05df8eee775f, type: 3}
+  bookRotation: {x: 0, y: -0.70710677, z: 0, w: 0.70710677}
+  bShelf: {fileID: 0}
+--- !u!1 &6222122058255081806
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5054947752147972835}
+  - component: {fileID: 6443622223389319927}
+  m_Layer: 0
+  m_Name: Row
+  m_TagString: Archive
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5054947752147972835
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6222122058255081806}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 0.574, y: 1.77, z: -0.044}
+  m_LocalScale: {x: 1, y: 1, z: 0.8333331}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3108469640221612773}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6443622223389319927
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6222122058255081806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c057ae1f089e584396af655a31e9bbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::S_BookRowGenerator
+  rowNumber: 1
+  quantity: 9
+  marginOffset: 0.15
+  shelveMargin: 0.05
+  rowDirection: {x: 0, y: 0, z: 1}
+  emptyRow: {fileID: 9138106698501981128, guid: 4d6fbd47c77c1f64797c05df8eee775f, type: 3}
+  bookRotation: {x: 0, y: -0.70710677, z: 0, w: 0.70710677}
+  bShelf: {fileID: 0}
 --- !u!1 &8662998009118163024
 GameObject:
   m_ObjectHideFlags: 0
@@ -10,9 +114,10 @@ GameObject:
   m_Component:
   - component: {fileID: 8497341679752385822}
   - component: {fileID: 1574835710155911413}
+  - component: {fileID: 823976571938504435}
   m_Layer: 0
   m_Name: BookShelve
-  m_TagString: Untagged
+  m_TagString: Archive
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -54,6 +159,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.61575395, y: 2.8294935, z: 1.8197634}
   m_Center: {x: -0.0034447014, y: 1.3434134, z: -0.005280137}
+--- !u!114 &823976571938504435
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8662998009118163024}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb924b0b5d4d95448a1cb2614376e4f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::S_BookShelf
+  bShelfGenre: 2
 --- !u!1001 &3218167001675709710
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -122,6 +240,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: bookshelf02
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: a3983b867daccf048a865e6b492abf62, type: 3}
+      propertyPath: m_TagString
+      value: Archive
+      objectReference: {fileID: 0}
     - target: {fileID: 3202984525959183420, guid: a3983b867daccf048a865e6b492abf62, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -129,7 +251,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: -8700617353114198275, guid: a3983b867daccf048a865e6b492abf62, type: 3}
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: a3983b867daccf048a865e6b492abf62, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5054947752147972835}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: a3983b867daccf048a865e6b492abf62, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7414139817659564239}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a3983b867daccf048a865e6b492abf62, type: 3}
 --- !u!4 &3108469640221612773 stripped

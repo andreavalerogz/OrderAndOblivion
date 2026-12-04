@@ -18,4 +18,6 @@ public class S_BookInstance : MonoBehaviour, I_Interact, I_Highlight
     {
         if (outline != null) outline.enabled = value;
     }
+
+    public void setBookData(SO_Book _bookData) { bookData = _bookData; }
 }

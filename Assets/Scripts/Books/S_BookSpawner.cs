@@ -1,0 +1,23 @@
+using Unity.VisualScripting;
+using UnityEngine;
+
+public class S_BookSpawner : MonoBehaviour
+{
+    SO_WorkDay workday;
+    [SerializeField] private GameObject bookPrefab;
+    private void OnEnable()
+    {
+        workday = GameManager.instance.currentWorkDay;
+        spawnBooks();
+    }
+    public void spawnBooks()
+    {
+        if (workday == null) return;
+        foreach(SO_Book bookData in workday.booksInWorkDay)
+        {
+            GameObject newBook = Instantiate(bookPrefab, transform.position, Quaternion.identity);
+            newBook.GetComponent<S_BookInstance>().setBookData(bookData);
+            newBook.transform.SetParent(gameObject.transform);
+        }
+    }
+}

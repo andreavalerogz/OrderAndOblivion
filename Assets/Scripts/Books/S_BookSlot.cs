@@ -9,7 +9,7 @@ public class S_BookSlot : MonoBehaviour, I_Interact, I_Highlight
     public S_BookInstance currentBook { get; private set; } // book in the slot
     public bool isFree => currentBook == null; // if its free or not (default depends on the current book) 
 
-    // place
+    // PLACE BOOK
     [SerializeField] private Vector3 bookPlacedSize = new Vector3(3f, 3f, 3f);
     [SerializeField] private Transform inFrontAnchor;
     [SerializeField] private float transitionTime = .3f;
@@ -21,10 +21,19 @@ public class S_BookSlot : MonoBehaviour, I_Interact, I_Highlight
 
     [SerializeField] private GameObject bookSlotGhost;
 
+    // BOOK SHELF
+    [SerializeField] private GameObject bShelfParent;
+    public void setBShelf(GameObject bshelf)
+    {
+        bShelfParent = bshelf;
+    }
+
+
     // function to try to place it
     public bool tryToPlace(S_BookInstance book)
     {
         if (!isFree) return false; // if it isnt free returns false
+        if (bShelfParent.GetComponent<S_BookShelf>().bShelfGenre != book.bookData.genre) return false;
         // if it is free, we save the book in currentBook and we place it in the anchor (and we parent the book to it) returns true
         currentBook = book;
         placeAnim = StartCoroutine(PlaceBook(book));
@@ -48,15 +57,14 @@ public class S_BookSlot : MonoBehaviour, I_Interact, I_Highlight
 
         if (isFree)
         {
-            setHighlight(false);
-            Debug.Log("placing book");
             S_BookInstance topBook = S_BookManager.instance.getTopBook();
             if (topBook != null)
             {
                 bool isBookPlaced = tryToPlace(topBook);
                 if (isBookPlaced)
                 {
-                    Debug.Log("book placed");
+                    Debug.Log("placing book");
+                    setHighlight(false);
                     S_BookManager.instance.removeTopBook();
                     switch(getParentTag())
                     {

@@ -4,6 +4,8 @@ public class S_PlayerInteract : MonoBehaviour
 {
     LayerMask interactuableMask; // pickup layer
     [SerializeField] private float maxDistance = 20f;
+
+    // OUTLINE
     GameObject currentTarget;
     I_Highlight currentHighlight;
 
@@ -15,6 +17,7 @@ public class S_PlayerInteract : MonoBehaviour
     // outline.enabled
     void Update()
     {
+        // what are we lookin?
         calculateTarget();
 
         if (S_PlayerInputActions.instance.inputs.Player.Interact.WasPressedThisFrame()) // player presses E
@@ -27,14 +30,17 @@ public class S_PlayerInteract : MonoBehaviour
     {
         GameObject newTarget = null;
         RaycastHit hit;
+        // if it hits we have a target
         if (Physics.Raycast(transform.position, transform.forward, out hit, maxDistance, interactuableMask))
         {
             newTarget = hit.collider.gameObject;
             // Debug.Log("Did Hit w: " + newTarget.name);
         }
 
+        // if its the same one as last time (we didnt change looking) returns
         if (newTarget == currentTarget) return;
 
+        // sets the outline false to the last one, and changes the target (and its highlight to on)
         setOutline(currentHighlight, false);
         currentTarget = newTarget;
         if (newTarget != null)

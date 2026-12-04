@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEngine.Rendering.DebugUI;
 
 // MANAGES ALL THE INFORMAPTION OF THE PLAYERS BOOKS (SINGLETON)
 public class S_BookManager : MonoBehaviour
@@ -10,9 +9,6 @@ public class S_BookManager : MonoBehaviour
 
     public Stack<S_BookInstance> booksInHand = new Stack<S_BookInstance>();
     public SO_Book topBookData;
-
-    // LIST OF BOOKS of the DAY
-    public List<GameObject> booksInWorkDay = new List<GameObject>();
 
     // EVENTS
     public event Action<SO_Book> onBookChanged; // EVENT if we change the book in hand!
@@ -26,7 +22,7 @@ public class S_BookManager : MonoBehaviour
         }
         instance = this; // instance and dont destroy just in case
 
-        getBooks();
+        // getBooks();
     }
 
     public void UpdateTopBook()
@@ -49,6 +45,9 @@ public class S_BookManager : MonoBehaviour
         UpdateTopBook();
     }
 
+
+    /*
+
     // get all child books
     private void getBooks()
     {
@@ -60,4 +59,5 @@ public class S_BookManager : MonoBehaviour
             }
         }
     }
+    */
 }
