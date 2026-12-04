@@ -381,6 +381,15 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""LeftButton"",
+                    ""type"": ""Button"",
+                    ""id"": ""0b8698fa-0968-4dbd-9173-9ae3d9525475"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -392,6 +401,17 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Exit"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""6d791dfd-3443-437f-ade8-1715fef4b176"",
+                    ""path"": ""<Mouse>/leftButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""LeftButton"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -473,6 +493,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         // WorkBench
         m_WorkBench = asset.FindActionMap("WorkBench", throwIfNotFound: true);
         m_WorkBench_Exit = m_WorkBench.FindAction("Exit", throwIfNotFound: true);
+        m_WorkBench_LeftButton = m_WorkBench.FindAction("LeftButton", throwIfNotFound: true);
     }
 
     ~@InputSystem_Actions()
@@ -781,6 +802,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     private readonly InputActionMap m_WorkBench;
     private List<IWorkBenchActions> m_WorkBenchActionsCallbackInterfaces = new List<IWorkBenchActions>();
     private readonly InputAction m_WorkBench_Exit;
+    private readonly InputAction m_WorkBench_LeftButton;
     /// <summary>
     /// Provides access to input actions defined in input action map "WorkBench".
     /// </summary>
@@ -796,6 +818,10 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "WorkBench/Exit".
         /// </summary>
         public InputAction @Exit => m_Wrapper.m_WorkBench_Exit;
+        /// <summary>
+        /// Provides access to the underlying input action "WorkBench/LeftButton".
+        /// </summary>
+        public InputAction @LeftButton => m_Wrapper.m_WorkBench_LeftButton;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -825,6 +851,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @Exit.started += instance.OnExit;
             @Exit.performed += instance.OnExit;
             @Exit.canceled += instance.OnExit;
+            @LeftButton.started += instance.OnLeftButton;
+            @LeftButton.performed += instance.OnLeftButton;
+            @LeftButton.canceled += instance.OnLeftButton;
         }
 
         /// <summary>
@@ -839,6 +868,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @Exit.started -= instance.OnExit;
             @Exit.performed -= instance.OnExit;
             @Exit.canceled -= instance.OnExit;
+            @LeftButton.started -= instance.OnLeftButton;
+            @LeftButton.performed -= instance.OnLeftButton;
+            @LeftButton.canceled -= instance.OnLeftButton;
         }
 
         /// <summary>
@@ -1002,5 +1034,12 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnExit(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "LeftButton" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnLeftButton(InputAction.CallbackContext context);
     }
 }

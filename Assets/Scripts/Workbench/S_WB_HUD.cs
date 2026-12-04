@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -8,6 +9,9 @@ public class S_WB_HUD : MonoBehaviour
     [SerializeField] private GameObject rulesnfoPanel;
     [SerializeField] private GameObject textPage1;
     [SerializeField] private GameObject textPage2;
+
+    [SerializeField] private GameObject PagePanel;
+    [SerializeField] private TextMeshProUGUI testText;
     private Animator anim;
 
     private void Awake()
@@ -37,6 +41,12 @@ public class S_WB_HUD : MonoBehaviour
 
     public void onInfoClick() {
         rulesnfoPanel.SetActive(true);
+    }
+
+    public void onPageClick()
+    {
+        PagePanel.SetActive(true);
+        PagePanel.GetComponent<S_Page>().initText(testText.text);
     }
 
 }

@@ -35,8 +35,5 @@ public class S_CrossWords : MonoBehaviour
             wordEnd[i] = info.characterInfo[wordInfo.lastCharacterIndex].index;
             isCrossed[i] = false;
         }
-
-        
-
     }
 }
