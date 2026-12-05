@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Windows;
 
 public class S_HUDManager : MonoBehaviour
 {
@@ -50,7 +52,12 @@ public class S_HUDManager : MonoBehaviour
     {
         isPaused = !isPaused;
         menuPause.SetActive(isPaused);
-        if (isPaused) S_PlayerInputActions.instance.DisablePlayerControls();
-        else S_PlayerInputActions.instance.EnablePlayerControls();
+        if (isPaused) { 
+            S_PlayerInputActions.instance.DisablePlayerControls();
+        }
+        else { 
+            S_PlayerInputActions.instance.EnablePlayerControls();
+
+        }
     }   
 }

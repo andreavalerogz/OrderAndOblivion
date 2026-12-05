@@ -4,6 +4,7 @@ public class S_BookInstance : MonoBehaviour, I_Interact, I_Highlight
 {
     public SO_Book bookData;
     Outline outline;
+    public bool isModified = false;
 
     private void Awake()
     {
