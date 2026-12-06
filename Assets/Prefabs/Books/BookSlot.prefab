@@ -137,6 +137,8 @@ MonoBehaviour:
   inFrontAnchor: {fileID: 2206496958810540623}
   transitionTime: 0.3
   bookSlotGhost: {fileID: 4372726500675229255}
+  bShelfParent: {fileID: 0}
+  insertbook: {fileID: 8300000, guid: d0cfe0e6298afb947b32bef7a0a80cd9, type: 3}
 --- !u!114 &2821379810606764168
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40caffddd30d9c9418eaff7be2bdb910, type: 3}
   m_Name: Book8
   m_EditorClassIdentifier: Assembly-CSharp::SCO_
-  title: 'Central Heating Manual '
+  title: 'Heat Manual '
   author: Hugo Veldt
   ID: 7
   pages: []
@@ -21,4 +21,6 @@ MonoBehaviour:
   genre: 7
   hasPropaganda: 0
   hasHiddenMessage: 0
-  suspitionPercent: 0.11
+  suspicionPercent: 0
+  page1: 
+  page2: 

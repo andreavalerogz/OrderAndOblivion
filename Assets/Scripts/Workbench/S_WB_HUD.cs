@@ -7,15 +7,23 @@ public class S_WB_HUD : MonoBehaviour
 {
     [SerializeField] private S_BookAnimatorController book;
     [SerializeField] private GameObject rulesnfoPanel;
-    [SerializeField] private GameObject textPage1;
-    [SerializeField] private GameObject textPage2;
+
+    // PAGES
+    [SerializeField] private GameObject passPage;
+    [SerializeField] private GameObject backPage;
+    [SerializeField] private GameObject page1;
+    [SerializeField] private GameObject page2;
 
     [SerializeField] private GameObject PagePanel;
     [SerializeField] private GameObject BookInfoPanel;
     [SerializeField] private GameObject RulesPanel;
 
     [SerializeField] private TextMeshProUGUI testText;
+    bool isOpened = false;
     private Animator anim;
+
+    // SOUND
+    [SerializeField] private AudioClip pageSound;
 
     private void Awake()
     {
@@ -24,22 +32,33 @@ public class S_WB_HUD : MonoBehaviour
 
     private void OnEnable()
     {
-        textPage1.SetActive(false);
-        textPage2.SetActive(false);
+        passPage.SetActive(true);
+        backPage.SetActive(false);
     }
     public void onPassPageClick()
     {
         Debug.Log("opening book");
+
         book.GetComponent<Animator>().SetTrigger("open");
         book.GetComponent<Animator>().ResetTrigger("close");
+        S_AudioManager.instance.playAudioSound(pageSound, .8f);
+        backPage.SetActive(true);
+        passPage.SetActive(false);
+
+        page1.SetActive(true);
+        page2.SetActive(true);
     }
 
     public void onBackPageClick()
     {
-        textPage1.SetActive(false);
-        textPage2.SetActive(false);
+        passPage.SetActive(true);
+        backPage.SetActive(false);
         book.GetComponent<Animator>().SetTrigger("close");
         book.GetComponent<Animator>().ResetTrigger("open");
+        S_AudioManager.instance.playAudioSound(pageSound, .8f);
+
+        page1.SetActive(false);
+        page2.SetActive(false);
     }
 
     public void onInfoClick() {

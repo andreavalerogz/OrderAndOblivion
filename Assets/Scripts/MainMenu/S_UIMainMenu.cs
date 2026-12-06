@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 using UnityEngine.SceneManagement;
 
 public class S_UIMainMenu : MonoBehaviour
@@ -12,4 +14,21 @@ public class S_UIMainMenu : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
 
+    [SerializeField] private GameObject StartMenu;
+    [SerializeField] private GameObject MainMenu;
+
+    private void Awake()
+    {
+        StartMenu.SetActive(true);
+        MainMenu.SetActive(false);
+    }
+
+    private void Update()
+    {
+        if(Keyboard.current.anyKey.wasPressedThisFrame)
+        {
+            MainMenu.SetActive(true);
+            StartMenu.SetActive(false);
+        }
+    }
 }

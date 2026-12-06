@@ -28,6 +28,8 @@ public class S_BookSlot : MonoBehaviour, I_Interact, I_Highlight
         bShelfParent = bshelf;
     }
 
+    // AUDIO
+    [SerializeField] private AudioClip insertbook;
 
     // function to try to place it
     public bool tryToPlace(S_BookInstance book, string parentTag)
@@ -102,6 +104,7 @@ public class S_BookSlot : MonoBehaviour, I_Interact, I_Highlight
         book.transform.SetParent(anchor, true);
         Vector3 frontPoint = anchor.InverseTransformPoint(inFrontAnchor.position);
         yield return MoveBook(book, frontPoint, Quaternion.identity, bookPlacedSize, transitionTime);
+        S_AudioManager.instance.playAudioSound(insertbook, .1f);
         yield return MoveBook(book, Vector3.zero, Quaternion.identity, bookPlacedSize, transitionTime);
 
     }

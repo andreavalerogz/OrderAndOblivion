@@ -798,6 +798,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 318238651}
   bShelfParent: {fileID: 1507646590}
+  insertbook: {fileID: 0}
 --- !u!65 &45877258
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1485,6 +1486,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 41645921}
   bShelfParent: {fileID: 327304296}
+  insertbook: {fileID: 0}
 --- !u!65 &98057754
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1579,6 +1581,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1335266639}
   bShelfParent: {fileID: 515743974}
+  insertbook: {fileID: 0}
 --- !u!65 &99012231
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1873,6 +1876,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 853416582}
   bShelfParent: {fileID: 515743974}
+  insertbook: {fileID: 0}
 --- !u!65 &137409306
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2039,7 +2043,9 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 1465934747156912882, guid: 66160d2fb06f57f4791c598606fec8b9, type: 3}
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4104286811107071765, guid: 66160d2fb06f57f4791c598606fec8b9, type: 3}
+    - {fileID: 112244651255966443, guid: 66160d2fb06f57f4791c598606fec8b9, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5780652060213069920, guid: 66160d2fb06f57f4791c598606fec8b9, type: 3}
@@ -2239,6 +2245,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1380547558}
   bShelfParent: {fileID: 635441173}
+  insertbook: {fileID: 8300000, guid: d0cfe0e6298afb947b32bef7a0a80cd9, type: 3}
 --- !u!65 &157921651
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2454,6 +2461,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1790528870}
   bShelfParent: {fileID: 327304296}
+  insertbook: {fileID: 0}
 --- !u!65 &171504797
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2959,6 +2967,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1261461084}
   bShelfParent: {fileID: 515743974}
+  insertbook: {fileID: 0}
 --- !u!65 &199553838
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3476,6 +3485,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 642438502}
   bShelfParent: {fileID: 1507646590}
+  insertbook: {fileID: 0}
 --- !u!65 &245528930
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3570,6 +3580,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1993414581}
   bShelfParent: {fileID: 515743974}
+  insertbook: {fileID: 0}
 --- !u!65 &246976610
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4282,6 +4293,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1481224304}
   bShelfParent: {fileID: 822627991}
+  insertbook: {fileID: 0}
 --- !u!65 &287676335
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4376,6 +4388,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1376535379}
   bShelfParent: {fileID: 327304296}
+  insertbook: {fileID: 0}
 --- !u!65 &294530545
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4503,6 +4516,135 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 958086278}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &309871169
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 309871171}
+  - component: {fileID: 309871170}
+  m_Layer: 0
+  m_Name: AmbientMusic
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!82 &309871170
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 309871169}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 4e1c91910aebdc04c81158fe997d5dc1, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 0.05
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &309871171
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 309871169}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1683737047}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &316086475
 GameObject:
@@ -4953,6 +5095,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 366724142}
   bShelfParent: {fileID: 1507646590}
+  insertbook: {fileID: 0}
 --- !u!65 &352023549
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5078,6 +5221,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1844942766}
   bShelfParent: {fileID: 635441173}
+  insertbook: {fileID: 8300000, guid: d0cfe0e6298afb947b32bef7a0a80cd9, type: 3}
 --- !u!65 &355969076
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5370,6 +5514,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 674287174}
   bShelfParent: {fileID: 822627991}
+  insertbook: {fileID: 0}
 --- !u!65 &362122280
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5409,7 +5554,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &365569332
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5442,7 +5587,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.12941177}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5686,6 +5831,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1856363688}
   bShelfParent: {fileID: 635441173}
+  insertbook: {fileID: 8300000, guid: d0cfe0e6298afb947b32bef7a0a80cd9, type: 3}
 --- !u!65 &376298158
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5976,6 +6122,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1600863584}
   bShelfParent: {fileID: 822627991}
+  insertbook: {fileID: 0}
 --- !u!65 &378569862
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6163,6 +6310,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1516887859}
   bShelfParent: {fileID: 327304296}
+  insertbook: {fileID: 0}
 --- !u!65 &397960415
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6281,8 +6429,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4291940817
+  m_fontColor: {r: 0.81886786, g: 0.81886786, b: 0.81886786, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -6537,8 +6685,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76c24d35158edb9498ae960df0894094, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::S_BookAnimatorController
-  textPage1: {fileID: 1489176832}
-  textPage2: {fileID: 863354417}
+  textPage1: {fileID: 0}
+  textPage2: {fileID: 0}
 --- !u!1 &422641466
 GameObject:
   m_ObjectHideFlags: 0
@@ -6648,6 +6796,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 159073363}
   bShelfParent: {fileID: 635441173}
+  insertbook: {fileID: 8300000, guid: d0cfe0e6298afb947b32bef7a0a80cd9, type: 3}
 --- !u!65 &428131537
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6846,15 +6995,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: Day 0
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 6d18a6814436126439b82a67fd6475cc, type: 2}
-  m_sharedMaterial: {fileID: -7478859276324972980, guid: 6d18a6814436126439b82a67fd6475cc, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 39992b40e492ef64999bfe6b1863fe4e, type: 2}
+  m_sharedMaterial: {fileID: -28399440363557344, guid: 39992b40e492ef64999bfe6b1863fe4e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4289244338
+  m_fontColor: {r: 0.6981132, g: 0.6763356, b: 0.6572802, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -7286,6 +7435,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1954520297}
   bShelfParent: {fileID: 1507646590}
+  insertbook: {fileID: 0}
 --- !u!65 &477737611
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -7380,6 +7530,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 206357898}
   bShelfParent: {fileID: 1507646590}
+  insertbook: {fileID: 0}
 --- !u!65 &478589026
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -8496,6 +8647,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1111507623}
   bShelfParent: {fileID: 635441173}
+  insertbook: {fileID: 8300000, guid: d0cfe0e6298afb947b32bef7a0a80cd9, type: 3}
 --- !u!65 &560828988
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -8936,6 +9088,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 2031114152}
   bShelfParent: {fileID: 822627991}
+  insertbook: {fileID: 0}
 --- !u!65 &585403436
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -9746,6 +9899,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1653470362}
   bShelfParent: {fileID: 635441173}
+  insertbook: {fileID: 8300000, guid: d0cfe0e6298afb947b32bef7a0a80cd9, type: 3}
 --- !u!65 &640406385
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10023,6 +10177,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 197454954}
   bShelfParent: {fileID: 515743974}
+  insertbook: {fileID: 0}
 --- !u!65 &655696799
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10269,6 +10424,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1080666656}
   bShelfParent: {fileID: 515743974}
+  insertbook: {fileID: 0}
 --- !u!65 &680920949
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10500,6 +10656,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 954787178}
   bShelfParent: {fileID: 1507646590}
+  insertbook: {fileID: 0}
 --- !u!65 &692068381
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -11272,6 +11429,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1772983766}
   bShelfParent: {fileID: 327304296}
+  insertbook: {fileID: 0}
 --- !u!65 &767635071
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -11534,6 +11692,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1298599687}
   bShelfParent: {fileID: 1507646590}
+  insertbook: {fileID: 0}
 --- !u!65 &771288382
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -11721,6 +11880,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 2074677267}
   bShelfParent: {fileID: 327304296}
+  insertbook: {fileID: 0}
 --- !u!65 &783197497
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -11776,7 +11936,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -92, y: -941}
+  m_AnchoredPosition: {x: -92, y: -67}
   m_SizeDelta: {x: 200, y: 100}
   m_Pivot: {x: 1, y: 1}
 --- !u!1 &793848512
@@ -11852,6 +12012,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 180099037}
   bShelfParent: {fileID: 327304296}
+  insertbook: {fileID: 0}
 --- !u!65 &793848516
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -12327,6 +12488,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 250800767}
   bShelfParent: {fileID: 327304296}
+  insertbook: {fileID: 0}
 --- !u!65 &839281386
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -12542,6 +12704,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 254585028}
   bShelfParent: {fileID: 1507646590}
+  insertbook: {fileID: 0}
 --- !u!65 &847603122
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -12762,6 +12925,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1350033527}
   bShelfParent: {fileID: 1507646590}
+  insertbook: {fileID: 0}
 --- !u!65 &854142539
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -12783,11 +12947,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.15, y: 0.6, z: 0.4}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!1 &863354417 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 112244651255966443, guid: 66160d2fb06f57f4791c598606fec8b9, type: 3}
-  m_PrefabInstance: {fileID: 147885831}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &870246834
 GameObject:
   m_ObjectHideFlags: 0
@@ -12892,6 +13051,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1426614685}
   bShelfParent: {fileID: 1836447476}
+  insertbook: {fileID: 0}
 --- !u!65 &872090561
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -13107,6 +13267,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 2042404432}
   bShelfParent: {fileID: 515743974}
+  insertbook: {fileID: 0}
 --- !u!65 &881737097
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -13402,6 +13563,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 485941567}
   bShelfParent: {fileID: 1507646590}
+  insertbook: {fileID: 0}
 --- !u!65 &895198915
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -13648,6 +13810,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1035416398}
   bShelfParent: {fileID: 1836447476}
+  insertbook: {fileID: 0}
 --- !u!65 &913968624
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -13804,6 +13967,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1015255518}
   bShelfParent: {fileID: 822627991}
+  insertbook: {fileID: 0}
 --- !u!65 &934265167
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -13929,6 +14093,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 716588161}
   bShelfParent: {fileID: 822627991}
+  insertbook: {fileID: 0}
 --- !u!65 &940601797
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -14023,6 +14188,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1986919587}
   bShelfParent: {fileID: 822627991}
+  insertbook: {fileID: 0}
 --- !u!65 &943580485
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -14182,6 +14348,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 588029283}
   bShelfParent: {fileID: 327304296}
+  insertbook: {fileID: 0}
 --- !u!65 &946824654
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -14397,6 +14564,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1756233142}
   bShelfParent: {fileID: 1507646590}
+  insertbook: {fileID: 0}
 --- !u!65 &957454258
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -14491,6 +14659,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 539657531}
   bShelfParent: {fileID: 1507646590}
+  insertbook: {fileID: 0}
 --- !u!65 &958086281
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -14815,6 +14984,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 247208203}
   bShelfParent: {fileID: 1507646590}
+  insertbook: {fileID: 0}
 --- !u!65 &1000690585
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -15406,6 +15576,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 71869309}
   bShelfParent: {fileID: 327304296}
+  insertbook: {fileID: 0}
 --- !u!65 &1023424786
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -15531,6 +15702,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 361122191}
   bShelfParent: {fileID: 635441173}
+  insertbook: {fileID: 8300000, guid: d0cfe0e6298afb947b32bef7a0a80cd9, type: 3}
 --- !u!65 &1029178667
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -16027,6 +16199,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1423051393}
   bShelfParent: {fileID: 1507646590}
+  insertbook: {fileID: 0}
 --- !u!65 &1051307040
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -16442,6 +16615,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 740631895}
   bShelfParent: {fileID: 1836447476}
+  insertbook: {fileID: 0}
 --- !u!65 &1078291887
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -16662,6 +16836,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 377163643}
   bShelfParent: {fileID: 1836447476}
+  insertbook: {fileID: 0}
 --- !u!65 &1085283111
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -16787,6 +16962,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1334649932}
   bShelfParent: {fileID: 515743974}
+  insertbook: {fileID: 0}
 --- !u!65 &1091231713
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -17838,6 +18014,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 114351377}
   bShelfParent: {fileID: 1836447476}
+  insertbook: {fileID: 0}
 --- !u!65 &1190766575
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -17932,6 +18109,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 272269146}
   bShelfParent: {fileID: 822627991}
+  insertbook: {fileID: 0}
 --- !u!65 &1199212533
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -18536,6 +18714,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1971609484}
   bShelfParent: {fileID: 515743974}
+  insertbook: {fileID: 0}
 --- !u!65 &1250181746
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -19347,6 +19526,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1287456405}
   bShelfParent: {fileID: 327304296}
+  insertbook: {fileID: 0}
 --- !u!65 &1307378882
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -19441,6 +19621,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 187333650}
   bShelfParent: {fileID: 515743974}
+  insertbook: {fileID: 0}
 --- !u!65 &1309481707
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -19640,6 +19821,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1832165010}
   bShelfParent: {fileID: 635441173}
+  insertbook: {fileID: 8300000, guid: d0cfe0e6298afb947b32bef7a0a80cd9, type: 3}
 --- !u!65 &1324431910
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -19734,6 +19916,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 2011704085}
   bShelfParent: {fileID: 635441173}
+  insertbook: {fileID: 8300000, guid: d0cfe0e6298afb947b32bef7a0a80cd9, type: 3}
 --- !u!65 &1326741669
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -19828,6 +20011,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1230095088}
   bShelfParent: {fileID: 822627991}
+  insertbook: {fileID: 0}
 --- !u!65 &1330807362
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -20301,6 +20485,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 564923494}
   bShelfParent: {fileID: 635441173}
+  insertbook: {fileID: 8300000, guid: d0cfe0e6298afb947b32bef7a0a80cd9, type: 3}
 --- !u!65 &1343157189
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -20972,7 +21157,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1371279117
 RectTransform:
   m_ObjectHideFlags: 0
@@ -21075,12 +21260,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::S_WB_HUD
   book: {fileID: 421842294}
   rulesnfoPanel: {fileID: 1083028631}
-  textPage1: {fileID: 1489176832}
-  textPage2: {fileID: 863354417}
+  passPage: {fileID: 1367329860}
+  backPage: {fileID: 2044995271}
+  page1: {fileID: 1497528701}
+  page2: {fileID: 365569331}
   PagePanel: {fileID: 2111322267}
   BookInfoPanel: {fileID: 190184188}
   RulesPanel: {fileID: 1083028631}
   testText: {fileID: 1004419323}
+  pageSound: {fileID: 8300000, guid: 1a187edd3c952774b869aba98b9489ad, type: 3}
 --- !u!1 &1376535379
 GameObject:
   m_ObjectHideFlags: 0
@@ -21176,6 +21364,135 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5054947752147972835, guid: 5bb18677196fbe145ad01bc955957900, type: 3}
   m_PrefabInstance: {fileID: 638950165}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1380490152
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1380490153}
+  - component: {fileID: 1380490154}
+  m_Layer: 0
+  m_Name: BackgroundMusic
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1380490153
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1380490152}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1683737047}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &1380490154
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1380490152}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: b646b43b5c0f4fd4195e942ef5bf21dd, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 0.05
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1380547558
 GameObject:
   m_ObjectHideFlags: 0
@@ -21339,6 +21656,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1762974035}
   bShelfParent: {fileID: 822627991}
+  insertbook: {fileID: 0}
 --- !u!65 &1387340749
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -21464,6 +21782,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1974664917}
   bShelfParent: {fileID: 515743974}
+  insertbook: {fileID: 0}
 --- !u!65 &1406011562
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -21558,6 +21877,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 9286915}
   bShelfParent: {fileID: 327304296}
+  insertbook: {fileID: 0}
 --- !u!65 &1413973881
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -22064,6 +22384,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1766927416}
   bShelfParent: {fileID: 635441173}
+  insertbook: {fileID: 8300000, guid: d0cfe0e6298afb947b32bef7a0a80cd9, type: 3}
 --- !u!65 &1447837559
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -22237,11 +22558,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1481224304}
   m_Mesh: {fileID: -7616999707623350787, guid: 2a7d6804e66a4b84ca756e42996d12f1, type: 3}
---- !u!1 &1489176832 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4104286811107071765, guid: 66160d2fb06f57f4791c598606fec8b9, type: 3}
-  m_PrefabInstance: {fileID: 147885831}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1489897560
 GameObject:
   m_ObjectHideFlags: 0
@@ -22424,6 +22740,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 879014290}
   bShelfParent: {fileID: 635441173}
+  insertbook: {fileID: 8300000, guid: d0cfe0e6298afb947b32bef7a0a80cd9, type: 3}
 --- !u!65 &1490618067
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -22661,6 +22978,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 839049282}
   bShelfParent: {fileID: 1836447476}
+  insertbook: {fileID: 0}
 --- !u!65 &1497492384
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -22700,7 +23018,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1497528702
 RectTransform:
   m_ObjectHideFlags: 0
@@ -22733,7 +23051,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.12941177}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -23386,6 +23704,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 558962314}
   bShelfParent: {fileID: 1507646590}
+  insertbook: {fileID: 0}
 --- !u!65 &1521586165
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -23511,6 +23830,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 798339563}
   bShelfParent: {fileID: 822627991}
+  insertbook: {fileID: 0}
 --- !u!65 &1549573747
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -23636,6 +23956,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 2145354150}
   bShelfParent: {fileID: 515743974}
+  insertbook: {fileID: 0}
 --- !u!65 &1559702983
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -23867,6 +24188,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 602047398}
   bShelfParent: {fileID: 822627991}
+  insertbook: {fileID: 0}
 --- !u!65 &1580747999
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -23961,6 +24283,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 276614199}
   bShelfParent: {fileID: 1507646590}
+  insertbook: {fileID: 0}
 --- !u!65 &1583990353
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -24055,6 +24378,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 49217804}
   bShelfParent: {fileID: 822627991}
+  insertbook: {fileID: 0}
 --- !u!65 &1592977443
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -24301,6 +24625,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 705927331}
   bShelfParent: {fileID: 515743974}
+  insertbook: {fileID: 0}
 --- !u!65 &1604471717
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -24813,6 +25138,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1221554856}
   bShelfParent: {fileID: 327304296}
+  insertbook: {fileID: 0}
 --- !u!65 &1635322099
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -25080,6 +25406,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1515642947}
   bShelfParent: {fileID: 822627991}
+  insertbook: {fileID: 0}
 --- !u!65 &1648468612
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -25295,6 +25622,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 628450972}
   bShelfParent: {fileID: 635441173}
+  insertbook: {fileID: 8300000, guid: d0cfe0e6298afb947b32bef7a0a80cd9, type: 3}
 --- !u!65 &1653766206
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -25477,6 +25805,151 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -399.99997, y: -200}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1683737044
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1683737047}
+  - component: {fileID: 1683737046}
+  - component: {fileID: 1683737045}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!82 &1683737045
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1683737044}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &1683737046
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1683737044}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85fc4107120e65c4a931f7f08d62108d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::S_AudioManager
+  ambientSource: {fileID: 309871170}
+--- !u!4 &1683737047
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1683737044}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 556.77716, y: 542.52203, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 309871171}
+  - {fileID: 1380490153}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1686755954
 GameObject:
   m_ObjectHideFlags: 0
@@ -25733,6 +26206,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1511762506}
   bShelfParent: {fileID: 515743974}
+  insertbook: {fileID: 0}
 --- !u!65 &1699873494
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -26599,6 +27073,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 2056400795}
   bShelfParent: {fileID: 822627991}
+  insertbook: {fileID: 0}
 --- !u!65 &1766091323
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -26971,6 +27446,8 @@ MonoBehaviour:
   handPosition: {fileID: 2108235016}
   bookOffset: 0.08
   carryBookCapacity: 3
+  pickUpSound: {fileID: 8300000, guid: 467d4d22565366b429a92dee82b6f758, type: 3}
+  dropSound: {fileID: 8300000, guid: ef8fd89a02498cc4280c608a4a982bdd, type: 3}
 --- !u!114 &1783169797
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27057,6 +27534,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1501293284}
   bShelfParent: {fileID: 515743974}
+  insertbook: {fileID: 0}
 --- !u!65 &1784329634
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -27303,6 +27781,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 62713763}
   bShelfParent: {fileID: 822627991}
+  insertbook: {fileID: 0}
 --- !u!65 &1812334842
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -27428,6 +27907,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 627654366}
   bShelfParent: {fileID: 635441173}
+  insertbook: {fileID: 8300000, guid: d0cfe0e6298afb947b32bef7a0a80cd9, type: 3}
 --- !u!65 &1821018564
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -27580,6 +28060,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1161852556}
   bShelfParent: {fileID: 327304296}
+  insertbook: {fileID: 0}
 --- !u!65 &1826042047
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -27901,6 +28382,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1613764387}
   bShelfParent: {fileID: 515743974}
+  insertbook: {fileID: 0}
 --- !u!65 &1838522420
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -28116,6 +28598,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 501133393}
   bShelfParent: {fileID: 635441173}
+  insertbook: {fileID: 8300000, guid: d0cfe0e6298afb947b32bef7a0a80cd9, type: 3}
 --- !u!65 &1851325642
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -28437,6 +28920,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1262603739}
   bShelfParent: {fileID: 327304296}
+  insertbook: {fileID: 0}
 --- !u!65 &1868009538
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -28652,6 +29136,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 601407577}
   bShelfParent: {fileID: 327304296}
+  insertbook: {fileID: 0}
 --- !u!65 &1893560960
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -28878,6 +29363,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1773950057}
   bShelfParent: {fileID: 515743974}
+  insertbook: {fileID: 0}
 --- !u!65 &1904831396
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -29123,6 +29609,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1696672992}
   bShelfParent: {fileID: 515743974}
+  insertbook: {fileID: 0}
 --- !u!65 &1916990386
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -29248,6 +29735,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1765585624}
   bShelfParent: {fileID: 327304296}
+  insertbook: {fileID: 0}
 --- !u!65 &1919509269
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -29373,6 +29861,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1872064139}
   bShelfParent: {fileID: 822627991}
+  insertbook: {fileID: 0}
 --- !u!65 &1935124794
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -29698,6 +30187,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1422931978}
   bShelfParent: {fileID: 635441173}
+  insertbook: {fileID: 8300000, guid: d0cfe0e6298afb947b32bef7a0a80cd9, type: 3}
 --- !u!65 &1944537518
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -30208,7 +30698,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 1238, y: 912}
+  m_AnchoredPosition: {x: 1254, y: 118}
   m_SizeDelta: {x: 700, y: 150}
   m_Pivot: {x: 0, y: 0}
 --- !u!222 &1988212050
@@ -30477,6 +30967,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 903203643}
   bShelfParent: {fileID: 635441173}
+  insertbook: {fileID: 8300000, guid: d0cfe0e6298afb947b32bef7a0a80cd9, type: 3}
 --- !u!65 &2019849199
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -31123,6 +31614,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 317599157}
   bShelfParent: {fileID: 327304296}
+  insertbook: {fileID: 0}
 --- !u!65 &2054847670
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -31740,6 +32232,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 243070761}
   bShelfParent: {fileID: 1507646590}
+  insertbook: {fileID: 0}
 --- !u!65 &2101769146
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -31896,6 +32389,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 1145918716}
   bShelfParent: {fileID: 822627991}
+  insertbook: {fileID: 0}
 --- !u!65 &2105545985
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -32121,6 +32615,8 @@ MonoBehaviour:
   isBeingAltered: 0
   isStrikeOn: 0
   isSealOn: 0
+  stampSound: {fileID: 8300000, guid: 4643c030d4f79a344a1d578860d1423e, type: 3}
+  crossSound: {fileID: 8300000, guid: ea8ea3a83f980544aa1634f6b84381f4, type: 3}
   stampPrefab: {fileID: 1271325497277041994, guid: ebb91199b38f9dc468c5a30f863da578, type: 3}
 --- !u!114 &2111322273
 MonoBehaviour:
@@ -32207,6 +32703,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 843476969}
   bShelfParent: {fileID: 1507646590}
+  insertbook: {fileID: 0}
 --- !u!65 &2112726759
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -32264,7 +32761,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 18, y: 830}
+  m_AnchoredPosition: {x: 34, y: 36}
   m_SizeDelta: {x: 700, y: 150}
   m_Pivot: {x: 1, y: 0}
 --- !u!222 &2126610616
@@ -32348,6 +32845,7 @@ MonoBehaviour:
   transitionTime: 0.3
   bookSlotGhost: {fileID: 44943049}
   bShelfParent: {fileID: 635441173}
+  insertbook: {fileID: 8300000, guid: d0cfe0e6298afb947b32bef7a0a80cd9, type: 3}
 --- !u!65 &2132908682
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -33194,3 +33692,4 @@ SceneRoots:
   - {fileID: 1268034793}
   - {fileID: 1179089155}
   - {fileID: 306572145}
+  - {fileID: 1683737047}

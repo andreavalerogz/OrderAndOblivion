@@ -34,6 +34,8 @@ public class S_Page : MonoBehaviour
     // TOOLS
     [SerializeField] public bool isStrikeOn = false;
     [SerializeField] public bool isSealOn = false;
+    [SerializeField] private AudioClip stampSound;
+    [SerializeField] private AudioClip crossSound;
 
     [SerializeField] public RectTransform stampPrefab;
     private StringBuilder stringBuilder;
@@ -116,6 +118,7 @@ public class S_Page : MonoBehaviour
                 int wordNumber = TMP_TextUtilities.FindIntersectingWord(pageText, Mouse.current.position.ReadValue(), null);
                 if (wordNumber != -1 && !isCrossed[wordNumber] && needsCrossing[wordNumber])
                 {
+                    S_AudioManager.instance.playAudioSound(crossSound, 1f);
                     isCrossed[wordNumber] = true;
                     isBeingAltered = true;
                     crossedWords++;
@@ -125,7 +128,6 @@ public class S_Page : MonoBehaviour
 
             if(isSealOn)
             {
-                
                 Vector2 mousePosition = Mouse.current.position.ReadValue();
                 Debug.Log(mousePosition);
                 if (!RectTransformUtility.RectangleContainsScreenPoint(pageRect, mousePosition, null) || isSealed) return;
@@ -143,6 +145,7 @@ public class S_Page : MonoBehaviour
     private void placeStamp(Vector2 point)
     {
         Debug.Log("stamp placed");
+        S_AudioManager.instance.playAudioSound(stampSound, 1f);
         RectTransform stamp = Instantiate(stampPrefab, pageRect);
         stamp.localPosition = point;
     }

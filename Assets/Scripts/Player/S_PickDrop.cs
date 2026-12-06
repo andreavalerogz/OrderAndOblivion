@@ -23,6 +23,10 @@ public class S_PickDrop : MonoBehaviour
     [SerializeField] private float bookOffset = 0.002f;
     [SerializeField] private int carryBookCapacity = 3;
 
+    // SOUND
+    [SerializeField] private AudioClip pickUpSound;
+    [SerializeField] private AudioClip dropSound;
+
     private void Start()
     {
         bookManagerSC = S_BookManager.instance;
@@ -43,6 +47,7 @@ public class S_PickDrop : MonoBehaviour
     {
         if (bookManagerSC.booksInHand.Count >= carryBookCapacity) return;
 
+        S_AudioManager.instance.playAudioSound(pickUpSound,.4f);
         Debug.Log("picking up");
         book.GetComponent<Rigidbody>().isKinematic = true; // disable collisions and collider
         book.GetComponent<BoxCollider>().enabled = false;
@@ -57,6 +62,7 @@ public class S_PickDrop : MonoBehaviour
 
     void DropBook(S_BookInstance book)
     {
+        S_AudioManager.instance.playAudioSound(dropSound, .4f);
         Debug.Log("Detaching Book: " + book);
         book.GetComponent<Rigidbody>().isKinematic = false; // enable collisions and collider
         book.GetComponent<BoxCollider>().enabled = true;
