@@ -57,16 +57,18 @@ public class S_BookSlot : MonoBehaviour, I_Interact, I_Highlight
 
         if (isFree)
         {
+            string parentTag = getParentTag();
             S_BookInstance topBook = S_BookManager.instance.getTopBook();
             if (topBook != null)
             {
+                if (topBook.isModified && parentTag == "Hidden") return;
                 bool isBookPlaced = tryToPlace(topBook);
                 if (isBookPlaced)
                 {
                     Debug.Log("placing book");
                     setHighlight(false);
                     S_BookManager.instance.removeTopBook();
-                    switch(getParentTag())
+                    switch(parentTag)
                     {
                         case "Hidden":
                             S_BookRegistry.instance.setBooksDecision(topBook.bookData.ID, BOOK_STATE.Hidden);

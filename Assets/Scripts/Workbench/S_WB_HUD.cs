@@ -11,6 +11,9 @@ public class S_WB_HUD : MonoBehaviour
     [SerializeField] private GameObject textPage2;
 
     [SerializeField] private GameObject PagePanel;
+    [SerializeField] private GameObject BookInfoPanel;
+    [SerializeField] private GameObject RulesPanel;
+
     [SerializeField] private TextMeshProUGUI testText;
     private Animator anim;
 
@@ -46,7 +49,10 @@ public class S_WB_HUD : MonoBehaviour
     public void onPageClick()
     {
         PagePanel.SetActive(true);
-        PagePanel.GetComponent<S_Page>().initText(testText.text);
+        BookInfoPanel.SetActive(true);
+        RulesPanel.SetActive(true);
+        S_BookInstance topBook = S_BookManager.instance.getTopBook();
+        PagePanel.GetComponent<S_Page>().initText(topBook.bookData.page1);
     }
 
 }

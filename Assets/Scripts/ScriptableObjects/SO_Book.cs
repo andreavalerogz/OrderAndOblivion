@@ -37,6 +37,8 @@ public class SO_Book : ScriptableObject
     public float suspicionPercent;
     public string CoverColor => coverColors[genre];
 
+    public string page1;
+    public string page2;
     // GETTERS
     public float getSuspicionPercent() { return suspicionPercent;  }
 }
