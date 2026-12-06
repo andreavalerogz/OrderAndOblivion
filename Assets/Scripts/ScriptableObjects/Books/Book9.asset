@@ -18,7 +18,9 @@ MonoBehaviour:
   pages: []
   date: 30/05/1966
   isBanned: 0
-  genre: 8
+  genre: 3
   hasPropaganda: 0
   hasHiddenMessage: 0
-  suspitionPercent: 0.04
+  suspicionPercent: 0
+  page1: 
+  page2: 

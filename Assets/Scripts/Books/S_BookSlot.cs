@@ -30,10 +30,11 @@ public class S_BookSlot : MonoBehaviour, I_Interact, I_Highlight
 
 
     // function to try to place it
-    public bool tryToPlace(S_BookInstance book)
+    public bool tryToPlace(S_BookInstance book, string parentTag)
     {
         if (!isFree) return false; // if it isnt free returns false
-        if (bShelfParent.GetComponent<S_BookShelf>().bShelfGenre != book.bookData.genre) return false;
+
+        if(parentTag == "Archive" && bShelfParent.GetComponent<S_BookShelf>().bShelfGenre != book.bookData.genre) return false;
         // if it is free, we save the book in currentBook and we place it in the anchor (and we parent the book to it) returns true
         currentBook = book;
         placeAnim = StartCoroutine(PlaceBook(book));
@@ -62,7 +63,8 @@ public class S_BookSlot : MonoBehaviour, I_Interact, I_Highlight
             if (topBook != null)
             {
                 if (topBook.isModified && parentTag == "Hidden") return;
-                bool isBookPlaced = tryToPlace(topBook);
+                if (!topBook.isModified && parentTag == "Archive") return;
+                bool isBookPlaced = tryToPlace(topBook, parentTag);
                 if (isBookPlaced)
                 {
                     Debug.Log("placing book");
@@ -83,7 +85,6 @@ public class S_BookSlot : MonoBehaviour, I_Interact, I_Highlight
                             S_BookRegistry.instance.setBooksDecision(topBook.bookData.ID, BOOK_STATE.Modified);
                             break;
                     }
-                    S_BookRegistry.instance.DebugBookRegistry();
                 }
             }
         }

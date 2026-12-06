@@ -15,10 +15,12 @@ MonoBehaviour:
   title: The House of Echoes
   author: Ivo Brandt
   ID: 3
-  numPages: 18
+  pages: []
   date: 01/09/1958
   isBanned: 0
-  genre: 1
+  genre: 0
   hasPropaganda: 0
   hasHiddenMessage: 0
-  suspitionPercent: 0.08
+  suspicionPercent: 0
+  page1: 
+  page2: 

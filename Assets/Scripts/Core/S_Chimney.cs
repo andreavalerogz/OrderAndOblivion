@@ -13,6 +13,5 @@ public class S_Chimney : MonoBehaviour, I_Interact
         S_BookRegistry.instance.setBooksDecision(bookData.ID, BOOK_STATE.Burned);
         Destroy(bookBurned.gameObject);
         Debug.Log("Book " + bookData.title + " burned");
-        S_BookRegistry.instance.DebugBookRegistry();
     }
 }

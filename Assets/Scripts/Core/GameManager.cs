@@ -66,7 +66,8 @@ public class GameManager : MonoBehaviour
         }
         set
         {
-            onDayChanged?.Invoke(currentState.day);
+            currentState.day = value;
+            onDayChanged?.Invoke(currentState.day); 
         }
     }
 
@@ -92,13 +93,27 @@ public class GameManager : MonoBehaviour
         return null;
     }
 
-    public void finishDay() { day++; }
-
+    public void finishDay() { 
+        day++;
+    }
 
     // START
-
     private void Start()
     {
         startWorkDay();
+    }
+
+    // DAY END CONDITION
+    public bool dayHasToEnd()
+    {
+        if (currentWorkDay == null) return false;
+        foreach (SO_Book book in currentWorkDay.booksInWorkDay)
+        {
+            int auxID = book.ID;
+            D_BookDecision auxDecision = S_BookRegistry.instance.getBookDecision(auxID);
+
+            if (auxDecision == null || auxDecision.getBookState() == BOOK_STATE.None) return false;
+        }
+        return true;
     }
 }

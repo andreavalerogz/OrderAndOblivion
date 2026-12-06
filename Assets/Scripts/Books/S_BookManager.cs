@@ -45,19 +45,4 @@ public class S_BookManager : MonoBehaviour
         UpdateTopBook();
     }
 
-
-    /*
-
-    // get all child books
-    private void getBooks()
-    {
-        foreach (Transform child in transform)
-        {
-            if(CompareTag("Book"))
-            {
-                booksInWorkDay.Add(child.gameObject);
-            }
-        }
-    }
-    */
 }

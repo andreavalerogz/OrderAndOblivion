@@ -51,6 +51,14 @@ public class S_BookRegistry : MonoBehaviour
                 GameManager.instance.rebellionValue -= 1f;
                 break;
         }
+
+        Debug.Log(" State - " + bookDecisionAuxiliar.getBookState() + " Day - " + bookDecisionAuxiliar.getBookDecisionDate());
+        if (GameManager.instance.dayHasToEnd())
+        {
+            GameManager.instance.finishDay(); 
+        }
+
+        Debug.Log("Day has to end? " + GameManager.instance.dayHasToEnd());
     }
 
     // GETTERS
@@ -62,7 +70,7 @@ public class S_BookRegistry : MonoBehaviour
         }
         return false;
     }
-    D_BookDecision getBookDecision(int ID)
+    public D_BookDecision getBookDecision(int ID)
     {
         foreach (int bookID in bookDecisions.Keys)
         {
@@ -72,13 +80,15 @@ public class S_BookRegistry : MonoBehaviour
     }
 
     // DEBUG
+    /*
     public void DebugBookRegistry()
     {
         foreach (var book in bookDecisions)
         {
             D_BookDecision bookDecisionAuxiliar = bookDecisions[book.Key];
-            Debug.Log("Libro: " + book.Key + ": State - " + bookDecisionAuxiliar.getBookState() + " Day - " + bookDecisionAuxiliar.getBookDecisionDate());
+           
         }
     }
+    */
 
 }
