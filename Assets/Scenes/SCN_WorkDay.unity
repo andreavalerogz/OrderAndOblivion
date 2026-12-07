@@ -4976,6 +4976,81 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::S_BookSpawner
   bookPrefab: {fileID: 9202652744162361130, guid: c9acf8b2b6aead143aa30e6bf1cbfe7c, type: 3}
+--- !u!1 &307128349
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 307128350}
+  - component: {fileID: 307128352}
+  - component: {fileID: 307128351}
+  m_Layer: 5
+  m_Name: blur
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &307128350
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 307128349}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1681002089}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &307128351
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 307128349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.30588236}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &307128352
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 307128349}
+  m_CullTransparentMesh: 1
 --- !u!1 &309425199
 GameObject:
   m_ObjectHideFlags: 0
@@ -6064,7 +6139,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 365569331}
   m_LocalRotation: {x: 0, y: 0, z: -1, w: 0}
-  m_LocalPosition: {x: 0, y: 0, z: 0.136}
+  m_LocalPosition: {x: 0, y: 0, z: 0.096}
   m_LocalScale: {x: 1.1293615, y: 0.75593233, z: 21.437677}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6088,7 +6163,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6151,7 +6226,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1371279121}
         m_TargetAssemblyTypeName: S_WB_HUD, Assembly-CSharp
-        m_MethodName: onPageClick
+        m_MethodName: onPageClickRight
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -7027,16 +7102,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 410247771}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1681002089}
+  m_Father: {fileID: 1445264380}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 25, y: -163}
+  m_AnchoredPosition: {x: 25, y: -120}
   m_SizeDelta: {x: 340.2124, y: 25}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &410247773
@@ -7196,13 +7271,13 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 421842291}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 76c24d35158edb9498ae960df0894094, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::S_BookAnimatorController
-  textPage1: {fileID: 0}
-  textPage2: {fileID: 0}
+  textPage1: {fileID: 1497528701}
+  textPage2: {fileID: 365569331}
 --- !u!1 &422641466
 GameObject:
   m_ObjectHideFlags: 0
@@ -8199,6 +8274,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 497203507}
+  - component: {fileID: 497203508}
   m_Layer: 5
   m_Name: NewsPaper
   m_TagString: Untagged
@@ -8228,6 +8304,20 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -600, y: -400}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &497203508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 497203506}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d777ed28a85b6248876c527125415c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::S_Typeletters
+  text: {fileID: 1066696301}
+  ended: 0
 --- !u!1 &501133393
 GameObject:
   m_ObjectHideFlags: 0
@@ -10450,6 +10540,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbee748a2cbe8974a90b4c2313b8f0a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::S_HiddenCabinet
+  hiddenCabinet: {fileID: 0}
   isOpen: 1
 --- !u!1 &633354703
 GameObject:
@@ -22909,7 +23000,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1367329860}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.13}
+  m_LocalPosition: {x: 0, y: 0, z: 0.104}
   m_LocalScale: {x: 0.5537899, y: 0.26934102, z: 0.70302}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -24186,6 +24277,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 410247772}
   - {fileID: 1240479649}
   - {fileID: 70925642}
   m_Father: {fileID: 1681002089}
@@ -24949,7 +25041,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1497528701}
   m_LocalRotation: {x: 0, y: 0, z: -1, w: 0}
-  m_LocalPosition: {x: 0, y: 0, z: 0.136}
+  m_LocalPosition: {x: 0, y: 0, z: 0.096}
   m_LocalScale: {x: 1.1293615, y: 0.75593233, z: 21.437677}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -24973,7 +25065,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -25036,7 +25128,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1371279121}
         m_TargetAssemblyTypeName: S_WB_HUD, Assembly-CSharp
-        m_MethodName: onPageClick
+        m_MethodName: onPageClickLeft
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -25552,6 +25644,9 @@ MonoBehaviour:
   WB_Book: {fileID: 454636767}
   WB_HUD: {fileID: 1371279116}
   Book_HUD: {fileID: 1619355784}
+  pagePanel: {fileID: 2111322267}
+  bookInfoPanel: {fileID: 190184188}
+  rulesPanel: {fileID: 1083028631}
   bookPage: {fileID: 2111322272}
   wbScript: {fileID: 0}
 --- !u!1 &1521586161
@@ -27995,13 +28090,13 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1445264380}
-  - {fileID: 410247772}
+  - {fileID: 307128350}
   m_Father: {fileID: 1937408463}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -399.99997, y: -200}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1681002090
 MonoBehaviour:
@@ -32355,9 +32450,10 @@ MonoBehaviour:
   menuPause: {fileID: 834441116}
   DayText: {fileID: 410247773}
   dayHUD: {fileID: 451755758}
-  newspaperPanel: {fileID: 497203506}
+  resumePanel: {fileID: 1681002088}
   headline: {fileID: 1066696301}
   headlineText: {fileID: 1437644100}
+  newspaperPanel: {fileID: 497203506}
 --- !u!114 &1937408465
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33889,7 +33985,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2044995271}
   m_LocalRotation: {x: 0, y: 0, z: -1, w: 0}
-  m_LocalPosition: {x: 0, y: 0, z: 0.138}
+  m_LocalPosition: {x: 0, y: 0, z: 0.112}
   m_LocalScale: {x: 0.47277325, y: 0.2597253, z: 0.53776175}
   m_ConstrainProportionsScale: 0
   m_Children: []

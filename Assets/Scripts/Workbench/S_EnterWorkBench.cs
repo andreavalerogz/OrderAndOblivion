@@ -36,14 +36,7 @@ public class S_EnterWorkBench : MonoBehaviour, I_Interact
         playerCamera.SetActive(true);
     }
 
-    private void Update()
-    {
-        if (S_PlayerInputActions.instance.inputs.WorkBench.Exit.WasPressedThisFrame())
-        {
-            exitCamera();
-            exit();
-        }
-    }
+
 
     void enter()
     {
@@ -51,7 +44,7 @@ public class S_EnterWorkBench : MonoBehaviour, I_Interact
         playerHand.SetActive(false);
     }
 
-    void exit()
+    public void exit()
     {
         gameObject.GetComponent<S_WorkBench>().closeWorkBench();
         playerHand.SetActive(true);

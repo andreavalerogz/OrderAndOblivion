@@ -21,4 +21,9 @@ MonoBehaviour:
   genre: 10
   hasPropaganda: 0
   hasHiddenMessage: 0
-  suspitionPercent: 0.06
+  suspicionPercent: 0
+  page1: A practical collection of recipes created during times of scarcity. It shows
+    how simple ingredients can become filling and delicious meals for the whole family.
+  page2: From vegetable soups to homemade bread, these recipes make the most of every
+    available ingredient. Simple cooking methods help reduce waste and save precious
+    resources.

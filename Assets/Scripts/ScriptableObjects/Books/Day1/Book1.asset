@@ -23,5 +23,8 @@ MonoBehaviour:
   hasPropaganda: 0
   hasHiddenMessage: 0
   suspicionPercent: 0
-  page1: 'aaaaa [[aaaa]] sss ttt [[ddddd]]'
-  page2: 'uuuuu [[aaaaa]] uuuuuu [[aaaaa]]'
+  page1: An old lighthouse stands on a distant island, guiding ships through three
+    mysterious tides. Every night, a different light appears, revealing secrets hidden
+    beneath the sea.
+  page2: '[[I]] have always wanted to discover what lies beyond the island. But [[I
+    doubt]] the lighthouse is guiding ships for the reasons everyone believes.'

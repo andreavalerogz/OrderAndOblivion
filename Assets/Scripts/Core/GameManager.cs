@@ -145,4 +145,9 @@ public class GameManager : MonoBehaviour
             }
         }
     }
+
+
+    //GOD MODE ***********************************************
+
+
 }

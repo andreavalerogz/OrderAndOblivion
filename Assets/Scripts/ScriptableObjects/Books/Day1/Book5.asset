@@ -21,4 +21,10 @@ MonoBehaviour:
   genre: 4
   hasPropaganda: 0
   hasHiddenMessage: 0
-  suspitionPercent: 0.06
+  suspicionPercent: 0
+  page1: A box of forgotten letters brings two strangers together. As they read the
+    messages, a beautiful story of love, distance and missed opportunities slowly
+    unfolds.
+  page2: '[[I]] found something in those letters that reminded [[me of myself]].
+    Each message revealed a feeling that had remained hidden for years, waiting to
+    be understood.'

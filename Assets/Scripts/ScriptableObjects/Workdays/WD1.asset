@@ -27,6 +27,8 @@ MonoBehaviour:
   booksBanned: []
   rulesInWorkDay:
   - Books published before 1960 must be burned.
+  - All words of individualism and doubt must be erased. (e.g., I, my, freedom, doubt,
+    question, choice).
   headlinesInWorkDay:
   - {fileID: 11400000, guid: fe829f7877e9bd24a8f021fb441d9a36, type: 2}
   - {fileID: 11400000, guid: 529e3753f2ff2824891c8cbc88012b47, type: 2}

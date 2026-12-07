@@ -37,11 +37,12 @@ public class S_HUDManager : MonoBehaviour
 
     [SerializeField] private TextMeshProUGUI DayText;
     [SerializeField] private TextMeshProUGUI dayHUD;
-    [SerializeField] private GameObject newspaperPanel;
+    [SerializeField] private GameObject resumePanel;
 
     // END DAY
     [SerializeField] private TextMeshProUGUI headline;
     [SerializeField] private TextMeshProUGUI headlineText;
+    [SerializeField] private GameObject newspaperPanel;
 
     // START 
     private void Start()
@@ -51,6 +52,7 @@ public class S_HUDManager : MonoBehaviour
 
         updateRules();
     }
+
 
     void updateRules()
     {
@@ -97,7 +99,7 @@ public class S_HUDManager : MonoBehaviour
     {
         DayText.text = "Day " + day + " completed.";
         Newspaper();
-        newspaperPanel.SetActive(true);
+        resumePanel.SetActive(true);
     }
 
     public void Newspaper()
@@ -107,6 +109,17 @@ public class S_HUDManager : MonoBehaviour
         headlineText.text = hl.text;
     }
 
+    public void fadeout()
+    {
+        resumePanel.SetActive(false);
+        anim.SetTrigger("fadeout");
+    }
+    public void showNewspaper()
+    {
+        newspaperPanel.SetActive(true);
+        GetComponent<S_Typeletters>().text = headline;
+        GetComponent<S_Typeletters>().Play();
+    }
     void updateDay(int day)
     {
         dayHUD.text = "Day " + day;

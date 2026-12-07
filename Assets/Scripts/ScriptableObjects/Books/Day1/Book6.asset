@@ -22,5 +22,7 @@ MonoBehaviour:
   hasPropaganda: 0
   hasHiddenMessage: 0
   suspicionPercent: 0
-  page1: 
-  page2: 
+  page1: This book explores the most prosperous years of the nation's history, describing
+    its cultural achievements, major celebrations and important political changes.
+  page2: Through photographs, official records and personal accounts, it presents
+    a detailed picture of a society that experienced great progress and transformation.

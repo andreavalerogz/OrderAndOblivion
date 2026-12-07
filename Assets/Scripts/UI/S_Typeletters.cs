@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class S_Typeletters : MonoBehaviour
 {
-    [SerializeField] private TextMeshProUGUI text;
+    [SerializeField] public TextMeshProUGUI text;
     public bool ended = false;
 
     public void Play()

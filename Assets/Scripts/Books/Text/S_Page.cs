@@ -118,7 +118,7 @@ public class S_Page : MonoBehaviour
                 int wordNumber = TMP_TextUtilities.FindIntersectingWord(pageText, Mouse.current.position.ReadValue(), null);
                 if (wordNumber != -1 && !isCrossed[wordNumber] && needsCrossing[wordNumber])
                 {
-                    S_AudioManager.instance.playAudioSound(crossSound, 1f);
+                    if(S_AudioManager.instance != null) S_AudioManager.instance.playAudioSound(crossSound, 1f);
                     isCrossed[wordNumber] = true;
                     isBeingAltered = true;
                     crossedWords++;
@@ -145,7 +145,7 @@ public class S_Page : MonoBehaviour
     private void placeStamp(Vector2 point)
     {
         Debug.Log("stamp placed");
-        S_AudioManager.instance.playAudioSound(stampSound, 1f);
+        if (S_AudioManager.instance != null) S_AudioManager.instance.playAudioSound(stampSound, 1f);
         RectTransform stamp = Instantiate(stampPrefab, pageRect);
         stamp.localPosition = point;
     }

@@ -22,5 +22,9 @@ MonoBehaviour:
   hasPropaganda: 0
   hasHiddenMessage: 0
   suspicionPercent: 0
-  page1: 
-  page2: 
+  page1: The story follows a teacher who spends decades working in a changing education
+    system. Through classroom experiences, the book documents the challenges faced
+    by generations of students.
+  page2: From strict lessons to changing school traditions, these memories offer
+    an account of everyday life in the classroom and the evolution of education over
+    time.

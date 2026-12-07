@@ -22,5 +22,7 @@ MonoBehaviour:
   hasPropaganda: 0
   hasHiddenMessage: 0
   suspicionPercent: 0
-  page1: 
-  page2: 
+  page1: An abandoned house hides a strange secret. Its walls repeat conversations
+    from the past, revealing stories that were never meant to be heard again.
+  page2: Living alone inside the house, a young woman begins to [[doubt]] what is
+    real. Soon, the voices become clearer, and some seem to know her secrets.

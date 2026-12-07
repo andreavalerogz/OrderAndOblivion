@@ -68,13 +68,28 @@ public class S_WB_HUD : MonoBehaviour
         rulesnfoPanel.SetActive(true);
     }
 
-    public void onPageClick()
+    // PAGE CLICK
+    public void pageClick()
     {
+        Debug.Log("pageclick!!");
         PagePanel.SetActive(true);
         BookInfoPanel.SetActive(true);
         RulesPanel.SetActive(true);
+    }
+
+    public void onPageClickLeft()
+    {
+        pageClick();
         S_BookInstance topBook = S_BookManager.instance.getTopBook();
         PagePanel.GetComponent<S_Page>().initText(topBook.bookData.page1);
     }
 
+    public void onPageClickRight()
+    {
+        pageClick();
+        S_BookInstance topBook = S_BookManager.instance.getTopBook();
+        PagePanel.GetComponent<S_Page>().initText(topBook.bookData.page2);
+    }
+
+    
 }

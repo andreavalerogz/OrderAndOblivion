@@ -18,6 +18,8 @@ public class S_BookSpawner : MonoBehaviour
             GameObject newBook = Instantiate(bookPrefab, transform.position, Quaternion.identity);
             newBook.GetComponent<S_BookInstance>().setBookData(bookData);
             newBook.transform.SetParent(gameObject.transform);
+            // GOD MODE REMEMBER 
+            newBook.GetComponent<S_BookInstance>().isModified = true;
         }
     }
 }
