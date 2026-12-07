@@ -16,7 +16,7 @@ public class S_EnterWorkBench : MonoBehaviour, I_Interact
         enter();
     }
 
-    private void enterCamera()
+    public void enterCamera()
     {
         S_PlayerInputActions.instance.inputs.Player.Disable();
         S_PlayerInputActions.instance.inputs.WorkBench.Enable();
@@ -26,7 +26,7 @@ public class S_EnterWorkBench : MonoBehaviour, I_Interact
         playerCamera.SetActive(false);
     }
 
-    private void exitCamera()
+    public void exitCamera()
     {
         S_PlayerInputActions.instance.inputs.Player.Enable();
         S_PlayerInputActions.instance.inputs.WorkBench.Disable();

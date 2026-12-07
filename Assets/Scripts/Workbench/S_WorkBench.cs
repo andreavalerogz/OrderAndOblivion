@@ -9,6 +9,15 @@ public class S_WorkBench : MonoBehaviour
     [SerializeField] private S_Page bookPage;
     private bool hasBook = false;
     S_BookInstance topBook = null;
+
+
+    [SerializeField] private S_EnterWorkBench wbScript;
+
+    private void Start()
+    {
+        GameManager.instance.onStateChanged += checkInspection;
+        wbScript = GetComponent<S_EnterWorkBench>();
+    }
     public void initializeWorkBench()
     {
         if (S_BookManager.instance.getTopBook() != null)
@@ -34,6 +43,14 @@ public class S_WorkBench : MonoBehaviour
 
             if (bookPage.isBeingAltered) topBook.isModified = true;
             topBook = null;
+        }
+    }
+
+    void checkInspection(OFFICE_STATE state)
+    {
+        if (state == OFFICE_STATE.Inspection) { 
+            closeWorkBench();
+            wbScript.exitCamera();
         }
     }
 }

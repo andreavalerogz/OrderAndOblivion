@@ -1,6 +1,8 @@
 using System;
 using UnityEngine;
 using System.Collections.Generic;
+
+
 public class GameManager : MonoBehaviour
 {
     // SINGLETON
@@ -22,6 +24,7 @@ public class GameManager : MonoBehaviour
     public event Action<float> onSuspicionChanged;
     public event Action<float> onRebellionChanged;
     public event Action<int> onDayChanged;
+    public event Action<OFFICE_STATE> onStateChanged;
 
     // DATOS : GAME STATE
     [SerializeField] private GameState currentState = new GameState();
@@ -68,6 +71,19 @@ public class GameManager : MonoBehaviour
         {
             currentState.day = value;
             onDayChanged?.Invoke(currentState.day); 
+        }
+    }
+
+    public OFFICE_STATE currentOfficeState
+    {
+        get
+        {
+            return currentState.officeState; // getter
+        }
+        set
+        {
+            currentState.officeState = value;
+            onStateChanged?.Invoke(currentState.officeState); // si cambia, setteamos
         }
     }
 
