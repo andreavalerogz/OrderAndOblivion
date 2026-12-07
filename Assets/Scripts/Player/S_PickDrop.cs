@@ -47,7 +47,7 @@ public class S_PickDrop : MonoBehaviour
     {
         if (bookManagerSC.booksInHand.Count >= carryBookCapacity) return;
 
-        S_AudioManager.instance.playAudioSound(pickUpSound,.4f);
+        if(S_AudioManager.instance != null) S_AudioManager.instance.playAudioSound(pickUpSound,.4f);
         Debug.Log("picking up");
         book.GetComponent<Rigidbody>().isKinematic = true; // disable collisions and collider
         book.GetComponent<BoxCollider>().enabled = false;
@@ -62,7 +62,7 @@ public class S_PickDrop : MonoBehaviour
 
     void DropBook(S_BookInstance book)
     {
-        S_AudioManager.instance.playAudioSound(dropSound, .4f);
+        if (S_AudioManager.instance != null) S_AudioManager.instance.playAudioSound(dropSound, .4f);
         Debug.Log("Detaching Book: " + book);
         book.GetComponent<Rigidbody>().isKinematic = false; // enable collisions and collider
         book.GetComponent<BoxCollider>().enabled = true;

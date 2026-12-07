@@ -1,3 +1,4 @@
+using NUnit.Framework;
 using TMPro;
 using UnityEngine;
 
@@ -8,6 +9,18 @@ public class S_WorkBenchUI : MonoBehaviour
     public TextMeshProUGUI bookGenre;
     public TextMeshPro bookAuthor;
     public TextMeshProUGUI bookDate;
+
+    [SerializeField] public TextMeshProUGUI dayRulesList;
+
+
+    private void Start()
+    {
+        dayRulesList.text = "";
+        foreach (string rule in GameManager.instance.currentWorkDay.rulesInWorkDay)
+        {
+            dayRulesList.text += "- " + rule + "\n";
+        }
+    }
 
     public void updateWBInfo(SO_Book book)
     {

@@ -10,15 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 40caffddd30d9c9418eaff7be2bdb910, type: 3}
-  m_Name: Book8
+  m_Name: Book6
   m_EditorClassIdentifier: Assembly-CSharp::SCO_
-  title: 'Heat Manual '
-  author: Hugo Veldt
-  ID: 7
+  title: 'Chronicle of the Bright Years '
+  author: Arthur Castleton
+  ID: 5
   pages: []
-  date: 22/10/1976
-  isBanned: 0
-  genre: 7
+  date: 12/03/1947
+  isBanned: 1
+  genre: 3
   hasPropaganda: 0
   hasHiddenMessage: 0
   suspicionPercent: 0

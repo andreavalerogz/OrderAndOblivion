@@ -11,6 +11,11 @@ public class S_UIMainMenu : MonoBehaviour
 
     public void onNewGameClick()
     {
+        GetComponent<Animator>().SetTrigger("fadeout");
+    }
+
+    public void loadGame()
+    {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
 

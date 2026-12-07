@@ -1,4 +1,5 @@
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Windows;
@@ -7,6 +8,7 @@ public class S_HUDManager : MonoBehaviour
 {
     // HUD MANAGER SIGLEtON
     public static S_HUDManager instance;
+    Animator anim;
     private void Awake()
     {
         if (instance != null && instance != this) // destroy if we already have one
@@ -16,14 +18,15 @@ public class S_HUDManager : MonoBehaviour
         }
 
         instance = this; // instance and dont destroy just in case
+        anim = GetComponent<Animator>();
     }
 
-    private void Start()
-    {
-        GameManager.instance.onDayChanged += updateNewsPaperDay;
-        updateDay(GameManager.instance.day);
-    }
+    // START DAY HUD
+    [SerializeField] private GameObject startDay;
+    [SerializeField] private TextMeshProUGUI dayRules;
 
+
+    //WORKBENCH UI
     [SerializeField] public S_WorkBenchUI workBenchUI;
 
     [SerializeField] public GameObject messageUI;
@@ -36,14 +39,31 @@ public class S_HUDManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI dayHUD;
     [SerializeField] private GameObject newspaperPanel;
 
+    // END DAY
+    [SerializeField] private TextMeshProUGUI headline;
+    [SerializeField] private TextMeshProUGUI headlineText;
+
+    // START 
+    private void Start()
+    {
+        GameManager.instance.onDayChanged += updateResumeDay;
+        updateDay(GameManager.instance.day);
+
+        updateRules();
+    }
+
+    void updateRules()
+    {
+        dayRules.text = "";
+        foreach (string rule in GameManager.instance.currentWorkDay.rulesInWorkDay)
+        {
+            dayRules.text += "- " + rule + "\n";
+        }
+    }
     // SHOW HIDE WORKBENCH UI
     public void showWBUI(SO_Book book)         
     {
         workBenchUI.updateWBInfo(book);
-    }
-
-    public void hideWBUI()
-    {
     }
 
 
@@ -72,14 +92,31 @@ public class S_HUDManager : MonoBehaviour
         }
     }   
 
-    public void updateNewsPaperDay(int day)
+    // DAY END
+    public void updateResumeDay(int day)
     {
         DayText.text = "Day " + day + " completed.";
+        Newspaper();
         newspaperPanel.SetActive(true);
+    }
+
+    public void Newspaper()
+    {
+        SO_Headline hl = GetComponent<S_SelectNewspaper>().selectHeadline();
+        headline.text = hl.headline;
+        headlineText.text = hl.text;
     }
 
     void updateDay(int day)
     {
         dayHUD.text = "Day " + day;
+    }
+
+    private void Update()
+    {
+        if(GetComponent<S_Typeletters>().ended)
+        {
+            anim.SetTrigger("fadein");
+        }
     }
 }

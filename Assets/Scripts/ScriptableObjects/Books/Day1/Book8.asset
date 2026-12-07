@@ -10,15 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 40caffddd30d9c9418eaff7be2bdb910, type: 3}
-  m_Name: Book2
+  m_Name: Book8
   m_EditorClassIdentifier: Assembly-CSharp::SCO_
-  title: Bedtime Stories from Wonderland
-  author: Thomas Ashworth
-  ID: 1
+  title: 'Heat Manual '
+  author: Hugo Veldt
+  ID: 7
   pages: []
-  date: 04/06/1974
+  date: 22/10/1938
   isBanned: 1
-  genre: 0
+  genre: 7
   hasPropaganda: 0
   hasHiddenMessage: 0
   suspicionPercent: 0

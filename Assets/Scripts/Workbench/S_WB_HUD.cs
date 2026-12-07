@@ -19,6 +19,9 @@ public class S_WB_HUD : MonoBehaviour
     [SerializeField] private GameObject RulesPanel;
 
     [SerializeField] private TextMeshProUGUI testText;
+
+
+
     bool isOpened = false;
     private Animator anim;
 
@@ -41,7 +44,7 @@ public class S_WB_HUD : MonoBehaviour
 
         book.GetComponent<Animator>().SetTrigger("open");
         book.GetComponent<Animator>().ResetTrigger("close");
-        S_AudioManager.instance.playAudioSound(pageSound, .8f);
+        if(S_AudioManager.instance != null) S_AudioManager.instance.playAudioSound(pageSound, .8f);
         backPage.SetActive(true);
         passPage.SetActive(false);
 

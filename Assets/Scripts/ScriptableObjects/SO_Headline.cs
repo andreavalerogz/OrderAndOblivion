@@ -5,4 +5,21 @@ public class SO_Headline : ScriptableObject
 {
     public string headline;
     public string text;
+    public BOOK_STATE bookSTATEcondition;
+    public SO_Book bookCondition;
+
+
+    public bool hasBookCondition = false;
+    public bool condition = false;
+    public int priority = 0;
+
+    public bool checkConditionByBook()
+    {
+        if(bookCondition != null && hasBookCondition != false)
+        {
+            D_BookDecision decision = S_BookRegistry.instance.getBookDecision(bookCondition.ID);
+            if (decision.getBookState() == bookSTATEcondition) return true;
+        }
+        return false;
+    }
 }

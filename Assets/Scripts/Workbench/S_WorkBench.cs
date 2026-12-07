@@ -26,7 +26,7 @@ public class S_WorkBench : MonoBehaviour
     {
         if (hasBook)
         {
-            S_HUDManager.instance.hideWBUI();
+            // S_HUDManager.instance.hideWBUI();
             WB_Book.SetActive(false);
             WB_HUD.SetActive(false);
             Book_HUD.SetActive(true);

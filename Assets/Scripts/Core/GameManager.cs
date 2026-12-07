@@ -1,8 +1,6 @@
 using System;
 using UnityEngine;
 using System.Collections.Generic;
-using UnityEngine.Assemblies;
-
 public class GameManager : MonoBehaviour
 {
     // SINGLETON
@@ -16,6 +14,8 @@ public class GameManager : MonoBehaviour
         }
         instance = this; // instance and dont destroy just in case
         DontDestroyOnLoad(gameObject);
+
+        startWorkDay();
     }
 
     // EVENTS 
@@ -97,11 +97,6 @@ public class GameManager : MonoBehaviour
         day++;
     }
 
-    // START
-    private void Start()
-    {
-        startWorkDay();
-    }
 
     // DAY END CONDITION
     public bool dayHasToEnd()
@@ -115,5 +110,23 @@ public class GameManager : MonoBehaviour
             if (auxDecision == null || auxDecision.getBookState() == BOOK_STATE.None) return false;
         }
         return true;
+    }
+
+
+    public void checkBannedBooksDecision()
+    {
+        List<SO_Book> bannedBooks = currentWorkDay.getBannedBooks();
+        foreach(SO_Book book in bannedBooks)
+        {
+            int auxID = book.ID;
+            D_BookDecision auxDecision = S_BookRegistry.instance.getBookDecision(auxID);
+
+            if (auxDecision.getBookState() == BOOK_STATE.Modified)
+            {
+                //didnt burn the banned books and only modified them - amonestacion!!!
+                suspicionValue -= 4;
+                // hacer algo por UI
+            }
+        }
     }
 }

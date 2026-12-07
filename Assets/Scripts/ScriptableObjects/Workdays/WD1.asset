@@ -24,3 +24,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2c7cca6378dc6cd438307bd0091c45d9, type: 2}
   - {fileID: 11400000, guid: 2f7192fdc3a793c43a6f61cad2cab6ad, type: 2}
   - {fileID: 11400000, guid: 4b5417b5eb7f1ec43810eeba2570375c, type: 2}
+  booksBanned: []
+  rulesInWorkDay:
+  - Books published before 1960 must be burned.
+  headlinesInWorkDay:
+  - {fileID: 11400000, guid: fe829f7877e9bd24a8f021fb441d9a36, type: 2}
+  - {fileID: 11400000, guid: 529e3753f2ff2824891c8cbc88012b47, type: 2}

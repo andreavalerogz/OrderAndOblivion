@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 40caffddd30d9c9418eaff7be2bdb910, type: 3}
-  m_Name: Book4
+  m_Name: Book2
   m_EditorClassIdentifier: Assembly-CSharp::SCO_
-  title: The House of Echoes
-  author: Ivo Brandt
-  ID: 3
+  title: Bedtime Stories from Wonderland
+  author: Thomas Ashworth
+  ID: 1
   pages: []
-  date: 01/09/1958
+  date: 04/06/1974
   isBanned: 0
   genre: 0
   hasPropaganda: 0

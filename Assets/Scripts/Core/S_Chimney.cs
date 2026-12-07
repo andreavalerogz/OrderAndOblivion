@@ -7,6 +7,7 @@ public class S_Chimney : MonoBehaviour, I_Interact
     public void Interact(GameObject player)
     {
         bookBurned = S_BookManager.instance.getTopBook(); // we get the one which is going to be burned
+        if (bookBurned == null) return;
         S_BookManager.instance.removeTopBook(); // we remove it from the list ("burn it")
 
         SO_Book bookData = bookBurned.GetComponent<S_BookInstance>().bookData;

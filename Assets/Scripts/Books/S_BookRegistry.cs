@@ -9,6 +9,7 @@ public class S_BookRegistry : MonoBehaviour
     // book registry dictornaty (we save the id and the BookDecision made)
     private Dictionary<int, D_BookDecision> bookDecisions = new Dictionary<int, D_BookDecision>();
 
+
     // SINGLETON
     private void Awake()
     {
@@ -79,6 +80,32 @@ public class S_BookRegistry : MonoBehaviour
         return null;
     }
 
+    public int[] getBookValues()
+    {
+        int booksModified = 0;
+        int booksHidden = 0;
+        int booksBurned = 0;
+
+        foreach (SO_Book book in GameManager.instance.currentWorkDay.booksInWorkDay)
+        {
+            int bookID = book.ID;
+            D_BookDecision bookDecision = getBookDecision(bookID);
+            switch(bookDecision.getBookState())
+            {
+                case BOOK_STATE.Modified:
+                    booksModified++;
+                    break;
+                case BOOK_STATE.Hidden:
+                    booksHidden++;
+                    break;
+                case BOOK_STATE.Burned:
+                    booksBurned++;
+                    break;
+            }
+        }
+        int[] bookValues = new int[3] { booksModified, booksHidden, booksBurned };
+        return bookValues;
+    }
     // DEBUG
     /*
     public void DebugBookRegistry()
