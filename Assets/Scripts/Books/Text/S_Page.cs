@@ -87,6 +87,9 @@ public class S_Page : MonoBehaviour
     // UPDATE text
     public void updateText()
     {
+        isSealOn = false;
+        isStrikeOn = false;
+
         Debug.Log("updating text...");
         stringBuilder.Clear();
         int index = 0; // which letter are we on
@@ -156,6 +159,7 @@ public class S_Page : MonoBehaviour
 
                 S_BookInstance book = S_BookManager.instance.getTopBook();
                 if (book != null) book.isModified = true;
+                isSealOn = false;
             }
         }
     }

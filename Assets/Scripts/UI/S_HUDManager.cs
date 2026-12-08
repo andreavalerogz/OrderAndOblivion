@@ -99,11 +99,20 @@ public class S_HUDManager : MonoBehaviour
     }   
 
     // DAY END
-    public void updateResumeDay(int day)
+    public void updateResumeDay(int day, bool gameover)
     {
-        DayText.text = "Day " + day + " completed.";
-        Newspaper();
-        resumePanel.SetActive(true);
+        if (gameover)
+        {
+            // GAMEOVER PANTALLA!!!
+            DayText.text = "Day " + day + " FAILED.";
+            resumePanel.SetActive(true);
+        }
+        else
+        {
+            DayText.text = "Day " + day + " completed.";
+            Newspaper();
+            resumePanel.SetActive(true);
+        }
     }
 
     public void Newspaper()

@@ -17,4 +17,15 @@ public class S_BookAnimatorController : MonoBehaviour
     }
 
 
+    private void OnEnable()
+    {
+        anim.Rebind();
+        anim.Update(0f);
+
+        anim.ResetTrigger("open");
+        anim.ResetTrigger("close");
+
+        anim.Play("CloseBook", 0, 1f);
+        anim.Update(0f);
+    }
 }

@@ -21,9 +21,6 @@ public class S_WB_HUD : MonoBehaviour
 
     [SerializeField] private TextMeshProUGUI testText;
 
-
-
-    bool isOpened = false;
     private Animator anim;
 
     // SOUND
@@ -39,6 +36,7 @@ public class S_WB_HUD : MonoBehaviour
         passPage.SetActive(true);
         backPage.SetActive(false);
     }
+
     public void onPassPageClick()
     {
         Debug.Log("opening book");

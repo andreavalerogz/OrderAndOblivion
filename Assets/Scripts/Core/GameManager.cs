@@ -23,7 +23,7 @@ public class GameManager : MonoBehaviour
     // EVENTS 
     public event Action<float> onSuspicionChanged;
     public event Action<float> onRebellionChanged;
-    public event Action<int> onDayChanged;
+    public event Action<int, bool> onDayChanged;
     public event Action<OFFICE_STATE> onStateChanged;
 
     // DATOS : GAME STATE
@@ -35,6 +35,7 @@ public class GameManager : MonoBehaviour
 
     // START DAY
     [SerializeField] private GameObject bookSpawner;
+    public bool gameOver = false;
 
     // VALUES
     public float suspicionValue
@@ -46,6 +47,7 @@ public class GameManager : MonoBehaviour
         set
         {
             currentState.suspicionValue = Mathf.Clamp(value, 0f, 100f);
+            checkConditionOver();
             onSuspicionChanged?.Invoke(currentState.suspicionValue); // si cambia, setteamos
         }
     }
@@ -58,6 +60,7 @@ public class GameManager : MonoBehaviour
         set
         {
             currentState.rebellionValue = Mathf.Clamp(value, 0f, 100f);
+            checkConditionOver();
             onRebellionChanged?.Invoke(currentState.rebellionValue); 
         }
     }
@@ -70,7 +73,7 @@ public class GameManager : MonoBehaviour
         set
         {
             currentState.day = value;
-            onDayChanged?.Invoke(currentState.day); 
+            onDayChanged?.Invoke(currentState.day, gameOver); 
         }
     }
 
@@ -146,11 +149,13 @@ public class GameManager : MonoBehaviour
         }
     }
 
-
-    //GOD MODE ***********************************************
-    private void Update()
+    public void checkConditionOver()
     {
-        
+        if (suspicionValue >= 100f || rebellionValue >= 100f)
+        {
+            gameOver = true;
+            finishDay();
+        }
     }
 
 }
