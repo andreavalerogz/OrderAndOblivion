@@ -22,16 +22,19 @@ public class S_HUDManager : MonoBehaviour
     }
 
     // START DAY HUD
+    [Header("StartDay HUD")]
     [SerializeField] private GameObject startDay;
     [SerializeField] private TextMeshProUGUI dayRules;
 
 
     //WORKBENCH UI
+    [Header("UI Workbench")]
     [SerializeField] public S_WorkBenchUI workBenchUI;
 
     [SerializeField] public GameObject messageUI;
-    //PAUSE
 
+    //PAUSE
+    [Header("Pause")]
     [SerializeField] private GameObject menuPause;
     private bool isPaused = false;
 
@@ -40,6 +43,7 @@ public class S_HUDManager : MonoBehaviour
     [SerializeField] private GameObject resumePanel;
 
     // END DAY
+    [Header("End Day HUD")]
     [SerializeField] private TextMeshProUGUI headline;
     [SerializeField] private TextMeshProUGUI headlineText;
     [SerializeField] private GameObject newspaperPanel;
@@ -127,7 +131,7 @@ public class S_HUDManager : MonoBehaviour
 
     private void Update()
     {
-        if(GetComponent<S_Typeletters>().ended)
+        if(GetComponent<S_Typeletters>().ended || S_PlayerInputActions.instance.inputs.UI.Next.WasPressedThisFrame())
         {
             anim.SetTrigger("fadein");
         }

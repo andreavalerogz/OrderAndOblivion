@@ -19,7 +19,7 @@ public class S_BookSpawner : MonoBehaviour
             newBook.GetComponent<S_BookInstance>().setBookData(bookData);
             newBook.transform.SetParent(gameObject.transform);
             // GOD MODE REMEMBER 
-            newBook.GetComponent<S_BookInstance>().isModified = true;
+            // newBook.GetComponent<S_BookInstance>().isModified = true;
         }
     }
 }

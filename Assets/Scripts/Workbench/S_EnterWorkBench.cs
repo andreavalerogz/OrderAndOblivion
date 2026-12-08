@@ -8,6 +8,7 @@ public class S_EnterWorkBench : MonoBehaviour, I_Interact
     [SerializeField] private GameObject deskCamera;
 
     [SerializeField] private GameObject playerHand;
+    [SerializeField] private GameObject canvasBook;
 
     // when the player interacts 
     public void Interact(GameObject player)
@@ -24,6 +25,7 @@ public class S_EnterWorkBench : MonoBehaviour, I_Interact
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         playerCamera.SetActive(false);
+        canvasBook.SetActive(true);
     }
 
     public void exitCamera()
@@ -34,6 +36,7 @@ public class S_EnterWorkBench : MonoBehaviour, I_Interact
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         playerCamera.SetActive(true);
+        canvasBook.SetActive(false);
     }
 
 

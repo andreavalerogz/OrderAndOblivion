@@ -23,8 +23,6 @@ public class S_Page : MonoBehaviour
     private int crossingWordsNum = 0;
     private int crossedWords = 0;
 
-    private bool isSealed = false;
-
     int numberWords;
     TMP_TextInfo info;
 
@@ -39,13 +37,24 @@ public class S_Page : MonoBehaviour
 
     [SerializeField] public RectTransform stampPrefab;
     private StringBuilder stringBuilder;
+    private RectTransform currentStamp;
 
-    public void initText(string text)
+    //STATE
+    private S_PageState state;
+    public void initText(string text, S_PageState pageState)
     {
+        state = pageState;
+
         baseText = text; // save original text
+        crossedWords = 0;
+        crossingWordsNum = 0;
+        isAlteredDone = false;
+
+        if (currentStamp != null) Destroy(currentStamp.gameObject);
+
         pageText.text = text;
         pageText.ForceMeshUpdate(); // update it
-
+    
         info = pageText.textInfo; // get info and how many words it has
         numberWords = info.wordCount;
 
@@ -55,21 +64,24 @@ public class S_Page : MonoBehaviour
         needsCrossing = new bool[numberWords];
         stringBuilder = new StringBuilder(numberWords);
 
+        if (state.crossed == null || state.crossed.Length != numberWords) state.crossed = new bool[numberWords];
+        isCrossed = state.crossed;
+
         for (int i = 0; i < numberWords; i++) // we iterate every word to save when it starts and it ends and ifits crossed (false default)
         {
             TMP_WordInfo wordInfo = info.wordInfo[i];
             wordStart[i] = info.characterInfo[wordInfo.firstCharacterIndex].index;
             wordEnd[i] = info.characterInfo[wordInfo.lastCharacterIndex].index;
-            isCrossed[i] = false;
 
             if (wordStart[i] >= 2 && text[wordStart[i] - 1] == '[' && text[wordStart[i] - 2] == '[') { 
                 needsCrossing[i] = true;
                 crossingWordsNum++;
             }
-            else needsCrossing[i] = false;
+            if (isCrossed[i]) crossedWords++;
         }
-
         updateText();
+
+        if (state.isSealed) placeStamp(state.stampPos, false);
     }
 
     // UPDATE text
@@ -104,12 +116,15 @@ public class S_Page : MonoBehaviour
 
         pageText.text = stringBuilder.ToString();
         pageText.ForceMeshUpdate();
+
+        isAlteredDone = crossingWordsNum > 0 && crossedWords == crossingWordsNum;
     }
 
     private void Update()
     {
+        if (state == null) return;
         if (!isSealOn && !isStrikeOn) return;
-        if (isSealed) return;
+        if (state.isSealed) return;
 
         if (S_PlayerInputActions.instance.inputs.WorkBench.LeftButton.WasPressedThisFrame())
         {
@@ -130,23 +145,26 @@ public class S_Page : MonoBehaviour
             {
                 Vector2 mousePosition = Mouse.current.position.ReadValue();
                 Debug.Log(mousePosition);
-                if (!RectTransformUtility.RectangleContainsScreenPoint(pageRect, mousePosition, null) || isSealed) return;
+                if (!RectTransformUtility.RectangleContainsScreenPoint(pageRect, mousePosition, null)) return;
 
                 Debug.Log("trying to seal");
                 RectTransformUtility.ScreenPointToLocalPointInRectangle(pageRect, mousePosition, null, out Vector2 point);
                 placeStamp(point);
-                isSealed = true;
+                state.isSealed = true;
+                state.stampPos = point;
+                isAlteredDone = crossingWordsNum > 0 && crossedWords == crossingWordsNum;
+
+                S_BookInstance book = S_BookManager.instance.getTopBook();
+                if (book != null) book.isModified = true;
             }
         }
-
-        if (crossedWords == crossingWordsNum) isAlteredDone = true;
     }
 
-    private void placeStamp(Vector2 point)
+    private void placeStamp(Vector2 point, bool playSound = true)
     {
         Debug.Log("stamp placed");
-        if (S_AudioManager.instance != null) S_AudioManager.instance.playAudioSound(stampSound, 1f);
-        RectTransform stamp = Instantiate(stampPrefab, pageRect);
-        stamp.localPosition = point;
+        if (S_AudioManager.instance != null && playSound) S_AudioManager.instance.playAudioSound(stampSound, 1f);
+        currentStamp = Instantiate(stampPrefab, pageRect);
+        currentStamp.localPosition = point;
     }
 }

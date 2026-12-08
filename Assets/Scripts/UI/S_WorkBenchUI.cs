@@ -4,11 +4,18 @@ using UnityEngine;
 
 public class S_WorkBenchUI : MonoBehaviour
 {
-    [SerializeField] public GameObject workBenchPanel;
+    
+    [Header("Table Book")]
     public TextMeshPro bookTitle;
-    public TextMeshProUGUI bookGenre;
+
     public TextMeshPro bookAuthor;
-    public TextMeshProUGUI bookDate;
+
+    [Header("UI Workbench")]
+    [SerializeField] public GameObject workBenchPanel;
+    public TextMeshProUGUI bookTitleUI;
+    public TextMeshProUGUI bookAuthorUI;
+    public TextMeshProUGUI bookDateUI;
+    public TextMeshProUGUI bookGenreUI;
 
     [SerializeField] public TextMeshProUGUI dayRulesList;
 
@@ -30,8 +37,11 @@ public class S_WorkBenchUI : MonoBehaviour
         }
 
         bookTitle.text = book.title;
-        bookGenre.text = book.genre.ToString();
         bookAuthor.text = book.author;
-        bookDate.text = book.date;
+
+        bookTitleUI.text = book.title;
+        bookAuthorUI.text = book.author;
+        bookGenreUI.text = book.genre.ToString();
+        bookDateUI.text = book.date;
     }
 }

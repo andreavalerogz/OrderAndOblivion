@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using TMPro;
 using Unity.VisualScripting;
@@ -69,27 +70,34 @@ public class S_WB_HUD : MonoBehaviour
     }
 
     // PAGE CLICK
-    public void pageClick()
+    public void pageClick(int index, string text)
     {
         Debug.Log("pageclick!!");
         PagePanel.SetActive(true);
         BookInfoPanel.SetActive(true);
         RulesPanel.SetActive(true);
+
+        S_BookInstance topBook = S_BookManager.instance.getTopBook();
+        PagePanel.GetComponent<S_Page>().initText(text, topBook.getPageState(index));
     }
 
     public void onPageClickLeft()
     {
-        pageClick();
         S_BookInstance topBook = S_BookManager.instance.getTopBook();
-        PagePanel.GetComponent<S_Page>().initText(topBook.bookData.page1);
+        pageClick(0, topBook.bookData.page1);
     }
 
     public void onPageClickRight()
     {
-        pageClick();
         S_BookInstance topBook = S_BookManager.instance.getTopBook();
-        PagePanel.GetComponent<S_Page>().initText(topBook.bookData.page2);
+        pageClick(1, topBook.bookData.page2);
     }
 
+    public void hidePage()
+    {
+        PagePanel.SetActive(false);
+        BookInfoPanel.SetActive(false);
+        RulesPanel.SetActive(false);
+    }
     
 }

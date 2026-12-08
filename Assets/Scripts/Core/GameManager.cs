@@ -148,6 +148,9 @@ public class GameManager : MonoBehaviour
 
 
     //GOD MODE ***********************************************
-
+    private void Update()
+    {
+        
+    }
 
 }

@@ -33,7 +33,6 @@ public class S_WorkBench : MonoBehaviour
             hasBook = true;
             WB_HUD.SetActive(true);
             Book_HUD.SetActive(false);
-
         }
     }
 
@@ -49,8 +48,6 @@ public class S_WorkBench : MonoBehaviour
             pagePanel.SetActive(false);
             bookInfoPanel.SetActive(false);
             rulesPanel.SetActive(false);
-
-            if (bookPage.isBeingAltered) topBook.isModified = true;
             topBook = null;
         }
     }
