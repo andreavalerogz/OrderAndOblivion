@@ -40,6 +40,9 @@ public class S_WorkBench : MonoBehaviour
     {
         if (hasBook)
         {
+            bookPage.isSealOn = false;
+            bookPage.isStrikeOn = false;
+
             wbHUDOpen = false;
             WB_Book.SetActive(false);
             WB_HUD.SetActive(false);

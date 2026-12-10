@@ -17,8 +17,14 @@ MonoBehaviour:
   ID: 9
   pages: []
   date: 10/12/1983
-  isBanned: 1
+  isBanned: 0
   genre: 4
   hasPropaganda: 0
   hasHiddenMessage: 0
-  suspitionPercent: 0.1
+  suspicionPercent: 0
+  page1: Every evening at seven, [[I]] wait beneath the awning, watching rain blur
+    the lamps across the square. The broadcasts claim devotion belongs only to the
+    crowd, yet a quiet [[doubt]] lingers whenever your fingers brush mine.
+  page2: You left your scarf folded on the windowsill before dawn, smelling of cold
+    air. Sometimes [[I]] [[question]] whether love is merely a selfish choice in
+    a city built on silence.

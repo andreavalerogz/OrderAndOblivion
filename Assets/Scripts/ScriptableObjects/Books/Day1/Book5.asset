@@ -17,7 +17,7 @@ MonoBehaviour:
   ID: 4
   pages: []
   date: 01/11/1969
-  isBanned: 1
+  isBanned: 0
   genre: 4
   hasPropaganda: 0
   hasHiddenMessage: 0

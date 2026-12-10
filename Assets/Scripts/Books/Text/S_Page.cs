@@ -87,9 +87,6 @@ public class S_Page : MonoBehaviour
     // UPDATE text
     public void updateText()
     {
-        isSealOn = false;
-        isStrikeOn = false;
-
         Debug.Log("updating text...");
         stringBuilder.Clear();
         int index = 0; // which letter are we on
@@ -170,5 +167,7 @@ public class S_Page : MonoBehaviour
         if (S_AudioManager.instance != null && playSound) S_AudioManager.instance.playAudioSound(stampSound, 1f);
         currentStamp = Instantiate(stampPrefab, pageRect);
         currentStamp.localPosition = point;
+        isSealOn = false;
+        isStrikeOn = false;
     }
 }
