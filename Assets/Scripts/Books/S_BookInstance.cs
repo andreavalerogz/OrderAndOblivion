@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class S_BookInstance : MonoBehaviour, I_Interact, I_Highlight
@@ -30,4 +31,5 @@ public class S_BookInstance : MonoBehaviour, I_Interact, I_Highlight
     }
 
     public void setBookData(SO_Book _bookData) { bookData = _bookData; }
+
 }

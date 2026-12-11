@@ -115,6 +115,7 @@ GameObject:
   - component: {fileID: 8497341679752385822}
   - component: {fileID: 1574835710155911413}
   - component: {fileID: 823976571938504435}
+  - component: {fileID: 2575364545504765539}
   m_Layer: 0
   m_Name: BookShelve
   m_TagString: Archive
@@ -172,6 +173,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::S_BookShelf
   bShelfGenre: 2
+--- !u!114 &2575364545504765539
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8662998009118163024}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp-firstpass::Outline
+  outlineMode: 0
+  outlineColor: {r: 0.7735849, g: 0.6261586, b: 0.40138835, a: 0.6666667}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1001 &3218167001675709710
 PrefabInstance:
   m_ObjectHideFlags: 0

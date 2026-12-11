@@ -72,7 +72,14 @@ public class S_BookSlot : MonoBehaviour, I_Interact, I_Highlight
                     Debug.Log("placing book");
                     setHighlight(false);
                     S_BookManager.instance.removeTopBook();
-                    switch(parentTag)
+
+                    if (GameManager.instance.isTutorial)
+                    {
+                        Debug.Log("aaaaaaaaaa");
+                        S_Tutorial.instance.OutlineObject(topBook, topBook.bookData.tutorialOutlineOB, false);
+                    }
+
+                    switch (parentTag)
                     {
                         case "Hidden":
                             S_BookRegistry.instance.setBooksDecision(topBook.bookData.ID, BOOK_STATE.Hidden);

@@ -27,6 +27,7 @@ public class SO_Book : ScriptableObject
         { GENRES.PhysicsChemestry, "LightPurple/Green" }
     };
 
+    [Header("Data")]
     public string title, author;
     public int ID;
     public List<D_Page> pages = new List<D_Page>();
@@ -37,10 +38,18 @@ public class SO_Book : ScriptableObject
     public float suspicionPercent;
     public string CoverColor => coverColors[genre];
 
+    [Header("Pages")]
     [TextArea(3, 10)]
     public string page1;
     [TextArea(3, 10)]
     public string page2;
+
+    [Header("Tutorial")]
+    public bool isTutorialBook = false;
+    public string tutorialOutlineOB;
+
     // GETTERS
     public float getSuspicionPercent() { return suspicionPercent;  }
+
+
 }

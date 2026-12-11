@@ -58,6 +58,8 @@ public class S_PickDrop : MonoBehaviour
         bookManagerSC.booksInHand.Push(book); // save it in the list
 
         bookManagerSC.UpdateTopBook();
+
+        if (GameManager.instance.isTutorial) S_Tutorial.instance.OutlineObject(book,book.bookData.tutorialOutlineOB, true);
     }
 
     void DropBook(S_BookInstance book)
@@ -69,8 +71,10 @@ public class S_PickDrop : MonoBehaviour
         book.transform.parent = null; // un-parent
 
         bookManagerSC.UpdateTopBook();
+
+        if (GameManager.instance.isTutorial && bookManagerSC.getTopBook() == null) S_Tutorial.instance.OutlineObject(book, book.bookData.tutorialOutlineOB, false);
     }
 
-    
+
 }
 

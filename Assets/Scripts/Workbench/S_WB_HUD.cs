@@ -73,7 +73,7 @@ public class S_WB_HUD : MonoBehaviour
         Debug.Log("pageclick!!");
         PagePanel.SetActive(true);
         BookInfoPanel.SetActive(true);
-        RulesPanel.SetActive(true);
+        //RulesPanel.SetActive(true);
 
         S_BookInstance topBook = S_BookManager.instance.getTopBook();
         PagePanel.GetComponent<S_Page>().initText(text, topBook.getPageState(index));

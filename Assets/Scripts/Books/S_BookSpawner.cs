@@ -5,11 +5,12 @@ public class S_BookSpawner : MonoBehaviour
 {
     SO_WorkDay workday;
     [SerializeField] private GameObject bookPrefab;
-    private void OnEnable()
+    private void Start()
     {
         workday = GameManager.instance.currentWorkDay;
         spawnBooks();
     }
+
     public void spawnBooks()
     {
         if (workday == null) return;
@@ -20,6 +21,11 @@ public class S_BookSpawner : MonoBehaviour
             newBook.transform.SetParent(gameObject.transform);
             // GOD MODE REMEMBER 
             // newBook.GetComponent<S_BookInstance>().isModified = true;
+
+            if (GameManager.instance.isTutorial)
+            {
+                if (bookData.isTutorialBook) newBook.GetComponent<S_BookInstance>().setHighlight(true);
+            }
         }
     }
 }

@@ -20,6 +20,8 @@ public class GameManager : MonoBehaviour
         startWorkDay();
     }
 
+    public bool isTutorial = false;
+    public bool tutorialDone = false;
     // EVENTS 
     public event Action<float> onSuspicionChanged;
     public event Action<float> onRebellionChanged;
@@ -94,12 +96,22 @@ public class GameManager : MonoBehaviour
     public void startWorkDay()
     {
         currentWorkDay = getCurrentWorkDay();
+
         if(currentWorkDay != null) // if its not null (porfa)
         {
             bookSpawner.SetActive(true);
         }
+        isTutorial = isTutorialCheck();
     }
 
+    private bool isTutorialCheck()
+    {
+        if (getCurrentWorkDay() == workDayList[0])
+        {
+            return true;
+        }
+        return false;
+    }
     SO_WorkDay getCurrentWorkDay()
     {
         foreach (SO_WorkDay workday in workDayList)
@@ -131,7 +143,6 @@ public class GameManager : MonoBehaviour
         return true;
     }
 
-
     public void checkBannedBooksDecision()
     {
         List<SO_Book> bannedBooks = currentWorkDay.getBannedBooks();
@@ -151,6 +162,7 @@ public class GameManager : MonoBehaviour
 
     public void checkConditionOver()
     {
+        if (isTutorial) return;
         if (suspicionValue >= 100f || rebellionValue >= 100f)
         {
             gameOver = true;

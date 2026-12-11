@@ -25,7 +25,6 @@ public class S_EnterWorkBench : MonoBehaviour, I_Interact
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         playerCamera.SetActive(false);
-        canvasBook.SetActive(true);
     }
 
     public void exitCamera()

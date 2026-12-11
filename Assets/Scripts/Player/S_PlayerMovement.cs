@@ -1,12 +1,20 @@
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class S_PlayerMovement : MonoBehaviour
 {
-    InputSystem_Actions inputs;
     public float speed = 3f;
+    AudioSource audioSource;
 
+    [SerializeField] AudioClip footstepSound;
+    private float distance;
+    private float footstepDistance = 1.5f;
 
-    // Update is called once per frame
+    private void Start()
+    {
+        audioSource = GetComponent<AudioSource>();
+    }
     void Update()
     {
         Vector3 dir = S_PlayerInputActions.instance.inputs.Player.Move.ReadValue<Vector2>();
@@ -15,7 +23,23 @@ public class S_PlayerMovement : MonoBehaviour
 
         dir = transform.TransformDirection(dir); // local -> movimiento del mundo
 
-        transform.position += dir * speed * Time.deltaTime;
+        Vector3 movement = dir * speed * Time.deltaTime;
+        transform.position += movement;
 
+        distance += movement.magnitude;
+        if (distance >= footstepDistance)
+        {
+            playFootstepSound();
+            distance = 0f;
+        }
+    }
+
+    void playFootstepSound()
+    {
+        if (audioSource != null && footstepSound != null)
+        {
+            audioSource.pitch = Random.Range(1f, 1.7f);
+            audioSource.PlayOneShot(footstepSound, 0.6f);
+        }
     }
 }

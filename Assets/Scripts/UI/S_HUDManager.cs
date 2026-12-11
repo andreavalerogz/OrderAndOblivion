@@ -21,6 +21,9 @@ public class S_HUDManager : MonoBehaviour
         anim = GetComponent<Animator>();
     }
 
+    // MESSAGE HUD
+    [Header("UI Message")]
+    [SerializeField] public GameObject messageUI;
     // START DAY HUD
     [Header("StartDay HUD")]
     [SerializeField] private GameObject startDay;
@@ -31,12 +34,11 @@ public class S_HUDManager : MonoBehaviour
     [Header("UI Workbench")]
     [SerializeField] public S_WorkBenchUI workBenchUI;
 
-    [SerializeField] public GameObject messageUI;
 
     //PAUSE
     [Header("Pause")]
     [SerializeField] private GameObject menuPause;
-    private bool isPaused = false;
+    public bool isPaused = false;
 
     [SerializeField] private TextMeshProUGUI DayText;
     [SerializeField] private TextMeshProUGUI dayHUD;
@@ -47,6 +49,10 @@ public class S_HUDManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI headline;
     [SerializeField] private TextMeshProUGUI headlineText;
     [SerializeField] private GameObject newspaperPanel;
+
+    [Header("Shelves UI")]
+    [SerializeField] private GameObject shelvePanel;
+    [SerializeField] private TextMeshProUGUI shelveName;
 
     // START 
     private void Start()
@@ -138,9 +144,17 @@ public class S_HUDManager : MonoBehaviour
         dayHUD.text = "Day " + day;
     }
 
+    // SHOW SHELVE PANEL
+
+    public void shelvePanelVisibility(GameObject shelve, bool value)
+    {
+        shelvePanel.SetActive(value);
+        if(value) shelveName.text = shelve.GetComponent<S_BookShelf>().bShelfGenre.ToString();
+    }
+
     private void Update()
     {
-        if(GetComponent<S_Typeletters>().ended || S_PlayerInputActions.instance.inputs.UI.Next.WasPressedThisFrame())
+        if(GetComponent<S_Typeletters>().ended || S_PlayerInputActions.instance.inputs.UI.Next.WasPressedThisFrame() || GameManager.instance.isTutorial)
         {
             anim.SetTrigger("fadein");
         }

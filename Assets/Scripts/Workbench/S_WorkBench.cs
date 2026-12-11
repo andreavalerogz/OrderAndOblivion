@@ -8,7 +8,7 @@ public class S_WorkBench : MonoBehaviour
     [SerializeField] private GameObject Book_HUD;
     [SerializeField] private GameObject pagePanel;
     [SerializeField] private GameObject bookInfoPanel;
-    [SerializeField] private GameObject rulesPanel;
+    //[SerializeField] private GameObject rulesPanel;
     [SerializeField] private S_Page bookPage;
     private bool hasBook = false;
     S_BookInstance topBook = null;
@@ -50,7 +50,7 @@ public class S_WorkBench : MonoBehaviour
 
             pagePanel.SetActive(false);
             bookInfoPanel.SetActive(false);
-            rulesPanel.SetActive(false);
+            //rulesPanel.SetActive(false);
             topBook = null;
         }
     }
