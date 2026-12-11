@@ -16,16 +16,24 @@ public class GameManager : MonoBehaviour
         }
         instance = this; // instance and dont destroy just in case
         DontDestroyOnLoad(gameObject);
-
-        startWorkDay();
     }
 
+    private void Start()
+    {
+        startWorkDay(); // starts workday
+    }
+
+    // TUTORIAL
     public bool isTutorial = false;
     public bool tutorialDone = false;
+
     // EVENTS 
     public event Action<float> onSuspicionChanged;
     public event Action<float> onRebellionChanged;
-    public event Action<int, bool> onDayChanged;
+    public event Action onDayEnded;
+    public event Action onGameOver;
+    public event Action<int> onDayStarted;
+
     public event Action<OFFICE_STATE> onStateChanged;
 
     // DATOS : GAME STATE
@@ -38,6 +46,7 @@ public class GameManager : MonoBehaviour
     // START DAY
     [SerializeField] private GameObject bookSpawner;
     public bool gameOver = false;
+    bool dayEnding = false; // for it not to end 2 times
 
     // VALUES
     public float suspicionValue
@@ -68,15 +77,8 @@ public class GameManager : MonoBehaviour
     }
     public int day
     {
-        get
-        {
-            return currentState.day;
-        }
-        set
-        {
-            currentState.day = value;
-            onDayChanged?.Invoke(currentState.day, gameOver); 
-        }
+        get => currentState.day;
+        set => currentState.day = value;
     }
 
     public OFFICE_STATE currentOfficeState
@@ -97,11 +99,21 @@ public class GameManager : MonoBehaviour
     {
         currentWorkDay = getCurrentWorkDay();
 
-        if(currentWorkDay != null) // if its not null (porfa)
-        {
-            bookSpawner.SetActive(true);
-        }
         isTutorial = isTutorialCheck();
+        if (currentWorkDay != null) // if its not null (porfa)
+        {
+            bookSpawner.GetComponent<S_BookSpawner>().spawnBooks();
+        }
+        onDayStarted?.Invoke(day); 
+        
+    }
+
+    public void startNextDay()
+    {
+        Debug.Log("starting NEW DAY...");
+        dayEnding = false;
+        day++;
+        startWorkDay();
     }
 
     private bool isTutorialCheck()
@@ -124,8 +136,14 @@ public class GameManager : MonoBehaviour
         return null;
     }
 
-    public void finishDay() { 
-        day++;
+    public void finishDay() {
+        if (gameOver || dayEnding) return;
+
+        //checkBannedBooksDecision();
+        //if (gameOver) return;
+
+        dayEnding = true;
+        onDayEnded?.Invoke();
     }
 
 
@@ -162,11 +180,11 @@ public class GameManager : MonoBehaviour
 
     public void checkConditionOver()
     {
-        if (isTutorial) return;
+        if (isTutorial || gameOver) return;
         if (suspicionValue >= 100f || rebellionValue >= 100f)
         {
             gameOver = true;
-            finishDay();
+            onGameOver?.Invoke();
         }
     }
 

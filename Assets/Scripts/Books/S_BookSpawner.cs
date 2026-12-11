@@ -5,14 +5,10 @@ public class S_BookSpawner : MonoBehaviour
 {
     SO_WorkDay workday;
     [SerializeField] private GameObject bookPrefab;
-    private void Start()
-    {
-        workday = GameManager.instance.currentWorkDay;
-        spawnBooks();
-    }
 
     public void spawnBooks()
     {
+        workday = GameManager.instance.currentWorkDay;
         if (workday == null) return;
         foreach(SO_Book bookData in workday.booksInWorkDay)
         {

@@ -1,8 +1,7 @@
+using System.Collections;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.Windows;
 
 public class S_HUDManager : MonoBehaviour
 {
@@ -54,15 +53,18 @@ public class S_HUDManager : MonoBehaviour
     [SerializeField] private GameObject shelvePanel;
     [SerializeField] private TextMeshProUGUI shelveName;
 
+    // esto es BRUTAL
+    private float fadeTime = 1.0f;
+    bool nextPressed() => S_PlayerInputActions.instance.inputs.UI.Next.WasPressedThisFrame();
+
     // START 
     private void Start()
     {
-        GameManager.instance.onDayChanged += updateResumeDay;
-        updateDay(GameManager.instance.day);
-
-        updateRules();
+        GameManager.instance.onDayStarted += onDayStarted;
+        GameManager.instance.onDayEnded += () => StartCoroutine(resumeDay());
+        GameManager.instance.onGameOver += showGameOver;
+        updateDay();
     }
-
 
     void updateRules()
     {
@@ -105,20 +107,42 @@ public class S_HUDManager : MonoBehaviour
     }   
 
     // DAY END
-    public void updateResumeDay(int day, bool gameover)
+    IEnumerator resumeDay()
     {
-        if (gameover)
-        {
-            // GAMEOVER PANTALLA!!!
-            DayText.text = "Day " + day + " FAILED.";
-            resumePanel.SetActive(true);
-        }
-        else
-        {
-            DayText.text = "Day " + day + " completed.";
-            Newspaper();
-            resumePanel.SetActive(true);
-        }
+        S_PlayerInputActions.instance.DisablePlayerControls();
+        DayText.text = "Day " + GameManager.instance.day + " completed.";
+        resumePanel.SetActive(true);
+
+        Newspaper();
+
+        yield return new WaitUntil(nextPressed);
+
+        resumePanel.SetActive(false);
+        fadeout();
+        yield return new WaitForSeconds(fadeTime);
+
+        showNewspaper();
+        yield return new WaitUntil(nextPressed);
+
+        Debug.Log("loading...");
+        newspaperPanel.SetActive(false);
+        GameManager.instance.startNextDay();
+        anim.SetTrigger("startday");
+
+        yield return null;
+        yield return new WaitUntil(nextPressed);
+
+        anim.SetTrigger("fadein");
+        yield return new WaitForSeconds(fadeTime);
+        S_PlayerInputActions.instance.EnablePlayerControls();
+    }
+
+    public void showGameOver()
+    {
+        S_PlayerInputActions.instance.DisablePlayerControls();
+        // GAMEOVER PANTALLA!!!
+        DayText.text = "Day " + GameManager.instance.day + " FAILED.";
+        resumePanel.SetActive(true);
     }
 
     public void Newspaper()
@@ -139,9 +163,16 @@ public class S_HUDManager : MonoBehaviour
         GetComponent<S_Typeletters>().text = headline;
         GetComponent<S_Typeletters>().Play();
     }
-    void updateDay(int day)
+
+    void onDayStarted(int day)
     {
-        dayHUD.text = "Day " + day;
+        updateDay();
+    }
+
+    void updateDay()
+    {
+        dayHUD.text = "Day " + GameManager.instance.day;
+        updateRules();
     }
 
     // SHOW SHELVE PANEL
@@ -152,11 +183,4 @@ public class S_HUDManager : MonoBehaviour
         if(value) shelveName.text = shelve.GetComponent<S_BookShelf>().bShelfGenre.ToString();
     }
 
-    private void Update()
-    {
-        if(GetComponent<S_Typeletters>().ended || S_PlayerInputActions.instance.inputs.UI.Next.WasPressedThisFrame() || GameManager.instance.isTutorial)
-        {
-            anim.SetTrigger("fadein");
-        }
-    }
 }

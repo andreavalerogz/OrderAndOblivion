@@ -35,13 +35,6 @@ public class S_EndDayResume : MonoBehaviour
         rebellionValue.text = GameManager.instance.rebellionValue.ToString("00");
     }
 
-    private void Update()
-    {
-        if(S_PlayerInputActions.instance.inputs.UI.Next.WasPressedThisFrame())
-        {
-            S_HUDManager.instance.fadeout();
-        }
-    }
     void bannedBooksCheck()
     {
         List<SO_Book> bannedBooks = GameManager.instance.currentWorkDay.getBannedBooks();
