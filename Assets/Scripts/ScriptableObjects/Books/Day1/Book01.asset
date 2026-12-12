@@ -15,7 +15,6 @@ MonoBehaviour:
   title: 'Ministry of Harvests: Yearly Report'
   author: Mellanie Jackdaw
   ID: 1
-  pages: []
   date: 01/10/1994
   isBanned: 0
   genre: 10
@@ -26,3 +25,4 @@ MonoBehaviour:
   page2: 
   isTutorialBook: 1
   tutorialOutlineOB: cookbooks
+  startsModified: 1

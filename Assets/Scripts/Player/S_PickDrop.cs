@@ -38,7 +38,7 @@ public class S_PickDrop : MonoBehaviour
         {
             if(!bookManagerSC.booksInHand.Count.Equals(0)) // if list is not empty (he has a book minimum in hand)
             {
-                DropBook(bookManagerSC.booksInHand.Pop());
+                DropBook(bookManagerSC.booksInHand.Peek());
             }
         }
 
@@ -58,21 +58,19 @@ public class S_PickDrop : MonoBehaviour
         bookManagerSC.booksInHand.Push(book); // save it in the list
 
         bookManagerSC.UpdateTopBook();
-
-        if (GameManager.instance.isTutorial) S_Tutorial.instance.OutlineObject(book,book.bookData.tutorialOutlineOB, true);
     }
 
     void DropBook(S_BookInstance book)
     {
         if (S_AudioManager.instance != null) S_AudioManager.instance.playAudioSound(dropSound, .4f);
+
         Debug.Log("Detaching Book: " + book);
         book.GetComponent<Rigidbody>().isKinematic = false; // enable collisions and collider
         book.GetComponent<BoxCollider>().enabled = true;
         book.transform.parent = null; // un-parent
+        bookManagerSC.booksInHand.Pop();
 
         bookManagerSC.UpdateTopBook();
-
-        if (GameManager.instance.isTutorial && bookManagerSC.getTopBook() == null) S_Tutorial.instance.OutlineObject(book, book.bookData.tutorialOutlineOB, false);
     }
 
 

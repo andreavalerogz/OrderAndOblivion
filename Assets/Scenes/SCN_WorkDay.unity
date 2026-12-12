@@ -8025,7 +8025,7 @@ Light:
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 2
+    m_Type: 0
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -18789,6 +18789,7 @@ GameObject:
   - component: {fileID: 410247774}
   - component: {fileID: 410247773}
   - component: {fileID: 410247775}
+  - component: {fileID: 410247776}
   m_Layer: 5
   m_Name: DayCompleted
   m_TagString: Untagged
@@ -18929,6 +18930,105 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::S_Typeletters
   text: {fileID: 410247773}
   ended: 0
+  typeSound: {fileID: 0}
+  hasSound: 1
+--- !u!82 &410247776
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 410247771}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &411036157
 GameObject:
   m_ObjectHideFlags: 0
@@ -22302,6 +22402,7 @@ GameObject:
   m_Component:
   - component: {fileID: 497203507}
   - component: {fileID: 497203508}
+  - component: {fileID: 497203509}
   m_Layer: 5
   m_Name: NewsPaper
   m_TagString: Untagged
@@ -22345,6 +22446,105 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::S_Typeletters
   text: {fileID: 1066696301}
   ended: 0
+  typeSound: {fileID: 0}
+  hasSound: 1
+--- !u!82 &497203509
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 497203506}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &498704199
 GameObject:
   m_ObjectHideFlags: 0
@@ -32267,7 +32467,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4280362022
+    rgba: 2171942
   m_fontColor: {r: 0.14716971, g: 0.14157717, b: 0.13078666, a: 0}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -44956,14 +45156,14 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    m_ColorMultiplier: 1
+    m_NormalColor: {r: 0.40392157, g: 0.4117647, b: 0.41960785, a: 1}
+    m_HighlightedColor: {r: 0.690566, g: 0.690566, b: 0.690566, a: 1}
+    m_PressedColor: {r: 0.2759772, g: 0.29459235, b: 0.3132075, a: 1}
+    m_SelectedColor: {r: 0, g: 0, b: 0, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.23137255}
+    m_ColorMultiplier: 2.89
     m_FadeDuration: 0.1
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
@@ -45006,7 +45206,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.1263439, g: 0.12907536, b: 0.13207549, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -48558,6 +48758,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b66e3055456c604e91d19a9b586bc1a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  Player: {fileID: 1010374745}
   isTutorial: 0
   tutorialDone: 0
   currentState:
@@ -50708,7 +50909,7 @@ Light:
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 2
+    m_Type: 0
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -77297,6 +77498,11 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.15, y: 0.6, z: 0.4}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &1912312150 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1627145491880036741, guid: ebb91199b38f9dc468c5a30f863da578, type: 3}
+  m_PrefabInstance: {fileID: 7410910591684685493}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1918326753
 GameObject:
   m_ObjectHideFlags: 0
@@ -77935,6 +78141,7 @@ GameObject:
   - component: {fileID: 1937408467}
   - component: {fileID: 1937408468}
   - component: {fileID: 1937408469}
+  - component: {fileID: 1937408470}
   m_Layer: 5
   m_Name: HUD
   m_TagString: Untagged
@@ -78125,6 +78332,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::S_Typeletters
   text: {fileID: 193744103}
   ended: 0
+  typeSound: {fileID: 8300000, guid: 00e7159d5decf5b44abf71831f672c33, type: 3}
+  hasSound: 1
 --- !u!114 &1937408469
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -78137,6 +78346,103 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 235e2e11308478743835b2a23183a12e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::S_SelectNewspaper
+--- !u!82 &1937408470
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1937408459}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1938571404
 GameObject:
   m_ObjectHideFlags: 0
@@ -85758,6 +86064,8 @@ GameObject:
   - component: {fileID: 2111322272}
   - component: {fileID: 2111322271}
   - component: {fileID: 2111322273}
+  - component: {fileID: 2111322274}
+  - component: {fileID: 2111322275}
   m_Layer: 5
   m_Name: PagePanel
   m_TagString: Untagged
@@ -85838,6 +86146,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 355b9a9f520a3404db94f150b73bb93d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::S_StrikeTool
+  strikeButton: {fileID: 1077044951}
 --- !u!114 &2111322272
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -85871,6 +86180,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a0f131f047e7114f99867b38798f54f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::S_SealTool
+  sealButton: {fileID: 1912312150}
+--- !u!95 &2111322274
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2111322267}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: a8a087578d890e94ba0590b62a74126d, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &2111322275
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2111322267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f9456d9e3bed2c4ba05ffe177f57bf4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::S_PageAnim
 --- !u!1 &2112409518
 GameObject:
   m_ObjectHideFlags: 0
@@ -87341,9 +87685,49 @@ PrefabInstance:
       value: SealTool
       objectReference: {fileID: 0}
     - target: {fileID: 7032078072701361963, guid: ebb91199b38f9dc468c5a30f863da578, type: 3}
+      propertyPath: m_Transition
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7032078072701361963, guid: ebb91199b38f9dc468c5a30f863da578, type: 3}
+      propertyPath: m_Colors.m_PressedColor.b
+      value: 0.4188679
+      objectReference: {fileID: 0}
+    - target: {fileID: 7032078072701361963, guid: ebb91199b38f9dc468c5a30f863da578, type: 3}
+      propertyPath: m_Colors.m_PressedColor.g
+      value: 0.4188679
+      objectReference: {fileID: 0}
+    - target: {fileID: 7032078072701361963, guid: ebb91199b38f9dc468c5a30f863da578, type: 3}
+      propertyPath: m_Colors.m_PressedColor.r
+      value: 0.4188679
+      objectReference: {fileID: 0}
+    - target: {fileID: 7032078072701361963, guid: ebb91199b38f9dc468c5a30f863da578, type: 3}
+      propertyPath: m_Colors.m_SelectedColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7032078072701361963, guid: ebb91199b38f9dc468c5a30f863da578, type: 3}
+      propertyPath: m_Colors.m_SelectedColor.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7032078072701361963, guid: ebb91199b38f9dc468c5a30f863da578, type: 3}
+      propertyPath: m_Colors.m_SelectedColor.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7032078072701361963, guid: ebb91199b38f9dc468c5a30f863da578, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 2111322273}
+    - target: {fileID: 8959899312170763310, guid: ebb91199b38f9dc468c5a30f863da578, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8959899312170763310, guid: ebb91199b38f9dc468c5a30f863da578, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8959899312170763310, guid: ebb91199b38f9dc468c5a30f863da578, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

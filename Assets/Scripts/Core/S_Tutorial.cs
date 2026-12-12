@@ -15,7 +15,7 @@ public class S_Tutorial : MonoBehaviour
 
     public void OutlineObject(S_BookInstance book, string gameobject, bool value)
     {
-        if (gameobject != "workbench") book.isModified = true;
+        // if (gameobject != "workbench") book.isModified = true;
         GameObject target;
 
         switch (gameobject)

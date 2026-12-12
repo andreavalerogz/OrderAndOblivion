@@ -11,10 +11,16 @@ public class S_PlayerMovement : MonoBehaviour
     private float distance;
     private float footstepDistance = 1.5f;
 
+    private Vector3 beginPosition;
+    private Quaternion beginRotation;
+
     private void Start()
     {
         audioSource = GetComponent<AudioSource>();
+        beginPosition = transform.position;
+        beginRotation = transform.rotation;
     }
+
     void Update()
     {
         Vector3 dir = S_PlayerInputActions.instance.inputs.Player.Move.ReadValue<Vector2>();
@@ -41,5 +47,11 @@ public class S_PlayerMovement : MonoBehaviour
             audioSource.pitch = Random.Range(1f, 1.7f);
             audioSource.PlayOneShot(footstepSound, 0.6f);
         }
+    }
+
+    public void respawnPosition()
+    {
+        transform.position = beginPosition;
+        transform.rotation = beginRotation;
     }
 }

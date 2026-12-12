@@ -4,6 +4,7 @@ using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class S_Page : MonoBehaviour
 {
@@ -41,6 +42,22 @@ public class S_Page : MonoBehaviour
 
     //STATE
     private S_PageState state;
+
+    //ANIMATOR
+    S_PageAnim pageAnim;
+
+    GameObject sealButton;
+
+    private void OnEnable()
+    {
+        if(GameManager.instance.isTutorial)
+        {
+            sealButton = GetComponent<S_SealTool>().sealButton;
+            disableSeal();
+        }
+
+        pageAnim = GetComponent<S_PageAnim>();
+    }
     public void initText(string text, S_PageState pageState)
     {
         state = pageState;
@@ -118,6 +135,11 @@ public class S_Page : MonoBehaviour
         pageText.ForceMeshUpdate();
 
         isAlteredDone = crossingWordsNum > 0 && crossedWords == crossingWordsNum;
+        if(isAlteredDone && GameManager.instance.isTutorial && !sealButton.GetComponent<Button>().enabled)
+        {
+            pageAnim.enableSealAnim();
+            enableSeal();
+        }
     }
 
     private void Update()
@@ -157,6 +179,7 @@ public class S_Page : MonoBehaviour
                 S_BookInstance book = S_BookManager.instance.getTopBook();
                 if (book != null) book.isModified = true;
                 isSealOn = false;
+                S_BookManager.instance.updateOutlineTutorial(S_BookManager.instance.getTopBook());
             }
         }
     }
@@ -169,5 +192,17 @@ public class S_Page : MonoBehaviour
         currentStamp.localPosition = point;
         isSealOn = false;
         isStrikeOn = false;
+    }
+
+    void enableSeal()
+    {
+        sealButton.GetComponent<Image>().color = new Color32(141, 42, 42, 255);
+        sealButton.GetComponent<Button>().enabled = true;
+    }
+
+    void disableSeal()
+    {
+        sealButton.GetComponent<Button>().enabled = false;
+        sealButton.GetComponent<Image>().color = new Color32(117, 117, 117, 100);
     }
 }

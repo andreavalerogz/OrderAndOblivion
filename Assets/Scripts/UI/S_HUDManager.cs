@@ -68,6 +68,7 @@ public class S_HUDManager : MonoBehaviour
 
     void updateRules()
     {
+        if (GameManager.instance.currentWorkDay == null || GameManager.instance.currentWorkDay.rulesInWorkDay.Count <= 0) return;
         dayRules.text = "";
         foreach (string rule in GameManager.instance.currentWorkDay.rulesInWorkDay)
         {
@@ -160,8 +161,8 @@ public class S_HUDManager : MonoBehaviour
     public void showNewspaper()
     {
         newspaperPanel.SetActive(true);
-        GetComponent<S_Typeletters>().text = headline;
-        GetComponent<S_Typeletters>().Play();
+        newspaperPanel.GetComponent<S_Typeletters>().text = headline;
+        newspaperPanel.GetComponent<S_Typeletters>().Play();
     }
 
     void onDayStarted(int day)

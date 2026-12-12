@@ -30,7 +30,6 @@ public class SO_Book : ScriptableObject
     [Header("Data")]
     public string title, author;
     public int ID;
-    public List<D_Page> pages = new List<D_Page>();
     public string date; // datetime doesn't show up in the inspector, i'll convert it later on
     public bool isBanned;
     public GENRES genre;
@@ -47,6 +46,7 @@ public class SO_Book : ScriptableObject
     [Header("Tutorial")]
     public bool isTutorialBook = false;
     public string tutorialOutlineOB;
+    public bool startsModified = false;
 
     // GETTERS
     public float getSuspicionPercent() { return suspicionPercent;  }

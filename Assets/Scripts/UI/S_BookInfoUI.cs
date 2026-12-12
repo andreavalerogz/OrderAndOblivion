@@ -41,5 +41,7 @@ public class S_BookInfoUI : MonoBehaviour
         bookTitle.text = book.title;
         bookGenre.text = book.genre.ToString();
         showBookInfo();
+
+        if (GameManager.instance.isTutorial) S_Tutorial.instance.OutlineObject(null, book.tutorialOutlineOB, false);
     }
 }

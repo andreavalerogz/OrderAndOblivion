@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SO_WorkDay
   day: 1
   booksInWorkDay:
+  - {fileID: 11400000, guid: c5cbbf2400d88904b9988f294bb447e6, type: 2}
   - {fileID: 11400000, guid: 253568ff6c5e10d43b63db714a7b7982, type: 2}
   booksBanned: []
   rulesInWorkDay: []

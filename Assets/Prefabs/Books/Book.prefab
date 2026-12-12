@@ -97,6 +97,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::S_BookInstance
   bookData: {fileID: 0}
+  isModified: 0
 --- !u!114 &5823610958496160392
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -110,8 +111,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp-firstpass::Outline
   outlineMode: 0
-  outlineColor: {r: 0.8415094, g: 0.37822276, b: 0.22069769, a: 1}
-  outlineWidth: 2
+  outlineColor: {r: 0.84313726, g: 0.5950499, b: 0.21960782, a: 1}
+  outlineWidth: 3
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []

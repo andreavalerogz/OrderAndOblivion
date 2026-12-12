@@ -95,7 +95,7 @@ public class S_WB_HUD : MonoBehaviour
     {
         PagePanel.SetActive(false);
         BookInfoPanel.SetActive(false);
-        RulesPanel.SetActive(false);
+        //RulesPanel.SetActive(false);
     }
     
 }

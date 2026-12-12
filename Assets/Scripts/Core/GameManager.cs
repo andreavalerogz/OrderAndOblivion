@@ -2,7 +2,6 @@ using System;
 using UnityEngine;
 using System.Collections.Generic;
 
-
 public class GameManager : MonoBehaviour
 {
     // SINGLETON
@@ -22,6 +21,8 @@ public class GameManager : MonoBehaviour
     {
         startWorkDay(); // starts workday
     }
+    // PLAYER
+    [SerializeField] private GameObject Player;
 
     // TUTORIAL
     public bool isTutorial = false;
@@ -104,8 +105,9 @@ public class GameManager : MonoBehaviour
         {
             bookSpawner.GetComponent<S_BookSpawner>().spawnBooks();
         }
-        onDayStarted?.Invoke(day); 
-        
+        onDayStarted?.Invoke(day);
+
+        Player.GetComponent<S_PlayerMovement>().respawnPosition();
     }
 
     public void startNextDay()
