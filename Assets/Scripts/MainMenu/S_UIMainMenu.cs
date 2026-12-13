@@ -21,6 +21,7 @@ public class S_UIMainMenu : MonoBehaviour
 
     [SerializeField] private GameObject StartMenu;
     [SerializeField] private GameObject MainMenu;
+    [SerializeField] private GameObject CreditsMenu;
 
     private void Awake()
     {
@@ -35,5 +36,22 @@ public class S_UIMainMenu : MonoBehaviour
             MainMenu.SetActive(true);
             StartMenu.SetActive(false);
         }
+    }
+
+    public void onCreditsClick()
+    {
+        if(!CreditsMenu.activeInHierarchy) CreditsMenu.SetActive(true);
+        MainMenu.SetActive(false);
+    }
+
+    public void onCreditsBackClick()
+    {
+        if (CreditsMenu.activeInHierarchy) CreditsMenu.SetActive(false);
+        MainMenu.SetActive(true);
+    }
+
+    public void onExitClick()
+    {
+        Application.Quit();
     }
 }

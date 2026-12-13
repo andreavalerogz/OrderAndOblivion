@@ -2,6 +2,7 @@ using System.Collections;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class S_HUDManager : MonoBehaviour
 {
@@ -34,14 +35,24 @@ public class S_HUDManager : MonoBehaviour
     [SerializeField] public S_WorkBenchUI workBenchUI;
 
 
+    [Header("HUD")]
+    [SerializeField] private GameObject dayInfo;
+
     //PAUSE
     [Header("Pause")]
     [SerializeField] private GameObject menuPause;
+    [SerializeField] private GameObject normalPanel;
+    [SerializeField] private GameObject settingsPanel;
+    [SerializeField] private GameObject exitPanel;
+    [SerializeField] private TextMeshProUGUI pausedDay;
+    [SerializeField] private TextMeshProUGUI pausedTime;
     public bool isPaused = false;
 
+    [Header("Resume Day")]
     [SerializeField] private TextMeshProUGUI DayText;
     [SerializeField] private TextMeshProUGUI dayHUD;
     [SerializeField] private GameObject resumePanel;
+    [SerializeField] private S_Clock clockSC;
 
     // END DAY
     [Header("End Day HUD")]
@@ -99,13 +110,28 @@ public class S_HUDManager : MonoBehaviour
     {
         isPaused = !isPaused;
         menuPause.SetActive(isPaused);
-        if (isPaused) { 
+
+        updateTimeDayPaused();
+        if (isPaused) {
+            dayInfo.SetActive(false);
+            normalPanel.SetActive(true);
+            settingsPanel.SetActive(false);
+            exitPanel.SetActive(false);
             S_PlayerInputActions.instance.DisablePlayerControls();
+            Time.timeScale = 0;
         }
-        else { 
+        else {
+            dayInfo.SetActive(true);
             S_PlayerInputActions.instance.EnablePlayerControls();
+            Time.timeScale = 1;
         }
     }   
+
+    void updateTimeDayPaused()
+    {
+        pausedTime.text = clockSC.hourText.text;
+        pausedDay.text = "Day " + GameManager.instance.day.ToString();
+    }
 
     // DAY END
     IEnumerator resumeDay()
@@ -184,4 +210,9 @@ public class S_HUDManager : MonoBehaviour
         if(value) shelveName.text = shelve.GetComponent<S_BookShelf>().bShelfGenre.ToString();
     }
 
+    public void mainMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("SCN_MainMenu");
+    }
 }

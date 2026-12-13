@@ -1,24 +1,30 @@
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class S_Clock : MonoBehaviour
 {
-    [SerializeField] private TextMeshProUGUI hourText;
+    [SerializeField] public TextMeshProUGUI hourText;
 
     private float minutesPerDay = 10f;
     private float startHour = 7f;
     private float currentHour;
     private float secondPerMinute = 60f;
 
+
     void Start()
     {
         currentHour = startHour;
+        GameManager.instance.onDayStarted += restart;
     }
 
-    // Update is called once per frame
+    private void OnDisable()
+    {
+        GameManager.instance.onDayStarted -= restart;
+    }
+
     void Update()
     {
-        if (S_HUDManager.instance.isPaused) return;
 
         float hoursPerSecond = 24f / (minutesPerDay * secondPerMinute);
         currentHour += Time.deltaTime * hoursPerSecond;
@@ -40,6 +46,10 @@ public class S_Clock : MonoBehaviour
         minutes = (minutes /10) * 10;
 
         hourText.text = $"{hours:00}:{minutes:00}";
+    }
 
+    void restart(int day)
+    {
+        currentHour = startHour;
     }
 }

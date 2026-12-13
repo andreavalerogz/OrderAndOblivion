@@ -1,11 +1,11 @@
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.Rendering;
 
 public class S_AudioManager : MonoBehaviour
 {
     public static S_AudioManager instance;
 
-    [SerializeField] private AudioSource ambientSource;
     private AudioSource audiosource;
     private void Awake()
     {
@@ -24,5 +24,12 @@ public class S_AudioManager : MonoBehaviour
         float pitchRange = Random.Range(0.8f, 1.3f);
         audiosource.pitch = pitchRange;
         audiosource.PlayOneShot(sound, volume);
+    }
+
+    [SerializeField] private AudioMixer mixer;
+
+    private void Start()   
+    {
+        S_PlayerSettings.applySetting(mixer);
     }
 }
