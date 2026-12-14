@@ -13,6 +13,7 @@ public class S_Tutorial : MonoBehaviour
 
     [SerializeField] private GameObject workBenchOB;
     [SerializeField] private GameObject shelveCookbook;
+    [SerializeField] private GameObject shelveHistory;
 
     public void OutlineObject(S_BookInstance book, string gameobject, bool value)
     {
@@ -27,6 +28,9 @@ public class S_Tutorial : MonoBehaviour
             case "cookbooks":
                 target = shelveCookbook;
                 break;
+            case "history":
+                target = shelveHistory;
+                break;
             default:
                 target = workBenchOB;
                 break;
@@ -35,8 +39,6 @@ public class S_Tutorial : MonoBehaviour
 
         if (target.GetComponent<Outline>() == null) return;
         target.GetComponent<Outline>().enabled = value;
-
-        
     }
 
     public List<GameObject> tutorialGO = new List<GameObject>();

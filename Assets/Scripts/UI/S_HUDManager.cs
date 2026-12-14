@@ -37,6 +37,8 @@ public class S_HUDManager : MonoBehaviour
 
     [Header("HUD")]
     [SerializeField] private GameObject dayInfo;
+    [SerializeField] private GameObject suspicionBar;
+    [SerializeField] private GameObject rebellionBar;
 
     //PAUSE
     [Header("Pause")]
@@ -214,5 +216,16 @@ public class S_HUDManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene("SCN_MainMenu");
+    }
+
+    public void showGauges()
+    {
+        suspicionBar.SetActive(true);
+        rebellionBar.SetActive(true);
+    }
+    public void hideGauges()
+    {
+        suspicionBar.SetActive(false);
+        rebellionBar.SetActive(false);
     }
 }

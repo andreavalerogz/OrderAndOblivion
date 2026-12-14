@@ -1,0 +1,57 @@
+using System;
+using System.Collections;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class S_HiddenCabinet : MonoBehaviour, I_Highlight, I_Interact
+{
+    //animator
+    Animator anim;
+    private bool isOpen = false;
+    private bool isBusy = false; //flag
+
+    [SerializeField] private float duration;
+
+    [SerializeField] private S_BookSlot bookSlot;
+    private void Start()
+    {
+        outline = GetComponent<Outline>();
+        anim = GetComponent<Animator>();
+    }
+
+    //INTERACT
+    public void Interact(GameObject player)
+    {
+        if (isBusy) return;
+        if(isOpen && S_BookManager.instance.getTopBook() != null && bookSlot.isFree)
+        {
+            bookSlot.Interact(player);
+        }
+        else StartCoroutine(Toggle());
+    }
+
+
+    // HIGHLIGHT
+    private Outline outline;
+
+    public void setHighlight(bool value)
+    {
+        if (outline != null) outline.enabled = value;
+    }
+
+    IEnumerator Toggle()
+    {
+        isBusy = true;
+
+        if (isOpen) anim.SetTrigger("close");
+        else anim.SetTrigger("open");
+
+        isOpen = !isOpen;
+
+        // animación (Animator, lerp, DOTween...)
+        yield return new WaitForSeconds(duration);
+
+        isBusy = false;
+    }
+}

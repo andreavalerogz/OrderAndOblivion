@@ -3,9 +3,9 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class S_HiddenCabinet : MonoBehaviour, I_Interact
+public class S_HiddenShelve : MonoBehaviour, I_Interact
 {
-    public static S_HiddenCabinet instance;
+    public static S_HiddenShelve instance;
 
     [SerializeField] private GameObject hiddenCabinet;
 

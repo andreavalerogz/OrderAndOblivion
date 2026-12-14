@@ -25,7 +25,7 @@ public class S_Inspection : MonoBehaviour
             setAlarm(true);
             inspectorStart();
             countdown = inspectionTime;
-            if(S_HiddenCabinet.instance.isOpen)
+            if(S_HiddenShelve.instance.isOpen)
             {
                 Debug.Log("PILLADOOOO");
                 GameManager.instance.suspicionValue += 30;

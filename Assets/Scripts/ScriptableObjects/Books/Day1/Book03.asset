@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40caffddd30d9c9418eaff7be2bdb910, type: 3}
+  m_Name: Book03
+  m_EditorClassIdentifier: Assembly-CSharp::SO_Book
+  title: The Ember Kings
+  author: Arthur Valentine
+  ID: 3
+  date: 01/04/1936
+  isBanned: 1
+  genre: 3
+  hasPropaganda: 0
+  hasHiddenMessage: 0
+  suspicionPercent: 0
+  page1: "Reverend Swanson quietly said \u201CLove yourself a fire. It's one of the
+    blessings; freely given to all. And yet, perhaps, not freely given. I am reminded
+    of Prometheus. In many ways, Greek myths are best in explaining the very punishment
+    that imbue our daily existence with their piquant tortures. Sure, we can have
+    fire. And we can have the knowledge of fire.  "
+  page2: "But with that comes the knowledge of everything\u2026 We become like a
+    god, because to be all powerful is to be all suffering.It\u2019s enough to make
+    a man drink\u2026 or worse. \n\n\nLong day, Arthur\".\r\nI answered unknowingly
+    \"Yeah, you gotta love yourself a fire.\""
+  isTutorialBook: 1
+  tutorialOutlineOB: workbench
+  startsModified: 0

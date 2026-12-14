@@ -16,7 +16,8 @@ MonoBehaviour:
   booksInWorkDay:
   - {fileID: 11400000, guid: c5cbbf2400d88904b9988f294bb447e6, type: 2}
   - {fileID: 11400000, guid: 253568ff6c5e10d43b63db714a7b7982, type: 2}
+  - {fileID: 11400000, guid: 8a8fb047122adfd408db97734e73cc2d, type: 2}
   booksBanned: []
   rulesInWorkDay: []
   headlinesInWorkDay:
-  - {fileID: 11400000, guid: 529e3753f2ff2824891c8cbc88012b47, type: 2}
+  - {fileID: 11400000, guid: c20f74b0055e3574aa2533a5da1ece92, type: 2}

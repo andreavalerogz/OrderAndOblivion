@@ -19,7 +19,9 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        S_HUDManager.instance.showGauges();
         startWorkDay(); // starts workday
+
     }
     // PLAYER
     [SerializeField] private GameObject Player;
@@ -58,6 +60,7 @@ public class GameManager : MonoBehaviour
         }
         set
         {
+            if (isTutorial) return;
             currentState.suspicionValue = Mathf.Clamp(value, 0f, 100f);
             checkConditionOver();
             onSuspicionChanged?.Invoke(currentState.suspicionValue); // si cambia, setteamos
@@ -71,6 +74,7 @@ public class GameManager : MonoBehaviour
         }
         set
         {
+            if (isTutorial) return;
             currentState.rebellionValue = Mathf.Clamp(value, 0f, 100f);
             checkConditionOver();
             onRebellionChanged?.Invoke(currentState.rebellionValue); 
@@ -101,8 +105,14 @@ public class GameManager : MonoBehaviour
         currentWorkDay = getCurrentWorkDay();
 
         isTutorial = isTutorialCheck();
-        if (!isTutorial) GetComponent<S_Tutorial>().disableTutorialGO();
-
+        if (!isTutorial)
+        {
+            GetComponent<S_Tutorial>().disableTutorialGO();
+        }
+        else
+        {
+            S_HUDManager.instance.hideGauges();
+        }
         if (currentWorkDay != null) // if its not null (porfa)
         {
             bookSpawner.GetComponent<S_BookSpawner>().spawnBooks();

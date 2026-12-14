@@ -13,6 +13,8 @@ public class S_EnterWorkBench : MonoBehaviour, I_Interact
     // when the player interacts 
     public void Interact(GameObject player)
     {
+        // if the book is modified, cant enter the workbench
+        if (S_BookManager.instance.getTopBook().isModified) return;
         enterCamera();
         enter();
     }
