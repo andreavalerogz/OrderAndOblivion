@@ -51510,7 +51510,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b66e3055456c604e91d19a9b586bc1a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  ignoreSave: 1
+  ignoreSave: 0
   Player: {fileID: 1010374745}
   isTutorial: 0
   tutorialDone: 0

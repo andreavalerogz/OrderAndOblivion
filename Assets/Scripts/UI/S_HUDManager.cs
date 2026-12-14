@@ -19,17 +19,17 @@ public class S_HUDManager : MonoBehaviour
 
         instance = this; // instance and dont destroy just in case
         anim = GetComponent<Animator>();
-        dayIntro.text = "DAY " + GameManager.instance.day.ToString();
     }
 
     // MESSAGE HUD
     [Header("UI Message")]
     [SerializeField] public GameObject messageUI;
+
     // START DAY HUD
     [Header("StartDay HUD")]
     [SerializeField] private GameObject startDay;
     [SerializeField] private TextMeshProUGUI dayRules;
-    [SerializeField] private TextMeshProUGUI dayIntro;
+    [SerializeField] public TextMeshProUGUI dayIntro;
 
 
     //WORKBENCH UI
@@ -126,6 +126,7 @@ public class S_HUDManager : MonoBehaviour
 
         updateTimeDayPaused();
         if (isPaused) {
+            misionContainer.gameObject.SetActive(false);
             dayInfo.SetActive(false);
             normalPanel.SetActive(true);
             settingsPanel.SetActive(false);
@@ -135,6 +136,7 @@ public class S_HUDManager : MonoBehaviour
             Time.timeScale = 0;
         }
         else {
+            misionContainer.gameObject.SetActive(true);
             dayInfo.SetActive(true);
             S_PlayerInputActions.instance.EnablePlayerControls();
             Time.timeScale = 1;
@@ -180,9 +182,7 @@ public class S_HUDManager : MonoBehaviour
     public void showGameOver()
     {
         S_PlayerInputActions.instance.DisablePlayerControls();
-        // GAMEOVER PANTALLA!!!
-        DayText.text = "Day " + GameManager.instance.day + " FAILED.";
-        resumePanel.SetActive(true);
+        Debug.Log("GAMEOVER SHOOWWWWWWWW");
     }
 
     public void Newspaper()

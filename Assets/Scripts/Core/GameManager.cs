@@ -18,10 +18,7 @@ public class GameManager : MonoBehaviour
         }
         instance = this; // instance and dont destroy just in case
         DontDestroyOnLoad(gameObject);
-    }
 
-    private void Start()
-    {
         if (!ignoreSave && SaveSystem.existsGame())
         {
             currentState = SaveSystem.loadGame();
@@ -33,11 +30,15 @@ public class GameManager : MonoBehaviour
             currentState = new GameState(); // Estado inicial por defecto
             Debug.Log("NEW GAME");
         }
+    }
 
+    private void Start()
+    {
         currentState.officeState = OFFICE_STATE.None;
         S_HUDManager.instance.showGauges();
         startWorkDay(); // starts workday
     }
+
     // PLAYER
     [SerializeField] private GameObject Player;
 
@@ -118,7 +119,7 @@ public class GameManager : MonoBehaviour
     public void startWorkDay()
     {
         currentWorkDay = getCurrentWorkDay();
-
+        S_HUDManager.instance.dayIntro.text = "DAY " + day.ToString();
         isTutorial = isTutorialCheck();
         if (!isTutorial)
         {
@@ -182,7 +183,6 @@ public class GameManager : MonoBehaviour
 
         //checkBannedBooksDecision();
         //if (gameOver) return;
-
         dayEnding = true;
 
         onDayEnded?.Invoke();

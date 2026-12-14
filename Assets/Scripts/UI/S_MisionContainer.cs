@@ -13,6 +13,7 @@ public class S_MisionContainer : MonoBehaviour
     {
         GameManager.instance.onDayStarted += updateMision;
         anim = GetComponent<Animator>();
+        updateMision(0);
     }
 
     public void toggle()
@@ -38,8 +39,7 @@ public class S_MisionContainer : MonoBehaviour
         if (GameManager.instance.isTutorial)
         {
             TitleMision.text = "First Day";
-            dayMisions.text += "- Modify books <i>(if necessary)</i>" + "\n";
-            dayMisions.text += "- Shelve the books by category" + "\n"; 
+            dayMisions.text += "- Modify books <i>(if necessary)</i>" + "\n" + "- Shelve the books by category" + "\n";
         }
         else
         {
