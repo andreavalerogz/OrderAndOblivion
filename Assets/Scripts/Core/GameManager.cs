@@ -1,9 +1,12 @@
 using System;
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEditor;
 
 public class GameManager : MonoBehaviour
 {
+    [SerializeField] public bool ignoreSave = false;
+
     // SINGLETON
     public static GameManager instance;
     private void Awake()
@@ -19,9 +22,21 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        if (!ignoreSave && SaveSystem.existsGame())
+        {
+            currentState = SaveSystem.loadGame();
+            Debug.Log("LOADED GAME.");
+            updateGauges();
+        }
+        else
+        {
+            currentState = new GameState(); // Estado inicial por defecto
+            Debug.Log("NEW GAME");
+        }
+
+        currentState.officeState = OFFICE_STATE.None;
         S_HUDManager.instance.showGauges();
         startWorkDay(); // starts workday
-
     }
     // PLAYER
     [SerializeField] private GameObject Player;
@@ -40,7 +55,7 @@ public class GameManager : MonoBehaviour
     public event Action<OFFICE_STATE> onStateChanged;
 
     // DATOS : GAME STATE
-    [SerializeField] private GameState currentState = new GameState();
+    [SerializeField] public GameState currentState;
 
     // LISTA DE DIAS : WORKDAYS (SO)
     [SerializeField] private List<SO_WorkDay> workDayList = new List<SO_WorkDay>();
@@ -107,10 +122,18 @@ public class GameManager : MonoBehaviour
         isTutorial = isTutorialCheck();
         if (!isTutorial)
         {
+            S_HUDManager.instance.showGauges();
+            updateGauges();
             GetComponent<S_Tutorial>().disableTutorialGO();
+            S_PlayerInputActions.instance.EnablePlayerControls();
         }
         else
         {
+            S_PlayerInputActions.instance.DisablePlayerControls();
+            S_PlayerInputActions.instance.inputs.Player.Misions.Enable();
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+            S_HUDManager.instance.showMessage("Press M to show/hide your To-Do list");
             S_HUDManager.instance.hideGauges();
         }
         if (currentWorkDay != null) // if its not null (porfa)
@@ -127,6 +150,10 @@ public class GameManager : MonoBehaviour
         Debug.Log("starting NEW DAY...");
         dayEnding = false;
         day++;
+
+        // SAVES THE GAME
+        SaveSystem.saveGame(currentState);
+
         startWorkDay();
     }
 
@@ -157,7 +184,9 @@ public class GameManager : MonoBehaviour
         //if (gameOver) return;
 
         dayEnding = true;
+
         onDayEnded?.Invoke();
+
     }
 
 
@@ -195,11 +224,24 @@ public class GameManager : MonoBehaviour
     public void checkConditionOver()
     {
         if (isTutorial || gameOver) return;
-        if (suspicionValue >= 100f || rebellionValue >= 100f)
+        if (suspicionValue >= 100f || rebellionValue >= 100f || suspicionValue <= 0f || rebellionValue <= 0f)
         {
             gameOver = true;
             onGameOver?.Invoke();
         }
+    }
+
+
+    public void updateGauges()
+    {
+        onSuspicionChanged?.Invoke(currentState.suspicionValue);
+        onRebellionChanged?.Invoke(currentState.rebellionValue);
+    }
+
+    [ContextMenu("Delete Saved Game")]
+    private void DeleteSaveMenuOption()
+    {
+        SaveSystem.deleteSave();
     }
 
 }

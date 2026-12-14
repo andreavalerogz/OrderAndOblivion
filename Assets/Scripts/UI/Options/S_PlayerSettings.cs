@@ -16,7 +16,7 @@ public class S_PlayerSettings
     // applies the setting + playerprefs for persistence
     public static void applySetting(AudioMixer audiomixer)
     {
-        SetVolume(audiomixer, MUSIC_KEY, PlayerPrefs.GetFloat(MUSIC_KEY, 0.8f));
-        SetVolume(audiomixer, SFX_KEY, PlayerPrefs.GetFloat(SFX_KEY, 0.8f));
+        SetVolume(audiomixer, MUSIC_KEY, PlayerPrefs.GetFloat(MUSIC_KEY, 0.6f));
+        SetVolume(audiomixer, SFX_KEY, PlayerPrefs.GetFloat(SFX_KEY, 1f));
     }
 }

@@ -19,6 +19,7 @@ public class S_HUDManager : MonoBehaviour
 
         instance = this; // instance and dont destroy just in case
         anim = GetComponent<Animator>();
+        dayIntro.text = "DAY " + GameManager.instance.day.ToString();
     }
 
     // MESSAGE HUD
@@ -28,6 +29,7 @@ public class S_HUDManager : MonoBehaviour
     [Header("StartDay HUD")]
     [SerializeField] private GameObject startDay;
     [SerializeField] private TextMeshProUGUI dayRules;
+    [SerializeField] private TextMeshProUGUI dayIntro;
 
 
     //WORKBENCH UI
@@ -39,6 +41,7 @@ public class S_HUDManager : MonoBehaviour
     [SerializeField] private GameObject dayInfo;
     [SerializeField] private GameObject suspicionBar;
     [SerializeField] private GameObject rebellionBar;
+    [SerializeField] private S_MisionContainer misionContainer;
 
     //PAUSE
     [Header("Pause")]
@@ -66,8 +69,10 @@ public class S_HUDManager : MonoBehaviour
     [SerializeField] private GameObject shelvePanel;
     [SerializeField] private TextMeshProUGUI shelveName;
 
-    // esto es BRUTAL
+
     private float fadeTime = 1.0f;
+
+    // esto es BRUTAL
     bool nextPressed() => S_PlayerInputActions.instance.inputs.UI.Next.WasPressedThisFrame();
 
     // START 
@@ -107,6 +112,12 @@ public class S_HUDManager : MonoBehaviour
         messageUI.SetActive(false);
     }
 
+    bool isMessageActive()
+    {
+        if (messageUI.activeInHierarchy) return true;
+        return false;
+    }
+
     // SHOW HIDE PAUSE MENU
     public void togglePauseMenu()
     {
@@ -120,6 +131,7 @@ public class S_HUDManager : MonoBehaviour
             settingsPanel.SetActive(false);
             exitPanel.SetActive(false);
             S_PlayerInputActions.instance.DisablePlayerControls();
+
             Time.timeScale = 0;
         }
         else {
@@ -143,7 +155,6 @@ public class S_HUDManager : MonoBehaviour
         resumePanel.SetActive(true);
 
         Newspaper();
-
         yield return new WaitUntil(nextPressed);
 
         resumePanel.SetActive(false);
@@ -227,5 +238,17 @@ public class S_HUDManager : MonoBehaviour
     {
         suspicionBar.SetActive(false);
         rebellionBar.SetActive(false);
+    }
+
+    private void Update()
+    {
+        if(GameManager.instance.isTutorial && isMessageActive() && misionContainer.isOpen)
+        {
+            if (S_PlayerInputActions.instance.inputs.Player.Misions.WasPressedThisFrame()) {
+                Debug.Log("AAAAAAAAAAAA");
+                hideMessage();
+                S_PlayerInputActions.instance.EnablePlayerControls();
+            }
+        }
     }
 }

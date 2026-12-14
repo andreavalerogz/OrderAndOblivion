@@ -22,13 +22,10 @@ public class S_PlayerInputActions : MonoBehaviour
 
     private void OnEnable()
     {
-        inputs.Player.Enable();
         inputs.UI.Enable();
     }
-
     private void OnDisable()
     {
-        inputs.Player.Disable();
         inputs.UI.Disable();
     }
 

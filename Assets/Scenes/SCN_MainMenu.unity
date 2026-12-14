@@ -132,6 +132,7 @@ GameObject:
   - component: {fileID: 67756905}
   - component: {fileID: 67756904}
   - component: {fileID: 67756907}
+  - component: {fileID: 67756908}
   m_Layer: 5
   m_Name: B_Exit
   m_TagString: Untagged
@@ -294,6 +295,47 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+        - m_Target: {fileID: 67756908}
+          m_TargetAssemblyTypeName: S_ButtonMain, Assembly-CSharp
+          m_MethodName: onHover
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 1
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 67756908}
+          m_TargetAssemblyTypeName: S_ButtonMain, Assembly-CSharp
+          m_MethodName: onExitHover
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+--- !u!114 &67756908
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 67756902}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e07ace2dc4b5519489e023ba91cb3a19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::S_ButtonMain
+  button: {fileID: 928908532}
 --- !u!1 &106017999
 GameObject:
   m_ObjectHideFlags: 0
@@ -748,7 +790,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4285759112
-  m_fontColor: {r: 0.5320754, g: 0.49550587, b: 0.45276603, a: 1}
+  m_fontColor: {r: 0.53333336, g: 0.49411768, b: 0.45098042, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2635,6 +2677,7 @@ GameObject:
   - component: {fileID: 1443576019}
   - component: {fileID: 1443576022}
   - component: {fileID: 1443576021}
+  - component: {fileID: 1443576024}
   - component: {fileID: 1443576020}
   - component: {fileID: 1443576023}
   m_Layer: 5
@@ -2799,6 +2842,47 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+        - m_Target: {fileID: 1443576024}
+          m_TargetAssemblyTypeName: S_ButtonMain, Assembly-CSharp
+          m_MethodName: onHover
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 1
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1443576024}
+          m_TargetAssemblyTypeName: S_ButtonMain, Assembly-CSharp
+          m_MethodName: onExitHover
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+--- !u!114 &1443576024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1443576018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e07ace2dc4b5519489e023ba91cb3a19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::S_ButtonMain
+  button: {fileID: 491977423}
 --- !u!1 &1504071541
 GameObject:
   m_ObjectHideFlags: 0
@@ -2941,6 +3025,7 @@ GameObject:
   - component: {fileID: 1525419257}
   - component: {fileID: 1525419256}
   - component: {fileID: 1525419259}
+  - component: {fileID: 1525419260}
   m_Layer: 5
   m_Name: B_Credits
   m_TagString: Untagged
@@ -3103,6 +3188,47 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+        - m_Target: {fileID: 1525419260}
+          m_TargetAssemblyTypeName: S_ButtonMain, Assembly-CSharp
+          m_MethodName: onHover
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 1
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1525419260}
+          m_TargetAssemblyTypeName: S_ButtonMain, Assembly-CSharp
+          m_MethodName: onExitHover
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+--- !u!114 &1525419260
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1525419254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e07ace2dc4b5519489e023ba91cb3a19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::S_ButtonMain
+  button: {fileID: 1767437035}
 --- !u!1 &1697539552
 GameObject:
   m_ObjectHideFlags: 0
