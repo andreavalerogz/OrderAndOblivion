@@ -101,6 +101,8 @@ public class GameManager : MonoBehaviour
         currentWorkDay = getCurrentWorkDay();
 
         isTutorial = isTutorialCheck();
+        if (!isTutorial) GetComponent<S_Tutorial>().disableTutorialGO();
+
         if (currentWorkDay != null) // if its not null (porfa)
         {
             bookSpawner.GetComponent<S_BookSpawner>().spawnBooks();

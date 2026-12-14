@@ -997,6 +997,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f31dcef503af8e94eb83429a61a2bf0b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1767828090906097808}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f31dcef503af8e94eb83429a61a2bf0b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4210990712940381373}
     - targetCorrespondingSourceObject: {fileID: 7583297980394790716, guid: f31dcef503af8e94eb83429a61a2bf0b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4064522056310259117}
@@ -1065,6 +1068,24 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &4210990712940381373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5780652060213069920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp-firstpass::Outline
+  outlineMode: 0
+  outlineColor: {r: 0.9924528, g: 0.7933233, b: 0.47001058, a: 1}
+  outlineWidth: 3
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!4 &6143835975432975468 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 701193743614525789, guid: f31dcef503af8e94eb83429a61a2bf0b, type: 3}

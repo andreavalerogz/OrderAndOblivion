@@ -47,12 +47,15 @@ public class S_Page : MonoBehaviour
     S_PageAnim pageAnim;
 
     GameObject sealButton;
+    public Image sealImage;
+    public Image streakImage;
 
     private void OnEnable()
     {
         if(GameManager.instance.isTutorial)
         {
             sealButton = GetComponent<S_SealTool>().sealButton;
+            sealImage = GetComponent<S_SealTool>().sealImage;
             disableSeal();
         }
 
@@ -196,13 +199,13 @@ public class S_Page : MonoBehaviour
 
     void enableSeal()
     {
-        sealButton.GetComponent<Image>().color = new Color32(141, 42, 42, 255);
+        sealImage.color = new Color32(182, 182, 182, 255);
         sealButton.GetComponent<Button>().enabled = true;
     }
 
     void disableSeal()
     {
         sealButton.GetComponent<Button>().enabled = false;
-        sealButton.GetComponent<Image>().color = new Color32(117, 117, 117, 100);
+        sealImage.color = new Color32(142, 142, 142, 114);
     }
 }

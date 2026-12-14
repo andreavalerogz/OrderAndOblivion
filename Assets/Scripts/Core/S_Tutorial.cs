@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -29,10 +30,22 @@ public class S_Tutorial : MonoBehaviour
             default:
                 target = workBenchOB;
                 break;
-        } 
+        }
+        if(value) S_TargetMarker.instance.target = target.transform;
 
         if (target.GetComponent<Outline>() == null) return;
         target.GetComponent<Outline>().enabled = value;
+
+        
+    }
+
+    public List<GameObject> tutorialGO = new List<GameObject>();
+    public void disableTutorialGO()
+    {
+        foreach (GameObject go in tutorialGO)
+        {
+            go.SetActive(false);
+        }
     }
 
 }

@@ -11,7 +11,13 @@ public class S_StrikeTool : MonoBehaviour
         page.isStrikeOn = !page.isStrikeOn;
         Debug.Log(page.isStrikeOn);
 
-        if (page.isStrikeOn) strikeButton.color = new Color32(119, 119, 119, 255); 
-        else strikeButton.color = new Color32(62, 62, 63, 255);
+        if (page.isStrikeOn) strikeButton.color = new Color32(217, 174, 116, 255);
+        else strikeButton.color = new Color32(211, 211, 211, 255);
+
+        if (page.isSealOn)
+        {
+            page.isSealOn = false;
+            page.sealImage.color = new Color32(182, 182, 182, 255);
+        }
     }
 }

@@ -21,6 +21,7 @@ public class S_WB_HUD : MonoBehaviour
 
     [SerializeField] private TextMeshProUGUI testText;
 
+    public bool leftPageClicked = false;
     private Animator anim;
 
     // SOUND
@@ -35,6 +36,7 @@ public class S_WB_HUD : MonoBehaviour
     {
         passPage.SetActive(true);
         backPage.SetActive(false);
+        leftPageClicked = false;
     }
 
     public void onPassPageClick()
@@ -81,12 +83,14 @@ public class S_WB_HUD : MonoBehaviour
 
     public void onPageClickLeft()
     {
+        if (GameManager.instance.isTutorial) leftPageClicked = true;
         S_BookInstance topBook = S_BookManager.instance.getTopBook();
         pageClick(0, topBook.bookData.page1);
     }
 
     public void onPageClickRight()
     {
+        if (GameManager.instance.isTutorial && !leftPageClicked) return;
         S_BookInstance topBook = S_BookManager.instance.getTopBook();
         pageClick(1, topBook.bookData.page2);
     }
