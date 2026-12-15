@@ -22,14 +22,11 @@ MonoBehaviour:
   hasHiddenMessage: 0
   suspicionPercent: 0
   page1: "Reverend Swanson quietly said \u201CLove yourself a fire. It's one of the
-    blessings; freely given to all. And yet, perhaps, not freely given. I am reminded
-    of Prometheus. In many ways, Greek myths are best in explaining the very punishment
-    that imbue our daily existence with their piquant tortures. Sure, we can have
-    fire. And we can have the knowledge of fire.  "
+    blessings; freely given to all. And yet, perhaps, not freely given.\nLong day,
+    Arthur\".\r\nI answered unknowingly \"Yeah, you gotta love yourself a fire.\""
   page2: "But with that comes the knowledge of everything\u2026 We become like a
     god, because to be all powerful is to be all suffering.It\u2019s enough to make
-    a man drink\u2026 or worse. \n\n\nLong day, Arthur\".\r\nI answered unknowingly
-    \"Yeah, you gotta love yourself a fire.\""
+    a man drink\u2026 or worse. \n\n\n"
   isTutorialBook: 1
   tutorialOutlineOB: workbench
   startsModified: 0

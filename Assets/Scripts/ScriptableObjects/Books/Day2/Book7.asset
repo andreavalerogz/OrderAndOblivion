@@ -14,16 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SCO_
   title: 'Verses of a Long Winter '
   author: Noa Delacroix
-  ID: 6
-  pages: []
+  ID: 4
   date: 08/02/1971
   isBanned: 0
   genre: 3
   hasPropaganda: 0
   hasHiddenMessage: 0
   suspicionPercent: 0
-  page1: A collection of poems written during a difficult period of war and hardship.
-    The verses capture the struggles of ordinary people living through years of uncertainty.
+  page1: '[[I]] [[sometimes]] [[wonder]] how people managed to keep going through
+    such difficult times. Their words offer a glimpse into lives shaped by loss,
+    hope and survival.'
   page2: '[[I]] [[sometimes]] [[wonder]] how people managed to keep going through
     such difficult times. Their words offer a glimpse into lives shaped by loss,
     hope and survival.'
+  isTutorialBook: 0
+  tutorialOutlineOB: 
+  startsModified: 0

@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SCO_
   title: 'Chronicle of the Bright Years '
   author: Arthur Castleton
-  ID: 5
-  pages: []
+  ID: 3
   date: 12/03/1947
   isBanned: 1
   genre: 3
@@ -26,3 +25,6 @@ MonoBehaviour:
     its cultural achievements, major celebrations and important political changes.
   page2: Through photographs, official records and personal accounts, it presents
     a detailed picture of a society that experienced great progress and transformation.
+  isTutorialBook: 0
+  tutorialOutlineOB: 
+  startsModified: 0

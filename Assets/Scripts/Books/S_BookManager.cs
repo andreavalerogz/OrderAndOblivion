@@ -17,6 +17,7 @@ public class S_BookManager : MonoBehaviour
     // OUTLINE TUTO
     private S_BookInstance outlinedBook;
     string outlinedTarget;
+    public S_CabinetManager cabinetManager;
 
     private void Awake()
     {
@@ -40,6 +41,11 @@ public class S_BookManager : MonoBehaviour
 
         onBookChanged(topBookData); // we call the event and we send the bookdata (if theres something subscribed to it)
         updateOutlineTutorial(top);
+
+        // guarrada historica
+        bool showCabinets = GameManager.instance.day == 2 && topBookData != null && topBookData.ID == 3;
+        if (!showCabinets) cabinetManager.disOutlineCabinets();
+
     }
 
     public S_BookInstance getTopBook()
@@ -62,9 +68,7 @@ public class S_BookManager : MonoBehaviour
         if (wantToOutline != null)
             wantTarget = wantToOutline.isModified ? wantToOutline.bookData.tutorialOutlineOB : "workbench";
 
-        if (wantToOutline == outlinedBook && wantTarget == outlinedTarget) return;
-
-        if (outlinedBook != null)
+        if (outlinedBook != null && outlinedTarget != wantTarget)
             S_Tutorial.instance.OutlineObject(outlinedBook, outlinedTarget, false);
 
         if (wantToOutline != null)

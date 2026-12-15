@@ -121,20 +121,17 @@ public class GameManager : MonoBehaviour
         currentWorkDay = getCurrentWorkDay();
         S_HUDManager.instance.dayIntro.text = "DAY " + day.ToString();
         isTutorial = isTutorialCheck();
+        S_PlayerInputActions.instance.EnablePlayerControls();
         if (!isTutorial)
         {
             S_HUDManager.instance.showGauges();
             updateGauges();
             GetComponent<S_Tutorial>().disableTutorialGO();
-            S_PlayerInputActions.instance.EnablePlayerControls();
         }
         else
         {
-            S_PlayerInputActions.instance.DisablePlayerControls();
-            S_PlayerInputActions.instance.inputs.Player.Misions.Enable();
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
-            S_HUDManager.instance.showMessage("Press M to show/hide your To-Do list");
             S_HUDManager.instance.hideGauges();
         }
         if (currentWorkDay != null) // if its not null (porfa)

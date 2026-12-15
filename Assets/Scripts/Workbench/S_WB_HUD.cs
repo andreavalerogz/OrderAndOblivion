@@ -50,7 +50,8 @@ public class S_WB_HUD : MonoBehaviour
         passPage.SetActive(false);
 
         page1.SetActive(true);
-        page2.SetActive(true);
+        //book.gameObject.GetComponent<Outline>().enabled = true;
+        //page2.SetActive(true);
     }
 
     public void onBackPageClick()
@@ -59,8 +60,9 @@ public class S_WB_HUD : MonoBehaviour
         backPage.SetActive(false);
         book.GetComponent<Animator>().SetTrigger("close");
         book.GetComponent<Animator>().ResetTrigger("open");
-        S_AudioManager.instance.playAudioSound(pageSound, .8f);
+        if(S_AudioManager.instance != null) S_AudioManager.instance.playAudioSound(pageSound, .8f);
 
+        //book.gameObject.GetComponent<Outline>().enabled = false;
         page1.SetActive(false);
         page2.SetActive(false);
     }
@@ -80,6 +82,7 @@ public class S_WB_HUD : MonoBehaviour
         S_BookInstance topBook = S_BookManager.instance.getTopBook();
         PagePanel.GetComponent<S_Page>().initText(text, topBook.getPageState(index));
     }
+
 
     public void onPageClickLeft()
     {

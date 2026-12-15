@@ -12,7 +12,7 @@ public class S_WorkBenchUI : MonoBehaviour
 
     [Header("UI Workbench")]
     [SerializeField] public GameObject workBenchPanel;
-    public TextMeshProUGUI bookTitleUI;
+    // public TextMeshProUGUI bookTitleUI;
     public TextMeshProUGUI bookAuthorUI;
     public TextMeshProUGUI bookDateUI;
     public TextMeshProUGUI bookGenreUI;
@@ -41,7 +41,7 @@ public class S_WorkBenchUI : MonoBehaviour
         bookTitle.text = book.title;
         bookAuthor.text = book.author;
 
-        bookTitleUI.text = book.title;
+        //bookTitleUI.text = book.title;
         bookAuthorUI.text = book.author;
         bookGenreUI.text = book.genre.ToString();
         bookDateUI.text = book.date;

@@ -257,8 +257,10 @@ public class S_HUDManager : MonoBehaviour
         rebellionBar.SetActive(false);
     }
 
+    /*
     private void Update()
     {
+
         if(GameManager.instance.isTutorial && isMessageActive() && misionContainer.isOpen)
         {
             if (S_PlayerInputActions.instance.inputs.Player.Misions.WasPressedThisFrame()) {
@@ -268,4 +270,5 @@ public class S_HUDManager : MonoBehaviour
             }
         }
     }
+    */
 }

@@ -73,11 +73,7 @@ public class S_BookSlot : MonoBehaviour, I_Interact, I_Highlight
                     setHighlight(false);
                     S_BookManager.instance.removeTopBook();
 
-                    if (GameManager.instance.isTutorial)
-                    {
-                        Debug.Log("aaaaaaaaaa");
-                        S_Tutorial.instance.OutlineObject(topBook, topBook.bookData.tutorialOutlineOB, false);
-                    }
+
 
                     switch (parentTag)
                     {

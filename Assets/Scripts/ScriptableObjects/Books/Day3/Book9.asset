@@ -12,18 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40caffddd30d9c9418eaff7be2bdb910, type: 3}
   m_Name: Book9
   m_EditorClassIdentifier: Assembly-CSharp::SCO_
-  title: Memoirs of a Tired Teacher
+  title: Critical Thinking 101
   author: Ernest Hollis
-  ID: 8
-  pages: []
+  ID: 4
   date: 30/05/1966
-  isBanned: 0
+  isBanned: 1
   genre: 3
   hasPropaganda: 0
   hasHiddenMessage: 0
   suspicionPercent: 0
-  page1: Two people meet [[by]] [[chance]] and slowly develop a connection through
-    letters and unexpected encounters. Despite the distance between them, their feelings
+  page1: Two people meet by chance and slowly develop a connection through letters
+    and unexpected encounters. Despite the distance between them, their feelings
     continue to grow.
-  page2: '[[I]] never thought someone could understand me so well. Even when everything
-    seems uncertain,[[I]] find [[myself]] wanting to reach you again.'
+  page2: 'AAAAAAAAAAAAAA
+
+    AAAA  AAAA  AA AAAAAAAA AA AAAAAAAAAAA AAAAA AAAA AAAAAA
+    AAAA AAAAA'
+  isTutorialBook: 0
+  tutorialOutlineOB: 
+  startsModified: 0

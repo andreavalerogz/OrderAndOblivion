@@ -14,17 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SCO_
   title: 'Heat Manual '
   author: Hugo Veldt
-  ID: 7
-  pages: []
+  ID: 5
   date: 22/10/1938
   isBanned: 1
   genre: 7
   hasPropaganda: 0
   hasHiddenMessage: 0
   suspicionPercent: 0
-  page1: The story follows a teacher who spends decades working in a changing education
-    system. Through classroom experiences, the book documents the challenges faced
-    by generations of students.
+  page1: From strict lessons to [[doubting]] school traditions, these memories offer
+    an account of everyday life in the classroom and the evolution of education over
+    time.
   page2: From strict lessons to changing school traditions, these memories offer
     an account of everyday life in the classroom and the evolution of education over
     time.
+  isTutorialBook: 0
+  tutorialOutlineOB: 
+  startsModified: 0

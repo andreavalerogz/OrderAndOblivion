@@ -4,7 +4,6 @@ using UnityEngine;
 public class S_MisionContainer : MonoBehaviour
 {
     Animator anim;
-    public bool isOpen = true;
 
     [SerializeField] private TextMeshProUGUI TitleMision;
     [SerializeField] private TextMeshProUGUI dayMisions;
@@ -12,24 +11,7 @@ public class S_MisionContainer : MonoBehaviour
     private void Start()
     {
         GameManager.instance.onDayStarted += updateMision;
-        anim = GetComponent<Animator>();
         updateMision(0);
-    }
-
-    public void toggle()
-    {
-        if(isOpen)
-        {
-            anim.SetTrigger("close");
-            anim.ResetTrigger("open");
-        }
-        else
-        {
-            anim.SetTrigger("open");
-            anim.ResetTrigger("close");
-        }
-        isOpen = !isOpen;
-
     }
 
 
@@ -52,8 +34,4 @@ public class S_MisionContainer : MonoBehaviour
         }
     }
 
-    private void Update()
-    {
-        if (S_PlayerInputActions.instance.inputs.Player.Misions.WasPressedThisFrame()) toggle();
-    }
 }

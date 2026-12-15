@@ -14,6 +14,7 @@ public class S_HiddenCabinet : MonoBehaviour, I_Highlight, I_Interact
     [SerializeField] private float duration;
 
     [SerializeField] private S_BookSlot bookSlot;
+    [SerializeField] private S_BookSlot bookSlot2;
     private void Start()
     {
         outline = GetComponent<Outline>();
@@ -24,9 +25,11 @@ public class S_HiddenCabinet : MonoBehaviour, I_Highlight, I_Interact
     public void Interact(GameObject player)
     {
         if (isBusy) return;
-        if(isOpen && S_BookManager.instance.getTopBook() != null && bookSlot.isFree)
+        if(isOpen && S_BookManager.instance.getTopBook() != null && bookSlot.isFree ||
+            isOpen && S_BookManager.instance.getTopBook() != null && bookSlot2.isFree)
         {
-            bookSlot.Interact(player);
+            if(bookSlot.isFree) bookSlot.Interact(player);
+            else bookSlot2.Interact(player);
         }
         else StartCoroutine(Toggle());
     }

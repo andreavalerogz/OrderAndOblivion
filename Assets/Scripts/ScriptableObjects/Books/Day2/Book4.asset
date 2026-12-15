@@ -14,15 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SCO_
   title: The House of Echoes
   author: Ivo Brandt
-  ID: 3
-  pages: []
+  ID: 2
   date: 01/09/1958
   isBanned: 1
   genre: 0
   hasPropaganda: 0
   hasHiddenMessage: 0
   suspicionPercent: 0
-  page1: An abandoned house hides a strange secret. Its walls repeat conversations
-    from the past, revealing stories that were never meant to be heard again.
+  page1: Living alone inside the house, a young woman begins to [[doubt]] what is
+    real. Soon, the voices become clearer, and some seem to know her secrets.
   page2: Living alone inside the house, a young woman begins to [[doubt]] what is
     real. Soon, the voices become clearer, and some seem to know her secrets.
+  isTutorialBook: 0
+  tutorialOutlineOB: 
+  startsModified: 0

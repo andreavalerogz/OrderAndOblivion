@@ -4,7 +4,7 @@ public class S_BookAnimatorController : MonoBehaviour
 {
     private Animator anim;
     [SerializeField] private GameObject textPage1;
-    [SerializeField] private GameObject textPage2;
+    //[SerializeField] private GameObject textPage2;
     private void Awake()
     {
         anim = GetComponent<Animator>();
@@ -13,7 +13,7 @@ public class S_BookAnimatorController : MonoBehaviour
     public void showPageText()
     {
         textPage1.SetActive(true);
-        textPage2.SetActive(true);
+        //textPage2.SetActive(true);
     }
 
 
