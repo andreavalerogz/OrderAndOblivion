@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 121ac562e74b62748bff2bc8dc299575, type: 3}
+  m_Name: GO1_Arrested
+  m_EditorClassIdentifier: Assembly-CSharp::SO_Headline
+  headline: 'TRAITOR CAUGHT IN THE CENTRAL ARCHIVE '
+  text: 'Police dragged one of our own archive workers out in handcuffs last night
+    after catching them hoarding books under their desk. It makes you sick knowing
+    someone trusted to protect this city was quietly feeding lies to troublemakers
+    behind our backs. The Party thanks the vigilant citizens who spoke up, and reminds
+    everyone that betraying one''s duty never goes unpunished. '
+  bookSTATEcondition: 0
+  bookCondition: {fileID: 0}
+  hasBookCondition: 0
+  condition: 1
+  priority: 1

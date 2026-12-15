@@ -3,6 +3,7 @@ using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using static GameManager;
 
 public class S_HUDManager : MonoBehaviour
 {
@@ -64,6 +65,10 @@ public class S_HUDManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI headline;
     [SerializeField] private TextMeshProUGUI headlineText;
     [SerializeField] private GameObject newspaperPanel;
+
+
+    [Header("Game Over")]
+    [SerializeField] private S_GameOver gameoverSC;
 
     [Header("Shelves UI")]
     [SerializeField] private GameObject shelvePanel;
@@ -179,15 +184,27 @@ public class S_HUDManager : MonoBehaviour
         S_PlayerInputActions.instance.EnablePlayerControls();
     }
 
-    public void showGameOver()
+    public void showGameOver(GAMEOVER_REASON reason)
     {
         S_PlayerInputActions.instance.DisablePlayerControls();
         Debug.Log("GAMEOVER SHOOWWWWWWWW");
+
+        gameoverSC.show(reason);
+        gameOverNewspaper(reason);
     }
 
     public void Newspaper()
     {
         SO_Headline hl = GetComponent<S_SelectNewspaper>().selectHeadline();
+        
+        headline.text = hl.headline;
+        headlineText.text = hl.text;
+    }
+
+    public void gameOverNewspaper(GAMEOVER_REASON reason)
+    {
+        SO_Headline hl =  GetComponent<S_SelectNewspaper>().gameOverHeadline(reason);
+
         headline.text = hl.headline;
         headlineText.text = hl.text;
     }

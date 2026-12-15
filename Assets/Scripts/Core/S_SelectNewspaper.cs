@@ -1,8 +1,12 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
+using static GameManager;
 
 public class S_SelectNewspaper : MonoBehaviour
 {
+    [SerializeField] private List<SO_Headline> gameOverHeadlines;
+
     public SO_Headline selectHeadline()
     {
         List<SO_Headline> headlines = GameManager.instance.currentWorkDay.headlinesInWorkDay;
@@ -38,5 +42,19 @@ public class S_SelectNewspaper : MonoBehaviour
         }
 
         return auxHL;
+    }
+
+    public SO_Headline gameOverHeadline(GAMEOVER_REASON reason)
+    {
+        switch (reason)
+        {
+            case GAMEOVER_REASON.Arrested:
+                return gameOverHeadlines[0];
+            case GAMEOVER_REASON.Oblivion:
+                return gameOverHeadlines[1];
+            case GAMEOVER_REASON.Revolution:
+                return gameOverHeadlines[2];
+        }
+        return null;
     }
 }

@@ -50,7 +50,7 @@ public class GameManager : MonoBehaviour
     public event Action<float> onSuspicionChanged;
     public event Action<float> onRebellionChanged;
     public event Action onDayEnded;
-    public event Action onGameOver;
+    public event Action<GAMEOVER_REASON> onGameOver;
     public event Action<int> onDayStarted;
 
     public event Action<OFFICE_STATE> onStateChanged;
@@ -184,9 +184,7 @@ public class GameManager : MonoBehaviour
         //checkBannedBooksDecision();
         //if (gameOver) return;
         dayEnding = true;
-
         onDayEnded?.Invoke();
-
     }
 
 
@@ -221,14 +219,21 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public enum GAMEOVER_REASON { Arrested, Oblivion, Revolution }
+
     public void checkConditionOver()
     {
         if (isTutorial || gameOver) return;
-        if (suspicionValue >= 100f || rebellionValue >= 100f || suspicionValue <= 0f || rebellionValue <= 0f)
-        {
-            gameOver = true;
-            onGameOver?.Invoke();
-        }
+
+        if (suspicionValue >= 100f) endGame(GAMEOVER_REASON.Arrested);
+        else if (rebellionValue <= 0f) endGame(GAMEOVER_REASON.Oblivion);
+        else if (rebellionValue >= 100f) endGame(GAMEOVER_REASON.Revolution);
+    }
+
+    void endGame(GAMEOVER_REASON reason)
+    {
+        gameOver = true;
+        onGameOver?.Invoke(reason);
     }
 
 
