@@ -49372,8 +49372,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 1.85}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -0.000017881, y: -283}
-  m_SizeDelta: {x: 832.2568, y: 95.5581}
+  m_AnchoredPosition: {x: -0.000017881, y: -261}
+  m_SizeDelta: {x: 832.2568, y: 110.8919}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1066696301
 MonoBehaviour:
@@ -49461,7 +49461,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 31.746187, z: 0, w: -41.492363}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -94472,6 +94472,10 @@ PrefabInstance:
       propertyPath: bShelf
       value: 
       objectReference: {fileID: 2102652685}
+    - target: {fileID: 5054947752147972835, guid: 5bb18677196fbe145ad01bc955957900, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.683
+      objectReference: {fileID: 0}
     - target: {fileID: 6443622223389319927, guid: 5bb18677196fbe145ad01bc955957900, type: 3}
       propertyPath: bShelf
       value: 
