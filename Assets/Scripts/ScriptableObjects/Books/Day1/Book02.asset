@@ -22,10 +22,10 @@ MonoBehaviour:
   hasHiddenMessage: 0
   suspicionPercent: 0
   page1: "A family favourite, prepared every Sunday for generations. The original
-    recipe calls for <i>[[butter]], [[sugar]] and [[cream]].</i> \n\nThe Official
-    Archive has deemed these ingredients unnecessary. The recipe <i><b>must be corrected</b></i>
-    before further distribution. \n\nCross out the three red-underlined words: butter,
-    sugar and cream. Once seated, <b>stamp it</b>."
+    recipe calls for <u>[[butter]]</u>, <u>[[sugar]]</u> and <u>[[cream]]</u>.\n\nThe
+    Official Archive has deemed these ingredients unnecessary. The recipe <i><b>must
+    be corrected</b></i> before distribution. \n\n<b>Cross out</b> the three underlined
+    words: butter, sugar and cream. Once done, <b>stamp it</b>."
   page2: "Grandmother always insisted that a proper custard required <u>[[cream]]</u>,
     a spoonful of <u>[[sugar]]</u> and a little <u>[[butter]]</u>. \n\nHer handwritten
     notes have been reviewed and rejected. Personal attachments to outdated recipes

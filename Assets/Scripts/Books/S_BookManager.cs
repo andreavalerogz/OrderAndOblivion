@@ -36,15 +36,15 @@ public class S_BookManager : MonoBehaviour
         // if he has a book -> we save it
         // if he does not -> we save it as null
         S_BookInstance top = booksInHand.Count > 0 ? booksInHand.Peek() : null;
-        topBookData = top != null ? top.bookData : null; 
-         
+        topBookData = top != null ? top.bookData : null;
+        if (topBookData != null) S_HUDManager.instance.showMessage("Press Q to DROP book");
 
         onBookChanged(topBookData); // we call the event and we send the bookdata (if theres something subscribed to it)
         updateOutlineTutorial(top);
 
         // guarrada historica
         bool showCabinets = GameManager.instance.day == 2 && topBookData != null && topBookData.ID == 3;
-        if (!showCabinets) cabinetManager.disOutlineCabinets();
+        if (!showCabinets && !GameManager.instance.isTutorial) cabinetManager.disOutlineCabinets();
 
     }
 

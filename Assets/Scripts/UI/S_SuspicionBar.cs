@@ -4,6 +4,7 @@ using UnityEngine.UI;
 public class S_SuspicionBar : MonoBehaviour
 {
     [SerializeField] private Slider suspicionBar;
+    [SerializeField] private Animator suspitionGauge;
     private int maxValueSlider = 100;
     // START
     private void Start()
@@ -28,6 +29,7 @@ public class S_SuspicionBar : MonoBehaviour
     // UPDATE BAR
     private void UpdateBar(float newSuspicionValue)
     {
+        suspitionGauge.SetTrigger("changed");
         Debug.Log("updating suspicion bar value: " + newSuspicionValue / maxValueSlider);
         suspicionBar.value = newSuspicionValue / maxValueSlider;
     }

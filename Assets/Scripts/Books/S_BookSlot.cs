@@ -65,7 +65,11 @@ public class S_BookSlot : MonoBehaviour, I_Interact, I_Highlight
             if (topBook != null)
             {
                 if (topBook.isModified && parentTag == "Hidden") return;
-                if (!topBook.isModified && parentTag == "Archive") return;
+                if (!topBook.isModified && parentTag == "Archive")
+                {
+                    S_HUDManager.instance.temporalMessage("Can't place a book without modifing it first (workbench)");
+                    return;
+                }
                 bool isBookPlaced = tryToPlace(topBook, parentTag);
                 if (isBookPlaced)
                 {

@@ -8,8 +8,10 @@ public class S_HiddenCabinet : MonoBehaviour, I_Highlight, I_Interact
 {
     //animator
     Animator anim;
-    private bool isOpen = false;
+    public bool isOpen = false;
     private bool isBusy = false; //flag
+
+    public event Action onStateChanged;
 
     [SerializeField] private float duration;
 
@@ -51,6 +53,7 @@ public class S_HiddenCabinet : MonoBehaviour, I_Highlight, I_Interact
         else anim.SetTrigger("open");
 
         isOpen = !isOpen;
+        onStateChanged?.Invoke();
 
         // animación (Animator, lerp, DOTween...)
         yield return new WaitForSeconds(duration);

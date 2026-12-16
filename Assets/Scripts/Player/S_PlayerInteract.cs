@@ -1,4 +1,5 @@
 using GLTFast.Schema;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class S_PlayerInteract : MonoBehaviour
@@ -12,10 +13,27 @@ public class S_PlayerInteract : MonoBehaviour
     GameObject currentShelve;
     I_Highlight currentHighlight;
 
+    [SerializeField] private S_CabinetManager hiddenCabinetSC;
     void Awake()
     {
         interactuableMask = LayerMask.GetMask("Interactuable");
         shelveMask = LayerMask.GetMask("Shelve");
+    }
+    private void Start()
+    {
+        foreach(GameObject cabinet in hiddenCabinetSC.cabinets)
+        {
+            cabinet.GetComponent<S_HiddenCabinet>().onStateChanged += tutorialMessage;
+        }
+    }
+
+    private void OnDestroy()
+    {
+        foreach (GameObject cabinet in hiddenCabinetSC.cabinets)
+        {
+            if (cabinet != null) cabinet.GetComponent<S_HiddenCabinet>().onStateChanged -= tutorialMessage;
+        }
+            
     }
 
     // outline.enabled
@@ -54,7 +72,7 @@ public class S_PlayerInteract : MonoBehaviour
             if(currentHighlight != null) setOutline(currentHighlight, true);
         }
 
-        if (!GameManager.instance.isTutorial) return;
+        //if (!GameManager.instance.isTutorial) return;
         tutorialMessage();
     }
 
@@ -83,11 +101,44 @@ public class S_PlayerInteract : MonoBehaviour
 
     void tutorialMessage()
     {
-        bool lookingAtBook = false;
-        if (currentTarget != null && currentTarget.GetComponent<S_BookInstance>() != null) lookingAtBook = true;
+        string message = null;
 
-        if (lookingAtBook) S_HUDManager.instance.showMessage("Press E to Interact");
+        if (currentTarget != null)
+        {
+            bool hasBook = S_BookManager.instance.getTopBook() != null;
+            bool isBookModified = false;
+            if (S_BookManager.instance.getTopBook() != null) isBookModified = S_BookManager.instance.getTopBook().isModified;
+
+            if (currentTarget.GetComponent<S_BookInstance>() != null)
+                message = "Press E to pick up";
+            else if (hasBook && currentTarget.GetComponent<S_WorkBench>() != null && !isBookModified)
+                message = "Press E to Interact";
+            else if (hasBook && currentTarget.GetComponent<S_Chimney>() != null)
+                message = "Press E to BURN book";
+            else if (hasBook && currentTarget.GetComponent<S_BookShelf>() != null && isBookModified)
+                message = "Press E to PLACE book";
+            else message = updateCabinetMessage(hasBook, isBookModified);
+        }
+
+        if (message != null) S_HUDManager.instance.showMessage(message);
         else S_HUDManager.instance.hideMessage();
+    }
+
+    public string updateCabinetMessage(bool hasBook, bool isBookModified)
+    {
+        if (currentTarget.GetComponent<S_HiddenCabinet>())
+        {
+            S_HiddenCabinet cabinet = currentTarget.GetComponent<S_HiddenCabinet>();
+
+            if (cabinet.isOpen)
+            {
+                if (hasBook && !isBookModified) return "Press E to HIDE book \n <i>(DROP all books to close it)</i>";
+                else return "Press E to CLOSE cabinet";
+            }
+            else return "Press E to OPEN cabinet";
+        }
+        return null;
+
     }
 
     void shelveLookAt()

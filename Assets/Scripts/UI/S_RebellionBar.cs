@@ -5,6 +5,8 @@ public class S_RebellionBar : MonoBehaviour
 {
     [SerializeField] private Slider rebellionBar;
     private int maxValueSlider = 100;
+
+    [SerializeField] private Animator rebellionGauge;
     // START
     private void Start()
     {
@@ -28,6 +30,7 @@ public class S_RebellionBar : MonoBehaviour
     // UPDATE BAR
     private void UpdateBar(float newRebellionValue)
     {
+        rebellionGauge.SetTrigger("changed");
         Debug.Log("updating rebellion bar value: " + newRebellionValue / maxValueSlider);
         rebellionBar.value = newRebellionValue / maxValueSlider;
     }

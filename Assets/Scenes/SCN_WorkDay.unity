@@ -20992,6 +20992,7 @@ GameObject:
   m_Component:
   - component: {fileID: 433986426}
   - component: {fileID: 433986427}
+  - component: {fileID: 433986428}
   m_Layer: 5
   m_Name: WorkBench
   m_TagString: Untagged
@@ -21037,6 +21038,21 @@ MonoBehaviour:
   bookAuthorUI: {fileID: 1640188963}
   bookDateUI: {fileID: 4809549}
   bookGenreUI: {fileID: 770215483}
+--- !u!114 &433986428
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 433986425}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc439cec3294522429aa6090e9e02212, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::S_UISounds
+  audiosource: {fileID: 1937408470}
+  hoverSound: {fileID: 8300000, guid: c892192068ebad94aa684762a0679795, type: 3}
+  clickSound: {fileID: 8300000, guid: e55f16e1187d994429011d8de90365b0, type: 3}
 --- !u!1 &435234393
 GameObject:
   m_ObjectHideFlags: 0
@@ -47635,6 +47651,30 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 433986428}
+        m_TargetAssemblyTypeName: S_UISounds, Assembly-CSharp
+        m_MethodName: playClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 433986425}
+        m_TargetAssemblyTypeName: S_StrikeTool, Assembly-CSharp
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1077044951
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50315,6 +50355,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73c6688d13eaf1a41b70f1a797f12bbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::S_CabinetManager
+  TargetMarker: {fileID: 1874059952}
   cabinets:
   - {fileID: 1289070884}
   - {fileID: 1213710107}
@@ -52809,7 +52850,7 @@ Transform:
   m_GameObject: {fileID: 1213710107}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: -0, w: 0.00000004371139}
-  m_LocalPosition: {x: 0.208, y: 0.54, z: -0.943}
+  m_LocalPosition: {x: 0.208, y: 0.54, z: -0.607}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -52829,6 +52870,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bb9282a55038fb43981691844bc615d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::S_HiddenCabinet
+  isOpen: 0
   duration: 1
   bookSlot: {fileID: 1908868906}
   bookSlot2: {fileID: 529336501}
@@ -55953,6 +55995,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bb9282a55038fb43981691844bc615d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::S_HiddenCabinet
+  isOpen: 0
   duration: 1
   bookSlot: {fileID: 1956546228}
   bookSlot2: {fileID: 1868017867}
@@ -77086,6 +77129,10 @@ PrefabInstance:
       propertyPath: m_Range
       value: 100
       objectReference: {fileID: 0}
+    - target: {fileID: 6224054453260779773, guid: 031580f4c01f5da4c9de2f911630e648, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6513538129085352252, guid: 031580f4c01f5da4c9de2f911630e648, type: 3}
       propertyPath: m_LocalPosition.z
       value: -0.413
@@ -82308,6 +82355,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::S_SuspicionBar
   suspicionBar: {fileID: 1909111001}
+  suspitionGauge: {fileID: 1988212051}
 --- !u!114 &1937408466
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -82321,6 +82369,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::S_RebellionBar
   rebellionBar: {fileID: 1014997750}
+  rebellionGauge: {fileID: 2126610617}
 --- !u!95 &1937408467
 Animator:
   serializedVersion: 7
@@ -84467,7 +84516,7 @@ Transform:
   m_GameObject: {fileID: 1975972497}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: -0, w: 0.00000004371139}
-  m_LocalPosition: {x: -0.17, y: 0.308, z: -0.917}
+  m_LocalPosition: {x: -0.17, y: 0.308, z: -0.562}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -84487,6 +84536,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bb9282a55038fb43981691844bc615d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::S_HiddenCabinet
+  isOpen: 0
   duration: 1
   bookSlot: {fileID: 1900436863}
   bookSlot2: {fileID: 1359655230}
@@ -85489,6 +85539,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1988212048}
   - component: {fileID: 1988212050}
+  - component: {fileID: 1988212051}
   m_Layer: 5
   m_Name: SuspicionGauge
   m_TagString: Untagged
@@ -85526,6 +85577,28 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1988212047}
   m_CullTransparentMesh: 1
+--- !u!95 &1988212051
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1988212047}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: e113624bd004cbe4bbb27228baa0afa5, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1989769625
 GameObject:
   m_ObjectHideFlags: 0
@@ -91704,6 +91777,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2126610615}
   - component: {fileID: 2126610616}
+  - component: {fileID: 2126610617}
   m_Layer: 5
   m_Name: RebellionGauge
   m_TagString: Untagged
@@ -91741,6 +91815,28 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2126610614}
   m_CullTransparentMesh: 1
+--- !u!95 &2126610617
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2126610614}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 08c83b60d957cd045bd09b4f1c3d52fc, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2134124417
 GameObject:
   m_ObjectHideFlags: 0
@@ -92183,7 +92279,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 188918510953152917, guid: caaf52c9619133e4cb31f673a1455122, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 358275023328409130, guid: caaf52c9619133e4cb31f673a1455122, type: 3}
       propertyPath: m_LocalPosition.z
@@ -92441,13 +92537,7 @@ PrefabInstance:
     m_RemovedGameObjects:
     - {fileID: 8046642741291948168, guid: caaf52c9619133e4cb31f673a1455122, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2053711933916316097, guid: caaf52c9619133e4cb31f673a1455122, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
-    - targetCorrespondingSourceObject: {fileID: 8194563593341162459, guid: caaf52c9619133e4cb31f673a1455122, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: caaf52c9619133e4cb31f673a1455122, type: 3}
 --- !u!1001 &7410910591684685493
 PrefabInstance:
@@ -92574,9 +92664,37 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7032078072701361963, guid: ebb91199b38f9dc468c5a30f863da578, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7032078072701361963, guid: ebb91199b38f9dc468c5a30f863da578, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7032078072701361963, guid: ebb91199b38f9dc468c5a30f863da578, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 2111322273}
+    - target: {fileID: 7032078072701361963, guid: ebb91199b38f9dc468c5a30f863da578, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 433986428}
+    - target: {fileID: 7032078072701361963, guid: ebb91199b38f9dc468c5a30f863da578, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7032078072701361963, guid: ebb91199b38f9dc468c5a30f863da578, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: playClick
+      objectReference: {fileID: 0}
+    - target: {fileID: 7032078072701361963, guid: ebb91199b38f9dc468c5a30f863da578, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: S_UISounds, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7032078072701361963, guid: ebb91199b38f9dc468c5a30f863da578, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 8959899312170763310, guid: ebb91199b38f9dc468c5a30f863da578, type: 3}
       propertyPath: m_Color.a
       value: 0
@@ -92613,6 +92731,10 @@ PrefabInstance:
       propertyPath: maxDistance
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 230682402110224204, guid: baae9d5e4fc9bb64999e2ac16379a6d3, type: 3}
+      propertyPath: hiddenCabinetSC
+      value: 
+      objectReference: {fileID: 1146138714}
     - target: {fileID: 2663602393340824931, guid: baae9d5e4fc9bb64999e2ac16379a6d3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.34

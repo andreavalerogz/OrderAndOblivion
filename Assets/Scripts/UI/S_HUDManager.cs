@@ -271,4 +271,16 @@ public class S_HUDManager : MonoBehaviour
         }
     }
     */
+
+    public void temporalMessage(string message)
+    {
+        StartCoroutine(showTempoMessage(message));
+    }
+
+    IEnumerator showTempoMessage(string message)
+    {
+        showMessage(message);
+        yield return new WaitForSecondsRealtime(3f);
+        hideMessage();
+    }
 }

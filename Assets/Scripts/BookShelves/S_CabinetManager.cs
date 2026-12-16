@@ -5,6 +5,7 @@ using System.Collections.Generic;
 public class S_CabinetManager : MonoBehaviour
 {
 
+    [SerializeField] private GameObject TargetMarker;
     public List<GameObject> cabinets;
     public void outlineCabinets()
     {
@@ -12,6 +13,8 @@ public class S_CabinetManager : MonoBehaviour
         {
             cab.GetComponent<Outline>().enabled = true;
         }
+        TargetMarker.GetComponent<S_TargetMarker>().target = cabinets[1].transform;
+        TargetMarker.SetActive(true);
     }
 
     // diske outline
@@ -21,5 +24,6 @@ public class S_CabinetManager : MonoBehaviour
         {
             cab.GetComponent<Outline>().enabled = false;
         }
+        TargetMarker.SetActive(false);
     }
 }

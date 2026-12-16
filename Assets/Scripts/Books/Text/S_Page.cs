@@ -199,6 +199,7 @@ public class S_Page : MonoBehaviour
 
     void enableSeal()
     {
+        pageAnim.enableSealAnim();
         sealImage.color = new Color32(182, 182, 182, 255);
         sealButton.GetComponent<Button>().enabled = true;
     }
