@@ -39,6 +39,11 @@ public class S_EnterWorkBench : MonoBehaviour, I_Interact
         Cursor.visible = false;
         playerCamera.SetActive(true);
         canvasBook.SetActive(false);
+
+        if(GameManager.instance.isTutorial && S_BookManager.instance.getTopBook().bookData.ID == 1)
+        {
+            S_HUDManager.instance.showMessage("You can HIDE books to help the Rebellion.");
+        }
     }
 
 

@@ -118,6 +118,7 @@ public class GameManager : MonoBehaviour
     // WORKDAY START
     public void startWorkDay()
     {
+
         currentWorkDay = getCurrentWorkDay();
         S_HUDManager.instance.dayIntro.text = "DAY " + day.ToString();
         isTutorial = isTutorialCheck();
@@ -182,7 +183,12 @@ public class GameManager : MonoBehaviour
         onDayEnded?.Invoke();
     }
 
-
+    public void endDayThree()
+    {
+        if (suspicionValue > rebellionValue) endGame(GAMEOVER_REASON.Arrested);
+        else if (rebellionValue == suspicionValue) endGame(GAMEOVER_REASON.Oblivion);
+        else endGame(GAMEOVER_REASON.Revolution);
+    }
     // DAY END CONDITION
     public bool dayHasToEnd()
     {

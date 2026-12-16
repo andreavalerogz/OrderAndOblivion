@@ -75,7 +75,7 @@ public class S_HUDManager : MonoBehaviour
     [SerializeField] private GameObject shelvePanel;
     [SerializeField] private TextMeshProUGUI shelveName;
 
-    Coroutine resumeRoutine;
+    public Coroutine resumeRoutine;
 
     private float fadeTime = 1.0f;
 
@@ -178,6 +178,15 @@ public class S_HUDManager : MonoBehaviour
 
         Debug.Log("loading...");
         newspaperPanel.SetActive(false);
+
+        if (GameManager.instance.day + 1 == 3)
+        {
+            GameManager.instance.endDayThree();
+            yield break;
+        }
+            
+
+
         GameManager.instance.startNextDay();
         anim.SetTrigger("startday");
 
