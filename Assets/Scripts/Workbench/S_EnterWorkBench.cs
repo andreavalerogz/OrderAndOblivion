@@ -28,6 +28,7 @@ public class S_EnterWorkBench : MonoBehaviour, I_Interact
         Cursor.visible = true;
         playerCamera.SetActive(false);
         S_HUDManager.instance.hideMessage();
+
     }
 
     public void exitCamera()

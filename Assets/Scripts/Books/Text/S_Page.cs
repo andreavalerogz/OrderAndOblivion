@@ -62,6 +62,11 @@ public class S_Page : MonoBehaviour
             disableSeal();
         }
 
+        if (GameManager.instance.isTutorial && S_BookManager.instance.getTopBook().bookData.ID == 1)
+        {
+            S_HUDManager.instance.showMessage("You can HIDE books to help the Rebellion.");
+        }
+
     }
     public void initText(string text, S_PageState pageState)
     {
