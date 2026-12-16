@@ -11,7 +11,7 @@ public class S_SettingsMenu : MonoBehaviour
     private void OnEnable()
     {
         musicSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat(S_PlayerSettings.MUSIC_KEY, 0.8f));
-        sfxSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat(S_PlayerSettings.SFX_KEY, 0.8f));
+        sfxSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat(S_PlayerSettings.SFX_KEY, 1f));
         musicSlider.onValueChanged.AddListener(OnMusicChanged);
         sfxSlider.onValueChanged.AddListener(OnSfxChanged);
     }

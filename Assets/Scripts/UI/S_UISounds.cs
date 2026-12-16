@@ -11,12 +11,12 @@ public class S_UISounds : MonoBehaviour
 
     public void playHover()
     {
-        playSound(hoverSound, .8f);
+        playSound(hoverSound, 5f);
     }
 
     public void playClick()
     {
-        playSound(clickSound, .1f);
+        playSound(clickSound, .8f);
     }
 
     void playSound(AudioClip sound, float volume) {

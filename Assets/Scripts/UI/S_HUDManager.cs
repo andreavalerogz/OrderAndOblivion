@@ -43,7 +43,6 @@ public class S_HUDManager : MonoBehaviour
     [SerializeField] private GameObject dayInfo;
     [SerializeField] private GameObject suspicionBar;
     [SerializeField] private GameObject rebellionBar;
-    [SerializeField] private S_MisionContainer misionContainer;
 
     //PAUSE
     [Header("Pause")]
@@ -133,7 +132,6 @@ public class S_HUDManager : MonoBehaviour
 
         updateTimeDayPaused();
         if (isPaused) {
-            misionContainer.gameObject.SetActive(false);
             dayInfo.SetActive(false);
             normalPanel.SetActive(true);
             settingsPanel.SetActive(false);
@@ -143,7 +141,6 @@ public class S_HUDManager : MonoBehaviour
             Time.timeScale = 0;
         }
         else {
-            misionContainer.gameObject.SetActive(true);
             dayInfo.SetActive(true);
             S_PlayerInputActions.instance.EnablePlayerControls();
             Time.timeScale = 1;
