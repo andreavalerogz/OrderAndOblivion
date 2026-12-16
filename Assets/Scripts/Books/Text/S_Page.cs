@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Data.SqlTypes;
 using System.Linq;
 using System.Text;
@@ -43,6 +44,7 @@ public class S_Page : MonoBehaviour
     //STATE
     private S_PageState state;
 
+    [SerializeField] private S_EnterWorkBench wbEnterSC;
     //ANIMATOR
     S_PageAnim pageAnim;
 
@@ -52,14 +54,14 @@ public class S_Page : MonoBehaviour
 
     private void OnEnable()
     {
-        if(GameManager.instance.isTutorial)
+        pageAnim = GetComponent<S_PageAnim>();
+        if (GameManager.instance.isTutorial)
         {
             sealButton = GetComponent<S_SealTool>().sealButton;
             sealImage = GetComponent<S_SealTool>().sealImage;
             disableSeal();
         }
 
-        pageAnim = GetComponent<S_PageAnim>();
     }
     public void initText(string text, S_PageState pageState)
     {
@@ -178,6 +180,7 @@ public class S_Page : MonoBehaviour
                 state.isSealed = true;
                 state.stampPos = point;
                 isAlteredDone = crossingWordsNum > 0 && crossedWords == crossingWordsNum;
+                StartCoroutine(exit());
 
                 S_BookInstance book = S_BookManager.instance.getTopBook();
                 if (book != null) book.isModified = true;
@@ -208,5 +211,18 @@ public class S_Page : MonoBehaviour
     {
         sealButton.GetComponent<Button>().enabled = false;
         sealImage.color = new Color32(142, 142, 142, 114);
+    }
+
+    private void OnDisable()
+    {
+        enableSeal();
+    }
+
+    IEnumerator exit()
+    {
+        yield return new WaitForSeconds(1f);
+
+        wbEnterSC.exit();
+        wbEnterSC.exitCamera();
     }
 }

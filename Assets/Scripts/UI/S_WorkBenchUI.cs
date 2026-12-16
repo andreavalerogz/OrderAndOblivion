@@ -17,10 +17,10 @@ public class S_WorkBenchUI : MonoBehaviour
     public TextMeshProUGUI bookDateUI;
     public TextMeshProUGUI bookGenreUI;
 
-    //[SerializeField] public TextMeshProUGUI dayRulesList;
+    [SerializeField] public TextMeshProUGUI dayRulesList;
 
 
-    /*
+    
     private void Start()
     {
         dayRulesList.text = "";
@@ -29,7 +29,7 @@ public class S_WorkBenchUI : MonoBehaviour
             dayRulesList.text += "- " + rule + "\n";
         }
     }
-    */
+    
 
     public void updateWBInfo(SO_Book book)
     {

@@ -71,6 +71,7 @@ public class S_WB_HUD : MonoBehaviour
         rulesnfoPanel.SetActive(true);
     }
 
+
     // PAGE CLICK
     public void pageClick(int index, string text)
     {

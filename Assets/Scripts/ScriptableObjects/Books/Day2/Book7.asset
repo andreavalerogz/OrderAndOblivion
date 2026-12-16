@@ -21,9 +21,8 @@ MonoBehaviour:
   hasPropaganda: 0
   hasHiddenMessage: 0
   suspicionPercent: 0
-  page1: '[[I]] [[sometimes]] [[wonder]] how people managed to keep going through
-    such difficult times. Their words offer a glimpse into lives shaped by loss,
-    hope and survival.'
+  page1: I [[sometimes]] [[wonder]] how people managed to keep going through such
+    difficult times. Their words offer hope and [[freedom]].
   page2: '[[I]] [[sometimes]] [[wonder]] how people managed to keep going through
     such difficult times. Their words offer a glimpse into lives shaped by loss,
     hope and survival.'

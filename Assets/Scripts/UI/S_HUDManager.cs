@@ -4,6 +4,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using static GameManager;
+using static UnityEngine.Rendering.DebugUI;
 
 public class S_HUDManager : MonoBehaviour
 {
@@ -74,6 +75,7 @@ public class S_HUDManager : MonoBehaviour
     [SerializeField] private GameObject shelvePanel;
     [SerializeField] private TextMeshProUGUI shelveName;
 
+    Coroutine resumeRoutine;
 
     private float fadeTime = 1.0f;
 
@@ -84,7 +86,7 @@ public class S_HUDManager : MonoBehaviour
     private void Start()
     {
         GameManager.instance.onDayStarted += onDayStarted;
-        GameManager.instance.onDayEnded += () => StartCoroutine(resumeDay());
+        GameManager.instance.onDayEnded += () => resumeRoutine = StartCoroutine(resumeDay());
         GameManager.instance.onGameOver += showGameOver;
         updateDay();
     }
@@ -157,6 +159,9 @@ public class S_HUDManager : MonoBehaviour
     // DAY END
     IEnumerator resumeDay()
     {
+        yield return null; 
+        if (GameManager.instance.gameOver) yield break;
+
         S_PlayerInputActions.instance.DisablePlayerControls();
         DayText.text = "Day " + GameManager.instance.day + " completed.";
         resumePanel.SetActive(true);
@@ -186,6 +191,8 @@ public class S_HUDManager : MonoBehaviour
 
     public void showGameOver(GAMEOVER_REASON reason)
     {
+        if (resumeRoutine != null) StopCoroutine(resumeRoutine);
+
         S_PlayerInputActions.instance.DisablePlayerControls();
         Debug.Log("GAMEOVER SHOOWWWWWWWW");
 

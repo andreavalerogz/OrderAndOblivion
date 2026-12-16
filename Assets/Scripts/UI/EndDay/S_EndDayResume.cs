@@ -16,6 +16,7 @@ public class S_EndDayResume : MonoBehaviour
 
     private void OnEnable()
     {
+        if (GameManager.instance.gameOver) return;
         dayCompletedText.text = "Day " + GameManager.instance.day + " completed.";
         dayCompletedText.GetComponent<S_Typeletters>().Play();
 

@@ -21,9 +21,9 @@ MonoBehaviour:
   hasPropaganda: 0
   hasHiddenMessage: 0
   suspicionPercent: 0
-  page1: An old lighthouse stands on a distant island, guiding ships through three
-    mysterious tides. Every night, a different light appears, but [[I] [[doubt]]
-    [[I]] reach the secrets hidden beneath the sea.
+  page1: An old lighthouse stands on a distant island, guiding ships through  tides.
+    Every night, a different light appears, but I [[doubt]] I reach the secrets hidden
+    in the sea.
   page2: '[[I]] have always wanted to discover what lies beyond the island. But [[I]]
     [[doubt]] the lighthouse is guiding ships for the reasons everyone believes.'
   isTutorialBook: 0

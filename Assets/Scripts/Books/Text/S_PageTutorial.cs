@@ -4,7 +4,8 @@ public class S_PageAnimator : MonoBehaviour
 {
     [SerializeField] private GameObject burnBookNote;
     [SerializeField] private GameObject rebellionNote;
-
+    [SerializeField] private GameObject tutorialNote;
+    [SerializeField] private GameObject rulesList;
     [SerializeField] private Button strikeButton;
     [SerializeField] private Button sealButton;
 
@@ -12,30 +13,35 @@ public class S_PageAnimator : MonoBehaviour
 
     private void OnEnable()
     {
-        if(GameManager.instance.isTutorial && S_BookManager.instance.getTopBook().bookData.ID == 3) // third book 
+        if(GameManager.instance.isTutorial)
         {
-            burnBookNote.SetActive(true);
-            strikeButton.enabled = false;
-            sealButton.enabled = false;
+            if(S_BookManager.instance.getTopBook().bookData.ID == 1) // first
+            {
+                rebellionNote.SetActive(true);
+                strikeButton.enabled = false;
+                sealButton.enabled = false;
+                cabinetManager.outlineCabinets();
+            }
+            else if (S_BookManager.instance.getTopBook().bookData.ID == 3) // third book 
+            {
+                burnBookNote.SetActive(true);
+                strikeButton.enabled = false;
+                sealButton.enabled = false;
+            }
+            else if (S_BookManager.instance.getTopBook().bookData.ID == 2) // second
+            {
+                tutorialNote.SetActive(true);
+            }
+            rulesList.SetActive(false);
         }
-
-        // CHANGE DAY TO 2
-        if (GameManager.instance.day == 2 && S_BookManager.instance.getTopBook().bookData.ID == 3) // third book 
-        {
-            Debug.Log(GameManager.instance.day);
-            rebellionNote.SetActive(true);
-            strikeButton.enabled = false;
-            sealButton.enabled = false;
-            cabinetManager.outlineCabinets();
-        }
+        else rulesList.SetActive(true);
     }
 
     private void OnDisable()
-
     {
+        tutorialNote.SetActive(false);
         rebellionNote.SetActive(false);
         burnBookNote.SetActive(false);
         strikeButton.enabled = true;
-        sealButton.enabled = true;
     }
 }

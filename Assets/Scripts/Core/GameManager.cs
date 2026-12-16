@@ -124,21 +124,19 @@ public class GameManager : MonoBehaviour
         S_PlayerInputActions.instance.EnablePlayerControls();
         if (!isTutorial)
         {
-            S_HUDManager.instance.showGauges();
-            updateGauges();
             GetComponent<S_Tutorial>().disableTutorialGO();
         }
         else
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
-            S_HUDManager.instance.hideGauges();
         }
         if (currentWorkDay != null) // if its not null (porfa)
         {
             bookSpawner.GetComponent<S_BookSpawner>().spawnBooks();
         }
         onDayStarted?.Invoke(day);
+        updateGauges();
 
         Player.GetComponent<S_PlayerMovement>().respawnPosition();
     }
@@ -188,15 +186,22 @@ public class GameManager : MonoBehaviour
     // DAY END CONDITION
     public bool dayHasToEnd()
     {
-        if (currentWorkDay == null) return false;
+        if (gameOver || currentWorkDay == null) return false;
+        if (currentWorkDay.booksInWorkDay == null) return false;
+
+        bool anyBook = false;
         foreach (SO_Book book in currentWorkDay.booksInWorkDay)
         {
-            int auxID = book.ID;
-            D_BookDecision auxDecision = S_BookRegistry.instance.getBookDecision(auxID);
+            if (book == null) return false; // hueco en la lista del inspector
+            anyBook = true;
 
-            if (auxDecision == null || auxDecision.getBookState() == BOOK_STATE.None) return false;
+            D_BookDecision decision = S_BookRegistry.instance.getBookDecision(book.ID);
+
+            if (decision == null) return false;
+            if (decision.getBookState() == BOOK_STATE.None) return false;
+            if (decision.getBookDecisionDate() != day) return false; // decisión de otro día
         }
-        return true;
+        return anyBook;
     }
 
     public void checkBannedBooksDecision()
